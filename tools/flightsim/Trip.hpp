@@ -236,6 +236,9 @@ struct TripLimits {
   // m (horizontal) round the start where being inside is not checked: a street start beside a wall or under a
   // structure sits in the bake's growth (3 m round every solid) until it lifts off
   float startClear = 0.0f;
+  // no plan request left in the queue at the end: a trip cut off at maxTime mid-flight (free roam) has one asked
+  // for half the time
+  bool queueEmptyAtEnd = true;
 };
 
 // The rules broken, one line each; empty when the trip kept to them all. Checks: no NaN, never deeper into a nav

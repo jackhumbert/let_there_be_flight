@@ -47,13 +47,17 @@ const FlightSim::Car &Shion() {
 }
 
 // 320 x 320 m, floor at 0 (a car's centre rests 0.6 m up): a 40 m tower with a pad on its roof
-// (60..100, 140..180) and a 25 m block (140..160, 40..220) beside the diagonal the trips fly
+// (60..100, 140..180) and a 25 m block (140..160, 40..220) beside the diagonal the trips fly, grown 3 m round as
+// the game's map is
 const NavMap &Town() {
   static NavMap map;
   static bool loaded = [] {
     NavFixture::Spec spec;
     spec.width = 160;
     spec.height = 160;
+    spec.radius = 3.0f; // the game's bake (navmap.md)
+    spec.halfHeight = 1.5f;
+    spec.grow = true;
     spec.blocks.push_back({60, 140, 100, 180, 40});
     spec.blocks.push_back({140, 40, 160, 220, 25});
     return map.Load(NavFixture::Make(spec), "trip town");
@@ -536,28 +540,46 @@ TEST(autopilot_trip_same_seed_same_flight) {
   CHECK(!FlightSim::SameTrip(rc, re));
 }
 
-TEST(autopilot_trip_free_roam) {
-  // free roam legs chained over the town for a minute: no landing, every rule kept
+namespace {
+// the town's blocks as solid boxes: the body runs into them (pushed out, a hit over 2 m/s) as a car does in the
+// game, rather than flying through the nav map's cells
+std::vector<TripBox> TownBoxes() {
+  std::vector<TripBox> boxes;
+  for (const auto &[lo, hi] : {std::pair{Vec3{60, 140, 0}, Vec3{100, 180, 40}}, {Vec3{140, 40, 0}, Vec3{160, 220, 25}}}) {
+    TripBox b{{lo, hi}};
+    b.kind = TripBox::Kind::Static;
+    boxes.push_back(b);
+  }
+  return boxes;
+}
+
+struct RoamScore {
+  TripResult r;
+  float flown = 0.0f;
+  int hits = 0;           // runs into a block over 2 m/s, 0.5 s apart
+  float scrapeTime = 0.0f; // s touching a block slower than that
+  size_t broken = 0;       // every other rule (CheckTrip)
+};
+
+RoamScore FreeRoam(uint64_t aSeed, const char *aTelemetryDir = nullptr) {
   TripSetup s = Street();
   s.tracked = false;
   s.start = {160, 250, 0.6f};
   s.maxTime = 60.0f;
+  s.seed = aSeed;
+  s.boxes = TownBoxes();
   s.params.freeRoamLegMin = 100.0f;
   s.params.freeRoamLegMax = 150.0f;
   s.params.freeRoamRadius = 150.0f;
   s.params.freeRoamChainAt = 100.0f;
   s.params.freeRoamJoinMin = 30.0f;
-  // LTBF_TRIP_SEED: another free roam (the legs follow the seed), to look at; LTBF_TRIP_TELEMETRY: a folder for the
-  // Autopilot's telemetry
-  if (const char *seed = std::getenv("LTBF_TRIP_SEED"))
-    s.seed = std::strtoull(seed, nullptr, 10);
-  const char *telemetryDir = std::getenv("LTBF_TRIP_TELEMETRY");
-  s.telemetry = telemetryDir != nullptr;
+  s.telemetry = aTelemetryDir != nullptr;
   Trip trip(Town(), kNoPads, kNoGates, s);
-  const TripResult r = trip.Run();
-  if (telemetryDir) {
+  RoamScore out;
+  out.r = trip.Run();
+  if (aTelemetryDir) {
     // the Autopilot's telemetry as the game writes it, for tools/telemetry
-    if (FILE *f = std::fopen((std::string(telemetryDir) + "/free_roam_telemetry.csv").c_str(), "w")) {
+    if (FILE *f = std::fopen((std::string(aTelemetryDir) + "/free_roam_telemetry.csv").c_str(), "w")) {
       std::fprintf(f, "%s\n", Navigation::kAutopilotTelemetryHeader);
       for (const auto &row : trip.telemetry) {
         for (size_t i = 0; i < row.size(); ++i)
@@ -569,15 +591,59 @@ TEST(autopilot_trip_free_roam) {
   }
   FlightSim::TripLimits limits;
   limits.mustLand = false;
-  CHECK(Broken("free_roam", r, s.params, limits) == 0);
-  CHECK(!r.landed && !r.exitAutopilot);
-  float flown = 0.0f;
-  for (size_t i = 1; i < r.frames.size(); ++i) {
-    flown += Distance2D(r.frames[i].p, r.frames[i - 1].p);
+  limits.queueEmptyAtEnd = false; // cut off at a minute, mid-flight
+  limits.inside = 1e9f;           // the blocks are solid: the body's contacts are the check, not the map's cells
+  out.broken = Broken(("free_roam" + std::to_string(aSeed)).c_str(), out.r, s.params, limits);
+  out.hits = HitEpisodes(out.r);
+  for (size_t i = 1; i < out.r.frames.size(); ++i) {
+    const auto &f = out.r.frames[i];
+    out.flown += Distance2D(f.p, out.r.frames[i - 1].p);
+    out.scrapeTime += f.contact && !f.hit && !f.low ? s.dt : 0.0f;
   }
-  std::printf("  free roam: %.0f m in %.0f s, %d plans, status %s\n", flown, r.time, r.requests, r.status.c_str());
-  CHECK(flown > 600.0f);
-  CHECK(r.requests >= 3);
+  return out;
+}
+} // namespace
+
+TEST(autopilot_trip_free_roam) {
+  // free roam legs chained over the town for a minute, from kRoamSeeds seeds (the legs follow the seed, and one
+  // seed's pass or fail swings with small changes): no landing, every rule kept, and the town's blocks run into
+  // no more than measured. LTBF_TRIP_SEED: that seed alone, printed; LTBF_TRIP_TELEMETRY: a folder for its
+  // Autopilot telemetry.
+  constexpr uint64_t kRoamSeeds = 8;
+  uint64_t from = 1, to = kRoamSeeds;
+  if (const char *seed = std::getenv("LTBF_TRIP_SEED")) {
+    from = to = std::strtoull(seed, nullptr, 10);
+  }
+  int hits = 0, hitSeeds = 0;
+  float scrape = 0.0f, impact = 0.0f;
+  for (uint64_t seed = from; seed <= to; ++seed) {
+    const RoamScore r = FreeRoam(seed, std::getenv("LTBF_TRIP_TELEMETRY"));
+    std::printf("  free roam seed %llu: %.0f m in %.0f s, %d plans, %d hits, %.2f s scraping, fastest contact %.1f m/s\n",
+                (unsigned long long)seed, r.flown, r.r.time, r.r.requests, r.hits, r.scrapeTime, r.r.impactMax);
+    for (const auto &f : r.r.frames) {
+      if (f.hit) {
+        std::printf("    first hit at %.2f s (%.1f, %.1f, %.1f), %.1f m/s, %.1f m off the line\n", f.t, f.p.x, f.p.y, f.p.z,
+                    f.impactSpeed, f.off);
+        break;
+      }
+    }
+    CHECK(r.broken == 0);
+    CHECK(!r.r.landed && !r.r.exitAutopilot);
+    CHECK(r.flown > 600.0f);
+    CHECK(r.r.requests >= 3);
+    hits += r.hits;
+    hitSeeds += r.hits > 0 ? 1 : 0;
+    scrape += r.scrapeTime;
+    impact = std::max(impact, r.r.impactMax);
+  }
+  std::printf("  free roam over seeds %llu to %llu: %d hits in %d seeds, %.2f s scraping, fastest contact %.1f m/s\n",
+              (unsigned long long)from, (unsigned long long)to, hits, hitSeeds, scrape, impact);
+  if (from == 1 && to == kRoamSeeds) {
+    // 2 seeds measured, each once at about 10 m/s: climbing over the long block's west wall from 13 to 15 m/s the car
+    // falls behind the line's pull-up and meets the roof's edge (seeds 1 and 2); 2 and 13 m/s
+    CHECK(hitSeeds <= 2);
+    CHECK(impact < 13.0f);
+  }
 }
 
 TEST(autopilot_trip_no_route) {

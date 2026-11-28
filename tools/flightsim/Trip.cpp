@@ -551,7 +551,7 @@ std::vector<std::string> CheckTrip(const TripResult &aResult, const Navigation::
       add(line);
     }
   }
-  if (aResult.pendingAtEnd > 0) {
+  if (aLimits.queueEmptyAtEnd && aResult.pendingAtEnd > 0) {
     std::snprintf(line, sizeof(line), "%zu plan requests left in the queue", aResult.pendingAtEnd);
     add(line);
   }

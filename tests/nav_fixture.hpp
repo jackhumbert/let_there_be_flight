@@ -29,6 +29,10 @@ struct Spec {
   float z0 = 0.0f;                    // the floor surface
   uint32_t nz = 400;                  // voxels of 0.5 m above z0
   float radius = 2.0f, halfHeight = 1.0f;
+  // the blocks on the floor grown by the car's ellipsoid as the game's bake grows every solid (radius sideways,
+  // halfHeight up, the roof's edge rounded): a car's centre kept radius off a wall. Off, a column beside a wall is
+  // free right up to its face (the slabs are never grown)
+  bool grow = false;
   std::vector<Block> blocks;
 };
 
@@ -121,6 +125,14 @@ inline std::vector<uint8_t> Make(const Spec &aSpec) {
                 slab = &b;
               } else {
                 ground = std::max(ground, b.top);
+              }
+            } else if (aSpec.grow && b.under <= 0.0f && aSpec.radius > 0.0f) {
+              // d off the block: its wall grown out to radius, the gap's bottom over the roof's edge on the ellipse
+              // (halfHeight at the edge, none at radius out); a ground less halfHeight here, since it is added below
+              const float d = std::hypot(std::max({b.x0 - x, 0.0f, x - b.x1}), std::max({b.y0 - y, 0.0f, y - b.y1}));
+              if (d < aSpec.radius) {
+                const float e = std::sqrt(1.0f - (d / aSpec.radius) * (d / aSpec.radius));
+                ground = std::max(ground, b.top + aSpec.halfHeight * (e - 1.0f));
               }
             }
           }

@@ -395,7 +395,7 @@ What every trip must keep to (`CheckTrip`, `TripLimits`):
 - never deeper than 0.5 m into a nav map solid in flight (more allowed low over the floor, where the
   map's floor sits a half height up);
 - only the status changes the state machine makes (`LegalStatusChange`);
-- no plan request left in the queue at the end;
+- no plan request left in the queue at the end (`queueEmptyAtEnd`; not for a trip cut off mid-flight);
 - at most 200 rays in a frame;
 - landed within 2 m and 20 deg of the spot, no faster than `touchdownRate` plus 1 m/s.
 
@@ -407,7 +407,12 @@ per frame, per trip and per landing search round a taken spot, Step time, and th
 The trip tests (`tests/autopilot_trip_tests.cpp`) fly a ground spot, a pad and a summon to it, a spot
 taken from the start, late and on arrival, a descent held up by something the map lacks, a prop missing
 from the map across the route, knocks on the approach over several seeds, the same seed twice, free
-roam, no route, a teleport mid-route, an arrival in the air handed back, and the budgets.
+roam, no route, a teleport mid-route, an arrival in the air handed back, and the budgets. Their town is
+grown as the game's map is (3 m sideways, 1.5 m up, the roofs' edges rounded): ungrown, the planner may
+fly a car's centre along a wall's face, which it never does in the game. Free roam flies eight seeds over
+it with the town's blocks solid, so the car's body runs into them as in the game (pushed out, a hit over
+2 m/s), and is judged by the hits and their speed over all eight, not by the map's cells or one seed
+(whose pass or fail swings with small changes).
 `tests/autopilot_tests.cpp` flies the class over a small nav map with a point mass that takes the
 attitude asked for at once: engage, land, arrive, a moved or untracked destination, no route, no nav
 map, a hit and the rejoin, a taken spot, free roam and gates, the override, a teleport, plan ahead and
