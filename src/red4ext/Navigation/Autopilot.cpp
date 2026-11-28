@@ -319,8 +319,11 @@ AutopilotOutput Autopilot::Step(const AutopilotInput &aIn) {
     track.routeLine = routeLine;
     track.planned = FollowsTrajectory();
     track.recovering = recovering > 0.0f;
-    track.replanTimer = replanTimer;
-    track.requestPending = request != 0;
+    // the next free roam leg being planned does not hold back the replan onto the line: Replan drops it,
+    // and the chain asks again from the line it rejoins
+    const bool joinPending = request != 0 && requestJoin;
+    track.replanTimer = joinPending ? 0.0f : replanTimer;
+    track.requestPending = request != 0 && !joinPending;
     const TrackOutput tracked = Track(tracker, trackerParams, vehicle, track, route, planned, world);
     target = tracked.target;
     if (tracked.replanLine) {
@@ -628,6 +631,7 @@ void Autopilot::FlyAerobatic(float aTimeDelta, const Vec3 &aAccel, const Vec3 &a
   AttitudeControlParams cp;
   cp.attitudeFrequency = params.attitudeFrequency;
   cp.attitudeDamping = params.attitudeDamping;
+  cp.attitudeFrameLimit = params.attitudeFrameLimit;
   cp.maxAngularAccel = params.maxAngularAccel;
   cp.torqueGainPitch = params.torqueGainPitch;
   cp.torqueGainRoll = params.torqueGainRoll;
@@ -666,6 +670,27 @@ void Autopilot::FlyAerobatic(float aTimeDelta, const Vec3 &aAccel, const Vec3 &a
     }
     local.x = Clamp(local.x, -swayMax, swayMax);
     local.z = Clamp(local.z, g - in->standard.liftFactor, g + in->standard.liftFactor);
+  }
+  // the brake: the plan slows with reverse surge, the brake and drag (Vehicle.hpp Decel), and the thrust gives that
+  // along the body's forward. With the nose drifted into a bend, the part of the slowing that falls across the body is
+  // cut to sway, so whatever the follower asks along the path and the thrust leaves undone is braked against the
+  // velocity, at most the brake's share of Decel, as a player's brake does it. Braking out of an accelerating bend,
+  // the thrust slowed the car 5 m/s2 of the 18 asked: 3.6 m/s over the plan and 6 m off the line (autopilot_trip free
+  // roam). Level only: up and down are the lift's, and braked along a climbing velocity the car sank 2.4 m under a 30
+  // degree climb into what it climbed past.
+  const Flight::Vec3 level{stats.d_velocity.x, stats.d_velocity.y, 0.0f};
+  if (const float speedNow = Flight::Length(level); speedNow > 1.0f) {
+    const Flight::Vec3 path = Flight::Mul(level, 1.0f / speedNow);
+    const Flight::Vec3 given =
+        Flight::Sub(Flight::Sub(Flight::Rotate(stats.d_orientation, local), Flight::Vec3{0.0f, 0.0f, g}), F(SurgeDrag(v)));
+    const float shortfall = Flight::Dot(given, path) - Flight::Dot(F(aAccel), path);
+    const float brakeMax = std::max(Decel(vehicle, speedNow) - vehicle.surge - Drag(vehicle, speedNow), 0.0f);
+    brakeCmd = Clamp(shortfall, 0.0f, brakeMax);
+    if (brakeCmd > 0.0f) {
+      local = Flight::Sub(local, Flight::Mul(Flight::Rotate(Flight::Conjugate(stats.d_orientation), path), brakeCmd));
+    }
+  } else {
+    brakeCmd = 0.0f;
   }
   aOut.force = local;
   thrustCmd = local;

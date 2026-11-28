@@ -8,6 +8,7 @@
 #include "nav_fixture.hpp"
 #include "../tools/flightsim/Trip.hpp"
 
+#include "Navigation/AutopilotTelemetry.hpp"
 #include "Navigation/Landing.hpp"
 
 #include <algorithm>
@@ -546,8 +547,26 @@ TEST(autopilot_trip_free_roam) {
   s.params.freeRoamRadius = 150.0f;
   s.params.freeRoamChainAt = 100.0f;
   s.params.freeRoamJoinMin = 30.0f;
+  // LTBF_TRIP_SEED: another free roam (the legs follow the seed), to look at; LTBF_TRIP_TELEMETRY: a folder for the
+  // Autopilot's telemetry
+  if (const char *seed = std::getenv("LTBF_TRIP_SEED"))
+    s.seed = std::strtoull(seed, nullptr, 10);
+  const char *telemetryDir = std::getenv("LTBF_TRIP_TELEMETRY");
+  s.telemetry = telemetryDir != nullptr;
   Trip trip(Town(), kNoPads, kNoGates, s);
   const TripResult r = trip.Run();
+  if (telemetryDir) {
+    // the Autopilot's telemetry as the game writes it, for tools/telemetry
+    if (FILE *f = std::fopen((std::string(telemetryDir) + "/free_roam_telemetry.csv").c_str(), "w")) {
+      std::fprintf(f, "%s\n", Navigation::kAutopilotTelemetryHeader);
+      for (const auto &row : trip.telemetry) {
+        for (size_t i = 0; i < row.size(); ++i)
+          std::fprintf(f, i ? ",%g" : "%g", row[i]);
+        std::fprintf(f, "\n");
+      }
+      std::fclose(f);
+    }
+  }
   FlightSim::TripLimits limits;
   limits.mustLand = false;
   CHECK(Broken("free_roam", r, s.params, limits) == 0);

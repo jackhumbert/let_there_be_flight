@@ -72,6 +72,7 @@ public let cornerSpan: Float = 15.0;
 public let collisionHorizon: Float = 1.5;
 public let attitudeFrequency: Float = 5.0;
 public let attitudeDamping: Float = 0.8;
+public let attitudeFrameLimit: Float = 0.22;
 public let maxAngularAccel: Float = 20.0;
 public let torqueGainPitch: Float = 2.0;
 public let torqueGainRoll: Float = 0.5;

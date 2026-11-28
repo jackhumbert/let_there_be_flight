@@ -77,6 +77,7 @@ struct WorldInertia {
 // Standard mode's input factors, with their defaults.
 struct AttitudeControlParams {
   float attitudeFrequency = 5.0f, attitudeDamping = 0.8f, maxAngularAccel = 20.0f;
+  float attitudeFrameLimit = 0.22f; // Flight::AttitudeLaw::frameLimit
   float torqueGainPitch = 2.0f, torqueGainRoll = 0.5f, torqueGainYaw = 0.9f;
   float generalDampFactorAngular = 2.0f, generalYawDampFactor = 1.0f, generalDampFactorAngularMax = 3.5f;
   float dampStabilityK = 0.19f, dampMaxPerFrame = 1.0f; // FlightSettings', for CapDamping in the give-back

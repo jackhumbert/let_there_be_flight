@@ -1,5 +1,7 @@
 #include "Trip.hpp"
 
+#include "Navigation/AutopilotTelemetry.hpp"
+
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -328,6 +330,9 @@ void Trip::Frame() {
   }
 
   Input();
+  if (setup.telemetry) {
+    telemetry.push_back(Navigation::AutopilotTelemetryRow(ap, time, N(sim.Position()), in.stats, in.collisionTimer));
+  }
   const std::string before = ap.status;
   const int32_t requestBefore = ap.request;
   const int64_t raysBefore = world.rays;

@@ -267,6 +267,7 @@ public:
   Vec3 landSlewHeading{};
   bool droneEaseLive = false;
   Flight::Vec3 thrustCmd{};
+  float brakeCmd = 0.0f; // m/s2 braked against the velocity this frame (in thrustCmd): what the thrust left of the slowing
   float attitudeError = 0.0f;
   float commandSurge = 0.0f, commandSway = 0.0f;
   // the follower's fields (segment, closestS, offRouteNow, remaining, closestNow, aheadSmooth, curvatureAhead,

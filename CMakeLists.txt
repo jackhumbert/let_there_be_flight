@@ -201,6 +201,7 @@ add_executable(navplan EXCLUDE_FROM_ALL
   src/red4ext/Navigation/Aerobatics.cpp
   src/red4ext/Navigation/Autopilot.cpp
   src/red4ext/Navigation/AutopilotRoute.cpp
+  src/red4ext/Navigation/AutopilotTelemetry.cpp
   src/red4ext/Navigation/Roads.cpp
   src/red4ext/Navigation/AutopilotFreeRoam.cpp
   src/red4ext/Navigation/AutopilotDescent.cpp

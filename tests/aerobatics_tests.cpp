@@ -308,6 +308,14 @@ Flight::StatsStatic Car() {
   return ss;
 }
 
+// The params with the frame limit out of the way: these tests step at dt 0.1 (10 fps), where the limit holds the
+// frequency to 2.2 rad/s (modes_tests' attitude_law_* test the limit); the law's algebra is what they check.
+AttitudeControlParams Uncapped() {
+  AttitudeControlParams p;
+  p.attitudeFrameLimit = 1e9f;
+  return p;
+}
+
 // Holding the nose along +Y, top +Z, with no command: the settled car.
 AttitudeControlInput Settled() {
   AttitudeControlInput in;
@@ -537,7 +545,7 @@ TEST(aerobatics_control_yaw) {
   AttitudeControlInput in = Settled();
   in.fwd = {-std::sin(a), std::cos(a), 0};
   AttitudeControlState st = IdentityTargets();
-  AttitudeControlParams p;
+  AttitudeControlParams p = Uncapped();
   AttitudeControlOutput out = AttitudeControl(st, p, Car(), IdentityStats(), in);
   CheckVec(out.rateRef, 0, 0, 2, 1e-3);
   CHECK_NEAR(out.attitudeError, 0.2, 1e-3);
@@ -625,7 +633,7 @@ TEST(aerobatics_control_rate_term) {
   in.fwd = {0, std::cos(0.1f), std::sin(0.1f)};
   in.up = {0, -std::sin(0.1f), std::cos(0.1f)};
   AttitudeControlState st = IdentityTargets();
-  AttitudeControlParams p;
+  AttitudeControlParams p = Uncapped();
   AttitudeControlOutput out = AttitudeControl(st, p, ss, stats, in);
   CheckVec(out.rateRef, 1, 0, 0, 1e-3);
   CheckVec(out.torque, 5.6, 3.2, -4.740741, 1e-3);
@@ -692,7 +700,7 @@ TEST(aerobatics_control_turned_inertia) {
   st.targetRight = {0, 1, 0};
   st.targetForward = {-1, 0, 0};
   st.targetUp = {0, 0, 1};
-  AttitudeControlOutput out = AttitudeControl(st, AttitudeControlParams{}, Car(), stats, in);
+  AttitudeControlOutput out = AttitudeControl(st, Uncapped(), Car(), stats, in);
   CHECK_NEAR(out.attitudeError, 0.0, 1e-4);
   CheckVec(out.torque, -3.768889, 1.44, -4.437333, 1e-3);
 }

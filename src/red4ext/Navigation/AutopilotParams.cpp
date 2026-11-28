@@ -72,6 +72,7 @@ const std::vector<AutopilotParamRef> &AutopilotParamTable() {
       {"collisionHorizon", &P::collisionHorizon, nullptr, nullptr},
       {"attitudeFrequency", &P::attitudeFrequency, nullptr, nullptr},
       {"attitudeDamping", &P::attitudeDamping, nullptr, nullptr},
+    {"attitudeFrameLimit", &P::attitudeFrameLimit, nullptr, nullptr},
       {"maxAngularAccel", &P::maxAngularAccel, nullptr, nullptr},
       {"torqueGainPitch", &P::torqueGainPitch, nullptr, nullptr},
       {"torqueGainRoll", &P::torqueGainRoll, nullptr, nullptr},

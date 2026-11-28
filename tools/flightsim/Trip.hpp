@@ -90,6 +90,9 @@ struct TripSetup {
   float maxTime = 300.0f; // s
   float settle = 1.0f;    // s flown on after the trip ends (landed), for the car to come to rest
   uint64_t seed = 1;      // the Autopilot's Rng (free roam)
+  // keep the Autopilot's telemetry, a row a frame as the game writes it (Navigation::AutopilotTelemetryRow, taken
+  // before Step), in Trip::telemetry
+  bool telemetry = false;
   bool groundFromMap = true;
   std::vector<TripBox> boxes;
   std::vector<TripKnock> knocks;
@@ -208,6 +211,7 @@ struct Trip {
   int32_t requests = 0, knocks = 0;
   bool flightOff = false, exitAutopilot = false;
   std::vector<std::string> notifications;
+  std::vector<std::vector<float>> telemetry; // TripSetup::telemetry's rows (Navigation::kAutopilotTelemetryHeader)
 
 private:
   void Input();

@@ -255,13 +255,14 @@ TEST(autopilot_fleet_follow) {
   std::printf("  flown %.2f to %.2f s, against the plan %+.2f to %+.2f s; off the line at most %.2f m (%s), %.2f m with a "
               "top speed under 100 m/s; mean speed error at most %.2f m/s (%s)\n",
               tMin, tMax, earlyMax, lateMax, offMax, worstOff.c_str(), offSlow, errMax, worstErr.c_str());
-  CHECK(offMax < 6.5f);         // 5.95 m measured (Behemoth); 6.5
-  CHECK(offSlow < 5.0f);        // 4.52 m measured; 5.0
-  CHECK(errMax < 2.3f);         // 2.06 m/s measured; 2.3
-  CHECK(lateMax < -0.6f);       // -0.68 s measured: the surge hold flies every car a little ahead of its plan (up to
-                                // its slack; -0.94 s while it held full surge past the plan)
-  CHECK(earlyMax > -1.4f);      // -1.28 s measured
-  CHECK(tMax - tMin < 3.3f);    // 29.92 to 32.78 s measured: the drag's spread of top speed
+  CHECK(offMax < 6.5f);         // 5.59 m measured (Behemoth); 6.5
+  CHECK(offSlow < 5.0f);        // 4.24 m measured; 5.0
+  CHECK(errMax < 2.0f);         // 1.23 m/s measured (2.06 while the crest was also planned as a turn); 2.0
+  CHECK(lateMax < -0.5f);       // -0.59 s measured: the surge hold flies every car a little ahead of its plan (up to
+                                // its slack; -0.94 s while it held full surge past the plan, -0.68 s while the crest
+                                // was also planned as a turn)
+  CHECK(earlyMax > -1.4f);      // -0.85 s measured
+  CHECK(tMax - tMin < 3.3f);    // 29.68 to 32.85 s measured: the drag's spread of top speed
 }
 
 namespace {

@@ -126,6 +126,8 @@ struct AutopilotParams {
   // aerobatics tuning, not in Mod Settings
   float attitudeFrequency = 5.0f; // rad/s, natural frequency of the attitude control
   float attitudeDamping = 0.8f;
+  // the natural frequency x dt at most (Flight::AttitudeLaw::frameLimit, Standard's): above about 23 fps 5 rad/s is under it
+  float attitudeFrameLimit = 0.22f;
   float maxAngularAccel = 20.0f; // rad/s2
   // rad/s2 of angular acceleration per unit of mode torque x mass x thruster tensor / inertia
   // (FlightComponent scales the torque by those, PhysX divides by its own inertia), per axis,

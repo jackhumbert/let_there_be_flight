@@ -1,6 +1,7 @@
 #include "Aerobatics.hpp"
 
 #include "Flight/Force.hpp"
+#include "Flight/Modes.hpp"
 #include "Navigation/DroneAttitude.hpp"
 
 #include <algorithm>
@@ -280,9 +281,14 @@ AttitudeControlOutput AttitudeControl(AttitudeControlState &aState, const Attitu
   out.rateRef = {F::Dot(aState.omegaRef, aStats.d_right), F::Dot(aState.omegaRef, aStats.d_forward),
                  F::Dot(aState.omegaRef, aStats.d_up)};
   const F::Vec3 rate = aStats.d_angularVelocity;
-  const float freq = aParams.attitudeFrequency;
-  F::Vec3 alpha =
-      F::Add(F::Mul(error, freq * freq), F::Mul(F::Sub(out.rateRef, rate), 2.0f * aParams.attitudeDamping * freq));
+  // Standard's attitude law (Flight::AttitudeAccel), its frame limit included and no integral: the reference's rate is fed
+  // forward, and an integral would fight each change of the trajectory's attitude
+  F::AttitudeLaw law;
+  law.frequency = aParams.attitudeFrequency;
+  law.damping = aParams.attitudeDamping;
+  law.frameLimit = aParams.attitudeFrameLimit;
+  F::Vec3 noIntegral;
+  F::Vec3 alpha = F::AttitudeAccel(law, error, F::Sub(out.rateRef, rate), dt, noIntegral);
   if (F::Length(alpha) > aParams.maxAngularAccel)
     alpha = F::Mul(F::Normalize(alpha), aParams.maxAngularAccel);
   const float mass = aStatic.mass;

@@ -114,7 +114,13 @@ TrackOutput Track(TrackerState &aState, const TrackerParams &aParams, const Vehi
     }
   }
   aState.speedCmd = aState.targetSpeed;
-  aState.speedRate = planned ? ref.along : -Decel(aSpec, speed);
+  // the plan's rate along the route is its speed's change in time at its own speed; followed by progress, the car
+  // meets the profile's slope (dv/ds) at its own speed, so the rate is the plan's x speed / the plan's speed (up to
+  // 1.5). Fed in whole, a car left 13 m/s under a newly joined leg kept braking at the plan's 16 m/s2 to 11 m/s, and
+  // the correction, capped, went into that rather than back onto the line: 12 m inside a corner (autopilot_trip free
+  // roam). Speeding up too: braking only, 7 of 16 free roam seeds clipped the town's corners, against 4
+  const float pace = planned && ref.speed > 1.0f ? std::clamp(speed / ref.speed, 0.0f, 1.5f) : 1.0f;
+  aState.speedRate = planned ? ref.along * pace : -Decel(aSpec, speed);
   if (aState.blockedAhead) {
     // the gap from the car's speed to the blocked one closed at 2 speedGain, at most the decel
     const float brake =
