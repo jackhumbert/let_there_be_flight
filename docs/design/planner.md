@@ -29,17 +29,33 @@ Route planning over the nav map, in the plugin and in navplan (the same sources)
    away from blocked space (`lineClearance`, spread over `lineSpread`), then:
    - `SmoothLateral`: the path across solved in a corridor of free width either side, smoothest bend
      plus its rate of change, then `lineTurnRounds` rounds weighting each bend by the speed it costs
-     the car (`TurnCost`);
+     the car (`TurnCost`). A leg left blocked, or closer to the sides than it was, holds its points
+     where they were and the offsets are solved again round them (put back alone, they left a step);
    - `SmoothHeights`: the heights solved alone within each point's band (floor clearance below,
      ceiling clearance above), coarse to fine, with a height cost over the terrain
      (`lineHeightFree`, `lineHeightScale`, `lineHeightWavelength`); thin obstacles in the way are
-     tried over the top (`lineOver*`). Solved twice with the points respaced evenly (`Respace`).
+     tried over the top (`lineOver*`). Under anything low the floor clearance gives way along the
+     car's tightest vertical bend at the speed it would carry there, so the line dips under it
+     instead of notching. Then `lineHeightTurnRounds` rounds weight each vertical bend by the speed
+     it costs the car (`HeightTurnCost`): a dip against the lift, a crest against gravity's own
+     parabola less the lift a turn there needs (drone style the body tilts into a turn only
+     through the lift, so a crest on a bend turns the car at a third of its level rate). A leg left
+     blocked holds its points on the side of where they were that the solve went past, and the
+     heights are solved again round them. Solved twice with the points respaced evenly (`Respace`).
+   - The path across was solved at the line's earlier heights. Where the heights then brought it
+     down beside something it had been over, closer than `linePinchClear` on one side with room on
+     the other (a stair tower passed a metre off, where the room cap slowed the car to 15 m/s), it is
+     pushed out to `lineCorridorMargin` there, easing in and out along a raised cosine long enough
+     to bend the line no tighter than the car turns at its speed (`PushOutOfPinches`).
    - Every leg is checked free with the grazes either side taken as one run (`LegRunFree`). Where
      a stretch is blocked (`RepairLine`), that stretch and a few points either side (more until it
      fits) are replaced by the route between them, evened out wherever the moves stay free; the
      rest of the line is kept. `PlanResult::repaired` counts the stretches.
 5. `PlanWithRetries`: a search that runs out of expansions retries with a greedier heuristic (1.5,
    then 2.0); a route with no way through a `minPassage` squeeze retries without it.
+6. `PlanRace`: where the line's room would cost the car too much speed (`slotDetour*`), the route
+   is searched again round those slots, up to three times, and the line whose trajectory is fastest
+   is kept, the first one included.
 
 ## Offline
 

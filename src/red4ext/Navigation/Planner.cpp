@@ -116,7 +116,7 @@ std::vector<Avoid> Slots(const Trajectory &aTrajectory, const PlanParams &aParam
 PlanResult PlanRace(const NavMap &aMap, Vec3 aStart, Vec3 aGoal, const PlanParams &aParams,
                     const std::function<void(const PlanResult &)> &aAttempt) {
   auto result = PlanWithRetries(aMap, aStart, aGoal, aParams, aAttempt);
-  if (!result.ok || !aParams.line || result.points.size() < 3) {
+  if (!result.ok || !aParams.line || result.points.size() < 2) {
     return result;
   }
   const auto first = BuildTrajectory(aParams.vehicle, result.points, {}, &aMap);
@@ -126,12 +126,17 @@ PlanResult PlanRace(const NavMap &aMap, Vec3 aStart, Vec3 aGoal, const PlanParam
     return result;
   }
   // round the slots, and round any the new line finds next to them (a slot under an overhang moved
-  // up is often another one over it), at most three times
+  // up is often another one over it), at most three times; the fastest line tried is kept (its
+  // trajectory has the slots' room caps and the detour's own turns in it). Kept only once no slot
+  // was left, or by the dips it lost, a detour 12 s faster went for one slot still on it.
   auto params = aParams;
   const size_t found = slots.size();
   char text[320];
   std::string why = "no way round";
   double extra = 0.0;
+  PlanResult best;
+  float bestTime = first.Duration();
+  int32_t bestRound = -1;
   for (int32_t round = 0; round < 3 && !slots.empty(); ++round) {
     params.avoid.insert(params.avoid.end(), slots.begin(), slots.end());
     auto detour = PlanWithRetries(aMap, aStart, aGoal, params);
@@ -143,32 +148,24 @@ PlanResult PlanRace(const NavMap &aMap, Vec3 aStart, Vec3 aGoal, const PlanParam
     const auto second = BuildTrajectory(aParams.vehicle, detour.points, {}, &aMap);
     float worst2 = 0.0f;
     slots = Slots(second, aParams, worst2);
-    if (second.Duration() > 1.2f * first.Duration()) {
-      std::snprintf(text, sizeof(text), "round them %.1f s", second.Duration());
-      why = text;
-      break;
-    }
-    // the detour's own turns can cost what the slot did: kept only if it loses less speed in dips
-    const float lost1 = DipLoss(first), lost2 = DipLoss(second);
-    if (slots.empty() && lost2 >= lost1) {
-      std::snprintf(text, sizeof(text), "round them %.1f s but %.0f m/s lost in dips against %.0f", second.Duration(), lost2, lost1);
-      why = text;
-      break;
-    }
-    if (slots.empty()) {
-      std::snprintf(text, sizeof(text),
-                    " (round %zu slot(s) costing up to %.0f m/s in %d search(es): %.1f s against %.1f, %.0f m/s lost in dips against %.0f)",
-                    found, worst, round + 1, second.Duration(), first.Duration(), lost2, lost1);
-      detour.info += text;
-      detour.milliseconds += result.milliseconds + extra - detour.milliseconds;
-      return detour;
-    }
-    std::snprintf(text, sizeof(text), "%zu left at %.0f %.0f %.0f", slots.size(), slots[0].at.x, slots[0].at.y, slots[0].at.z);
+    std::snprintf(text, sizeof(text), "round them %.1f s, %zu left", second.Duration(), slots.size());
     why = text;
+    if (second.Duration() < bestTime) {
+      bestTime = second.Duration();
+      bestRound = round;
+      best = std::move(detour);
+    }
+  }
+  if (bestRound >= 0) {
+    std::snprintf(text, sizeof(text), " (round %zu slot(s) costing up to %.0f m/s in %d search(es): %.1f s against %.1f)", found,
+                  worst, bestRound + 1, bestTime, first.Duration());
+    best.info += text;
+    best.milliseconds = result.milliseconds + extra;
+    return best;
   }
   std::snprintf(text, sizeof(text), " (%zu slot(s) costing up to %.0f m/s flown slower, first at %.0f %.0f %.0f: %s)", found,
-                worst, first.samples.empty() ? 0.0f : params.avoid[aParams.avoid.size()].at.x,
-                params.avoid[aParams.avoid.size()].at.y, params.avoid[aParams.avoid.size()].at.z, why.c_str());
+                worst, params.avoid[aParams.avoid.size()].at.x, params.avoid[aParams.avoid.size()].at.y,
+                params.avoid[aParams.avoid.size()].at.z, why.c_str());
   result.info += text;
   result.milliseconds += extra;
   return result;
@@ -903,7 +900,10 @@ PlanResult Plan(const NavMap &aMap, Vec3 aStart, Vec3 aGoal, const PlanParams &a
   }
   out.ok = true;
   out.searchMilliseconds = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
-  if (aParams.line && out.points.size() > 2) {
+  // a straight route (start and goal in sight of each other) gets its line too: as two points it is no
+  // line for the follower (no line hold, no replan off it), and a free roam join's smoothing finds no
+  // points to ease the bend onto it with
+  if (aParams.line && out.points.size() >= 2) {
     auto lineParams = aParams;
     lineParams.lineTakeoff = lineParams.lineTakeoff && !leadIn;
     lineParams.lineLanding = lineParams.lineLanding && !out.partial; // a first leg flies on

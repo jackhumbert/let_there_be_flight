@@ -85,7 +85,7 @@ const Field kFields[] = {
     F(lineHeightWavelength), F(lineHeightFree), F(lineHeightScale), F(lineOverEnds), F(lineOverReach),
     F(lineOverThick), F(lineOverRise), F(lineOverGain), F(lineOverWindow), F(lineCeilingClearance), F(linePush),
     F(lineSpread), F(lineCorridorIterations), F(lineCorridorMax), F(lineCorridorMargin), F(lineCurvatureRate),
-    F(lineTurnRounds), F(lineTurnWeightMax), F(lineStep), F(lineVerticalWeight), F(directMargin), F(maxCruise), F(slotDetourLoss), F(slotDetourShare), F(slotDetourLossMin), F(slotAvoidRadius),
+    F(lineTurnRounds), F(lineHeightTurnRounds), F(linePinchClear), F(lineTurnWeightMax), F(lineStep), F(lineVerticalWeight), F(directMargin), F(maxCruise), F(slotDetourLoss), F(slotDetourShare), F(slotDetourLossMin), F(slotAvoidRadius),
     F(slotAvoidCost), F(lineSettle), F(overCost), F(overHeight), F(guideLow), F(guideHigh), F(guideRadius),
     F(guideRamp), F(guideCost), F(guideLine),
 };

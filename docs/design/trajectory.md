@@ -19,12 +19,15 @@ PullUp, Sink, Arrive, Brake, Accel, Start, End, Room), the room across the line 
 the drone's attitude (nose yaw, body pitch and roll, the drift). `SampleAt` reads it at any distance,
 interpolated.
 
-1. **Speed.** Forward and backward passes. In a bend, the fastest speed whose bend fits, by bisection:
-   the drifted nose turns the car only with the surge the drag leaves at that speed, over a crest the
-   lift goes into pushing over and turns the car less (`LateralAt`), and a bend at the car's top is
-   checked at `FlownTop`. A climb or a dive meets the air with the roof (`DragAt`), so it has its own top
-   speed. Braking and the bend share one envelope (a friction circle, down to `brakeGripMin`); so does
-   speeding up from the start. Push-over and pull-up, the sink limit on the approach (`maxSink` over
+1. **Speed.** Forward and backward passes. In a bend, the fastest speed whose level part fits, by
+   bisection: the drifted nose turns the car only with the surge the drag leaves at that speed, over a
+   crest the lift goes into pushing over and turns the car less (`LateralAt`), and a bend at the car's
+   top is checked at `FlownTop`. Up and down are the lift's, limited by push-over and pull-up below
+   (counted as a turn as well, every crest was flown at the turn the lift leaves there, a third of
+   the push-over). A climb or a dive meets the air with the roof (`DragAt`), so it has its own top
+   speed. Braking and the whole bend share one envelope (a friction circle, down to `brakeGripMin`;
+   the body tilts back to brake with the lift a crest or a pull-up is using); so does speeding up
+   from the start. Push-over and pull-up, the sink limit on the approach (`maxSink` over
    `sinkApproach`), the gentle arrival (`arriveDecel` over `arriveLength`), and a stop at the end. Two
    slowings close together are merged into one (`humpSpan`, `humpMerge`).
 2. **Room.** The car strays off its line more the faster it flies, so where the free room across the

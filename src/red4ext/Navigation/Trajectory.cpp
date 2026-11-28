@@ -57,6 +57,22 @@ float Circumradius(Vec3 a, Vec3 b, Vec3 c) {
   const float area2 = Len(Cross(Sub(b, a), Sub(c, a)));
   return area2 < 1e-6f ? 1e6f : ab * bc * ca / (2.0f * area2);
 }
+
+// Radius of the level part of the bend through three points: the circle through them, its curvature
+// vector (towards the centre, 1 / radius long) less its vertical part (1e6 when level). Up and down
+// are the lift's (crest, pull-up limits); counted as a turn too, every crest was flown at the
+// sideways limit the lift leaves there (LateralAt), a third of the push-over's.
+float LevelRadius(Vec3 a, Vec3 b, Vec3 c) {
+  const Vec3 u = Sub(a, b), w = Sub(c, b), n = Cross(u, w);
+  const float n2 = Dot(n, n);
+  if (n2 < 1e-6f) {
+    return 1e6f;
+  }
+  const Vec3 centre = Mul(Add(Mul(Cross(w, n), Dot(u, u)), Mul(Cross(n, u), Dot(w, w))), 0.5f / n2);
+  const float r2 = Dot(centre, centre);
+  const float level = std::hypot(centre.x, centre.y) / std::max(r2, 1e-6f);
+  return level < 1e-6f ? 1e6f : 1.0f / level;
+}
 } // namespace
 
 const char *LimitName(TrajectorySample::Limit aLimit) {
@@ -131,9 +147,11 @@ Trajectory BuildTrajectory(const VehicleSpec &aSpec, const std::vector<Vec3> &aL
   const float total = s.back();
   const float lateral = aSpec.margin * Lateral(aSpec), pullUp = aSpec.margin * PullUp(aSpec);
 
-  // geometry: direction and bend vector over bendSpan, bend radius over radiusSpan
+  // geometry: direction and bend vector over bendSpan, bend radius over radiusSpan: the whole bend's
+  // (braking and speeding up share their grip with it: the drone's body tilts back to brake, with the
+  // lift a crest or a pull-up is using) and its level part's (the turn: up and down are the lift's)
   std::vector<Vec3> tangent(n), bend(n, Vec3{0, 0, 0});
-  std::vector<float> radius(n, 1e6f);
+  std::vector<float> radius(n, 1e6f), levelRadius(n, 1e6f);
   for (size_t i = 0; i < n; ++i) {
     const Vec3 a = At(s, p, s[i] - aParams.bendSpan), c = At(s, p, s[i] + aParams.bendSpan);
     const Vec3 ab = Sub(p[i], a), bc = Sub(c, p[i]);
@@ -143,7 +161,9 @@ Trajectory BuildTrajectory(const VehicleSpec &aSpec, const std::vector<Vec3> &aL
       bend[i] = Mul(Sub(Mul(bc, 1.0f / l2), Mul(ab, 1.0f / l1)), 2.0f / (l1 + l2));
     }
     if (i > 0 && i + 1 < n) {
-      radius[i] = Circumradius(At(s, p, s[i] - aParams.radiusSpan), p[i], At(s, p, s[i] + aParams.radiusSpan));
+      const Vec3 ra = At(s, p, s[i] - aParams.radiusSpan), rc = At(s, p, s[i] + aParams.radiusSpan);
+      radius[i] = Circumradius(ra, p[i], rc);
+      levelRadius[i] = LevelRadius(ra, p[i], rc);
     }
   }
 
@@ -191,7 +211,7 @@ Trajectory BuildTrajectory(const VehicleSpec &aSpec, const std::vector<Vec3> &aL
       // acceleration is worked out from: over a short tight bend the radius alone ran past the limit
       const Vec3 across = Sub(bend[i], Mul(tangent[i], Dot(bend[i], tangent[i])));
       const float level = std::hypot(across.x, across.y);
-      const float curve = std::max(1.0f / std::max(radius[i], 1.0f), level);
+      const float curve = std::max(1.0f / std::max(levelRadius[i], 1.0f), level);
       // the fastest speed whose bend fits, by bisection under the speed-free bound: the drifted nose turns the car
       // only with the surge the drag leaves at that speed, over a crest the lift goes into pushing over and turns the
       // car less (LateralAt), and at the car's top speed the surge hold flies it at FlownTop, past the plan's top, so

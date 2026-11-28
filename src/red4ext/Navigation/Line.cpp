@@ -50,9 +50,11 @@ namespace {
 // The heights also cost their height over the band's floor (the floor clearance over the terrain),
 // exponentially past aFree; aPull sets the cost's slope there to balance the bend at
 // lineHeightWavelength. Without it nothing holds the line down and smooth arcs peak far higher
-// than what they clear.
+// than what they clear. aWeight (one per point, or empty for 1): each point's bend weighted up where
+// it costs the car speed (HeightTurnCost); a coarse point takes the heaviest of its stretch.
 void SolveHeights(std::vector<float> &aZ, const std::vector<float> &aLo, const std::vector<float> &aHi,
-                  int aIterations, float aSpacing, float aPull, float aFree, float aScale) {
+                  int aIterations, float aSpacing, float aPull, float aFree, float aScale,
+                  const std::vector<float> &aWeight = {}) {
   const size_t n = aZ.size();
   for (size_t stride : {16u, 8u, 4u, 2u, 1u}) {
     std::vector<size_t> idx;
@@ -66,7 +68,7 @@ void SolveHeights(std::vector<float> &aZ, const std::vector<float> &aLo, const s
     if (m < 7) {
       continue;
     }
-    std::vector<float> s(m), slo(m), shi(m), next(m);
+    std::vector<float> s(m), slo(m), shi(m), next(m), wk(m, 1.0f), wb(m, 0.0f);
     // the pull in this level's units: the bend energy per point scales with spacing^4
     const float spacing = aSpacing * float(stride);
     const float pull = aPull * spacing * spacing * spacing * spacing;
@@ -78,6 +80,9 @@ void SolveHeights(std::vector<float> &aZ, const std::vector<float> &aLo, const s
       for (size_t i = from; i <= to; ++i) {
         slo[k] = std::max(slo[k], aLo[i]);
         shi[k] = std::min(shi[k], aHi[i]);
+        if (!aWeight.empty()) {
+          wk[k] = std::max(wk[k], aWeight[i]);
+        }
       }
       if (slo[k] > shi[k] || k < 2 || k + 2 >= m) {
         slo[k] = shi[k] = s[k];
@@ -86,6 +91,9 @@ void SolveHeights(std::vector<float> &aZ, const std::vector<float> &aLo, const s
     }
     for (int it = 0; it < aIterations; ++it) {
       next = s;
+      for (size_t k = 1; k + 1 < m; ++k) {
+        wb[k] = wk[k] * (s[k - 1] - 2.0f * s[k] + s[k + 1]);
+      }
       for (size_t k = 2; k + 2 < m; ++k) {
         // the height cost rises exponentially past aFree over the band's floor (aScale metres per
         // e-fold), and is nothing below it, so small heights do not matter (a pull in proportion to
@@ -95,8 +103,10 @@ void SolveHeights(std::vector<float> &aZ, const std::vector<float> &aLo, const s
           steep = pull * std::exp(std::min(over / aScale, 20.0f));
           push = aScale * (steep - pull);
         }
-        float g = s[k - 2] - 4.0f * s[k - 1] + 6.0f * s[k] - 4.0f * s[k + 1] + s[k + 2] + push;
-        next[k] = std::clamp(s[k] - 1.6f / (16.0f + steep) * g, slo[k], shi[k]); // stable below 2 / (16 + slope)
+        // d/ds of the weighted squared second differences (unweighted: s[k-2] - 4 s[k-1] + 6 s[k] - ...)
+        float g = wb[k - 1] - 2.0f * wb[k] + wb[k + 1] + push;
+        const float w = std::max({wk[k - 1], wk[k], wk[k + 1]});
+        next[k] = std::clamp(s[k] - 1.6f / (16.0f * w + steep) * g, slo[k], shi[k]); // stable below 2 / (16 w + slope)
       }
       s.swap(next);
     }
@@ -109,6 +119,106 @@ void SolveHeights(std::vector<float> &aZ, const std::vector<float> &aLo, const s
     }
   }
 }
+
+// The speed the car would carry at each point without the line's bends: its top speed, speeding up
+// from rest at the start and braking to a stop at the end as Vehicle.hpp plans it.
+std::vector<float> FreeSpeed(const std::vector<Vec3> &aPts, const VehicleSpec &aCar) {
+  const size_t n = aPts.size();
+  std::vector<float> free(n, TopSpeed(aCar));
+  if (n == 0) {
+    return free;
+  }
+  free[0] = 0.0f;
+  for (size_t i = 1; i < n; ++i) {
+    free[i] = std::min(free[i], std::sqrt(free[i - 1] * free[i - 1] + 2.0f * Accel(aCar, free[i - 1]) * Distance(aPts[i - 1], aPts[i])));
+  }
+  free[n - 1] = 0.0f;
+  for (size_t i = n - 1; i-- > 0;) {
+    free[i] = std::min(free[i], std::sqrt(free[i + 1] * free[i + 1] + 2.0f * PlanDecel(aCar, free[i + 1]) * Distance(aPts[i], aPts[i + 1])));
+  }
+  return free;
+}
+
+// How much each point's vertical bend costs the car, as TurnCost does across: the bend's vertical
+// acceleration at the speed the car would carry there (FreeSpeed, at most what the level bend
+// allows) against what the car has for it, 1 where it costs nothing. Pulling up, the lift
+// (margin x PullUp). Pushing over, at most pushOver, and less where the point also turns: drone
+// style the body tilts into a turn only through the lift (LateralAt), so a bend over a crest needs
+// the lift that turn takes, and only the rest of gravity is free to push over with. Solved alone,
+// the heights put crests on the bends, which the car then took at a third of its turn.
+std::vector<float> HeightTurnCost(const std::vector<Vec3> &aPts, const PlanParams &aParams) {
+  const size_t n = aPts.size();
+  const auto &car = aParams.vehicle;
+  const float g = 9.81f * car.gravityFactor;
+  const float up = std::max(car.margin * PullUp(car), 1.0f);
+  const auto free = FreeSpeed(aPts, car);
+  std::vector<float> cost(n, 1.0f);
+  for (size_t i = 2; i + 2 < n; ++i) {
+    const Vec3 &a = aPts[i - 2], &p = aPts[i], &b = aPts[i + 2];
+    const float h1 = std::hypot(p.x - a.x, p.y - a.y), h2 = std::hypot(b.x - p.x, b.y - p.y);
+    const float l1 = Distance(a, p), l2 = Distance(p, b);
+    if (h1 < 1.0f || h2 < 1.0f) {
+      continue;
+    }
+    const float dot = std::clamp(((p.x - a.x) * (b.x - p.x) + (p.y - a.y) * (b.y - p.y)) / (h1 * h2), -1.0f, 1.0f);
+    const float level = std::acos(dot) / (0.5f * (h1 + h2));
+    const float vertical = (std::atan2(b.z - p.z, h2) - std::atan2(p.z - a.z, h1)) / (0.5f * (l1 + l2));
+    float v = free[i];
+    if (level > 1e-6f) {
+      v = std::min(v, std::sqrt(car.margin * Lateral(car, v) / level));
+    }
+    const float across = v * v * level, bend = v * v * vertical;
+    if (bend >= 0.0f) {
+      cost[i] = std::max(1.0f, bend / up);
+      continue;
+    }
+    // the least vertical acceleration (from the thrust, gravity's share included) the turn needs
+    float lo = 0.0f, hi = g;
+    if (car.margin * LateralAt(car, 0.0f, v) < across) {
+      for (int k = 0; k < 16; ++k) {
+        const float mid = 0.5f * (lo + hi);
+        (car.margin * LateralAt(car, mid, v) >= across ? hi : lo) = mid;
+      }
+      lo = hi;
+    }
+    // at most gravity's own parabola (no turn: g, the thrust off) before the thrusters push down
+    const float down = std::max(std::min(car.pushOver, g - lo), 0.5f);
+    cost[i] = std::max(1.0f, -bend / down);
+  }
+  return cost;
+}
+
+// The floor clearance (soft: room for street furniture the map lacks) gives way either side of
+// anything low overhead, so the line can dip under it no tighter than the car bends vertically at
+// the speed it would carry there (aFree): a parabola of radius v^2 / a under each ceiling, a the
+// tighter of push-over and pull-up. Held to the full clearance up to a squeeze (Band puts the
+// line in the middle of the gap there), the line notched down and up again within one point. Never
+// below the gap's floor (aBottom).
+void EaseUnderCeilings(std::vector<float> &aLo, const std::vector<float> &aHi, const std::vector<float> &aBottom,
+                       const std::vector<float> &aAlong, const std::vector<float> &aFree, const PlanParams &aParams) {
+  const size_t n = aLo.size();
+  const auto &car = aParams.vehicle;
+  const float bend = std::max(std::min(car.pushOver, car.margin * PullUp(car)), 1.0f);
+  const std::vector<float> lo = aLo;
+  for (size_t j = 0; j < n; ++j) {
+    if (!std::isfinite(aHi[j])) {
+      continue;
+    }
+    for (int dir : {-1, 1}) {
+      for (long i = long(j) + dir; i >= 0 && i < long(n); i += dir) {
+        const float ds = std::abs(aAlong[i] - aAlong[j]);
+        const float v = std::max(aFree[i], 10.0f);
+        const float cap = aHi[j] + ds * ds * bend / (2.0f * v * v);
+        if (cap - aHi[j] > aParams.lineFloorClearance) {
+          break;
+        }
+        if (cap < aLo[i] && std::isfinite(aBottom[i])) {
+          aLo[i] = std::max(std::min(aLo[i], cap), std::min(aBottom[i], lo[i]));
+        }
+      }
+    }
+  }
+}
 } // namespace
 
 void SmoothHeights(const NavMap &aMap, std::vector<Vec3> &aPts, const PlanParams &aParams) {
@@ -117,6 +227,7 @@ void SmoothHeights(const NavMap &aMap, std::vector<Vec3> &aPts, const PlanParams
     return;
   }
   std::vector<float> along(n, 0.0f), lo(n), hi(n), z(n), aboveLo(n, kInf), aboveHi(n, kInf), aboveBottom(n, kInf);
+  std::vector<float> bottom(n, kInf), ceiling(n, kInf); // the gap's floor, and the band's top under a ceiling
   for (size_t i = 0; i < n; ++i) {
     along[i] = i ? along[i - 1] + Distance(aPts[i - 1], aPts[i]) : 0.0f;
     z[i] = lo[i] = hi[i] = aPts[i].z;
@@ -130,6 +241,10 @@ void SmoothHeights(const NavMap &aMap, std::vector<Vec3> &aPts, const PlanParams
     Gap gap;
     if (aMap.FindGap(aPts[i].x, aPts[i].y, aPts[i].z, gap)) {
       Band(gap, along[i], along.back(), aParams, lo[i], hi[i]);
+      bottom[i] = gap.bottom;
+      if (std::isfinite(gap.top)) {
+        ceiling[i] = hi[i];
+      }
       // a floor that is a thin slab with room under it (a beam, a skybridge) is no street:
       // lineCeilingClearance over it is enough (the full floor clearance humps the line over it,
       // a crest the car slows for)
@@ -164,6 +279,7 @@ void SmoothHeights(const NavMap &aMap, std::vector<Vec3> &aPts, const PlanParams
       }
     }
   }
+  EaseUnderCeilings(lo, ceiling, bottom, along, FreeSpeed(aPts, aParams.vehicle), aParams);
   SolveHeights(z, lo, hi, aParams.lineHeightIterations, spacing, pull, aParams.lineHeightFree, aParams.lineHeightScale);
   if (ceilings) {
     std::vector<float> zFree = z, hiFree(n, kInf);
@@ -229,9 +345,25 @@ void SmoothHeights(const NavMap &aMap, std::vector<Vec3> &aPts, const PlanParams
       spdlog::info("[Planner] heights: {} points taken over what was overhead", over);
     }
   }
-  // a leg not free at its solved heights: its points pinned where they were and the heights solved
-  // again around them, so the neighbours blend in (put back alone they leave a spike)
-  for (int round = 0; round < 4; ++round) {
+  // rounds as SmoothLateral's: the vertical bends that cost the car speed (HeightTurnCost) weighted up
+  // by that cost and the heights solved again, so they spread over more line
+  std::vector<float> weight;
+  for (int round = 0; round < aParams.lineHeightTurnRounds; ++round) {
+    std::vector<Vec3> now = aPts;
+    for (size_t i = 0; i < n; ++i) {
+      now[i].z = z[i];
+    }
+    const auto cost = HeightTurnCost(now, aParams);
+    weight.resize(n, 1.0f);
+    for (size_t i = 0; i < n; ++i) {
+      weight[i] = std::min(weight[i] * cost[i], aParams.lineTurnWeightMax);
+    }
+    SolveHeights(z, lo, hi, aParams.lineHeightIterations, spacing, pull, aParams.lineHeightFree, aParams.lineHeightScale, weight);
+  }
+  // a leg not free at its solved heights: its points held on the side of where they were that the
+  // solve went past (solved too low, no lower than that; too high, no higher) and the heights solved
+  // again, so the neighbours blend in (put back alone they leave a spike; pinned there, a kink)
+  for (int round = 0; round < 6; ++round) {
     bool pinned = false;
     std::vector<Vec3> at = aPts;
     for (size_t i = 0; i < n; ++i) {
@@ -240,7 +372,14 @@ void SmoothHeights(const NavMap &aMap, std::vector<Vec3> &aPts, const PlanParams
     for (size_t i = 0; i + 1 < n; ++i) {
       if ((z[i] != aPts[i].z || z[i + 1] != aPts[i + 1].z) && !LegRunFree(aMap, at, i)) {
         for (size_t k : {i, i + 1}) {
-          lo[k] = hi[k] = z[k] = aPts[k].z;
+          if (z[k] < aPts[k].z - 0.01f) {
+            lo[k] = std::max(lo[k], aPts[k].z);
+          } else if (z[k] > aPts[k].z + 0.01f) {
+            hi[k] = std::min(hi[k], aPts[k].z);
+          } else {
+            lo[k] = hi[k] = aPts[k].z;
+          }
+          z[k] = std::clamp(z[k], lo[k], hi[k]);
         }
         pinned = true;
       }
@@ -248,7 +387,7 @@ void SmoothHeights(const NavMap &aMap, std::vector<Vec3> &aPts, const PlanParams
     if (!pinned) {
       break;
     }
-    SolveHeights(z, lo, hi, aParams.lineHeightIterations, spacing, pull, aParams.lineHeightFree, aParams.lineHeightScale);
+    SolveHeights(z, lo, hi, aParams.lineHeightIterations, spacing, pull, aParams.lineHeightFree, aParams.lineHeightScale, weight);
   }
   std::vector<Vec3> solved = aPts;
   for (size_t i = 0; i < n; ++i) {
@@ -346,25 +485,17 @@ void SolveLateral(std::vector<float> &d, const std::vector<float> &lo, const std
 }
 
 // How much each point's turn costs the car: the speed it would carry there without its turns
-// (the car's top speed, speeding up from the start and braking to the end as Vehicle.hpp plans it)
-// against what the turn allows (the planned lateral limit / bend), squared; 1 where the turn costs
-// nothing.
+// (FreeSpeed) against what the turn allows (the planned lateral limit at that speed / bend),
+// squared; 1 where the turn costs nothing. (The speed-free lateral is a fifth more than the car has
+// near its top speed, where the drag leaves the drifted nose little surge.)
 std::vector<float> TurnCost(const std::vector<Vec3> &aPts, const PlanParams &aParams) {
   const size_t n = aPts.size();
   const auto &car = aParams.vehicle;
-  const float lateral = car.margin * Lateral(car);
-  std::vector<float> flat(n, 0.0f), free(n, TopSpeed(car)), cost(n, 1.0f);
+  std::vector<float> flat(n, 0.0f), cost(n, 1.0f);
   for (size_t i = 1; i < n; ++i) {
     flat[i] = std::hypot(aPts[i].x - aPts[i - 1].x, aPts[i].y - aPts[i - 1].y);
   }
-  free[0] = 0.0f;
-  for (size_t i = 1; i < n; ++i) {
-    free[i] = std::min(free[i], std::sqrt(free[i - 1] * free[i - 1] + 2.0f * Accel(car, free[i - 1]) * Distance(aPts[i - 1], aPts[i])));
-  }
-  free[n - 1] = 0.0f;
-  for (size_t i = n - 1; i-- > 0;) {
-    free[i] = std::min(free[i], std::sqrt(free[i + 1] * free[i + 1] + 2.0f * PlanDecel(car, free[i + 1]) * Distance(aPts[i], aPts[i + 1])));
-  }
+  const auto free = FreeSpeed(aPts, car);
   for (size_t i = 2; i + 2 < n; ++i) {
     float h1 = flat[i - 1] + flat[i], h2 = flat[i + 1] + flat[i + 2];
     if (h1 < 1.0f || h2 < 1.0f) {
@@ -374,7 +505,7 @@ std::vector<float> TurnCost(const std::vector<Vec3> &aPts, const PlanParams &aPa
     float bx = (aPts[i + 2].x - aPts[i].x) / h2, by = (aPts[i + 2].y - aPts[i].y) / h2;
     float turn = std::acos(std::clamp(ax * bx + ay * by, -1.0f, 1.0f)) / (0.5f * (h1 + h2));
     if (turn > 1e-6f) {
-      cost[i] = std::max(1.0f, free[i] * free[i] * turn / lateral);
+      cost[i] = std::max(1.0f, free[i] * free[i] * turn / (car.margin * Lateral(car, free[i])));
     }
   }
   return cost;
@@ -445,19 +576,44 @@ void SmoothLateral(const NavMap &aMap, std::vector<Vec3> &aPts, const PlanParams
     const float rate = 1.6f / (16.0f * heaviest + 64.0f * w); // stable below 2 / (16 weight + 64 w)
     SolveLateral(d, lo, hi, normal, aPts, weight, w, rate, aParams.lineCorridorIterations);
   }
+  auto bad = [&](const std::vector<Vec3> &aAt, size_t i) {
+    const bool moved = aAt[i].x != aPts[i].x || aAt[i].y != aPts[i].y || aAt[i + 1].x != aPts[i + 1].x || aAt[i + 1].y != aPts[i + 1].y;
+    return moved && (!LegRunFree(aMap, aAt, i) || ClearSides(aMap, aAt[i], aAt[i + 1], aParams.lineSide) <
+                                                       std::min(1.0f, ClearSides(aMap, aPts[i], aPts[i + 1], aParams.lineSide)));
+  };
   std::vector<Vec3> solved = aPts;
-  for (size_t i = 0; i < n; ++i) {
-    solved[i].x += normal[i].x * d[i];
-    solved[i].y += normal[i].y * d[i];
+  auto place = [&]() {
+    for (size_t i = 0; i < n; ++i) {
+      solved[i] = {aPts[i].x + normal[i].x * d[i], aPts[i].y + normal[i].y * d[i], aPts[i].z};
+    }
+  };
+  place();
+  // a leg not free (or closer to the sides than it was) at the solved offsets: its points held where
+  // they were and the offsets solved again round them, so the neighbours blend in (put back alone
+  // they left a step: 2.7 m across in 5 m, flown at 23 m/s)
+  for (int round = 0; round < 4; ++round) {
+    bool pinned = false;
+    for (size_t i = 0; i + 1 < n; ++i) {
+      if (bad(solved, i)) {
+        lo[i] = hi[i] = d[i] = 0.0f;
+        lo[i + 1] = hi[i + 1] = d[i + 1] = 0.0f;
+        pinned = true;
+      }
+    }
+    if (!pinned) {
+      break;
+    }
+    float heaviest = 1.0f;
+    for (float x : weight) {
+      heaviest = std::max(heaviest, x);
+    }
+    SolveLateral(d, lo, hi, normal, aPts, weight, w, 1.6f / (16.0f * heaviest + 64.0f * w), aParams.lineCorridorIterations);
+    place();
   }
   for (int round = 0; round < 8; ++round) {
     bool reverted = false;
     for (size_t i = 0; i + 1 < n; ++i) {
-      bool moved = solved[i].x != aPts[i].x || solved[i].y != aPts[i].y || solved[i + 1].x != aPts[i + 1].x ||
-                   solved[i + 1].y != aPts[i + 1].y;
-      if (moved && (!LegRunFree(aMap, solved, i) ||
-                    ClearSides(aMap, solved[i], solved[i + 1], aParams.lineSide) <
-                        std::min(1.0f, ClearSides(aMap, aPts[i], aPts[i + 1], aParams.lineSide)))) {
+      if (bad(solved, i)) {
         solved[i] = aPts[i];
         solved[i + 1] = aPts[i + 1];
         reverted = true;
@@ -468,6 +624,123 @@ void SmoothLateral(const NavMap &aMap, std::vector<Vec3> &aPts, const PlanParams
     }
   }
   aPts = solved;
+}
+
+// The path across was solved at the line's earlier heights. Where SmoothHeights then brought it
+// down beside something it had been over (a stair tower under a line 15 m above its top, passed a
+// metre off, where the room cap slowed the car from 60 m/s to 15), the line is pushed out there: by
+// what brings it to lineCorridorMargin, as far as the other side has room, easing in and out along
+// a raised cosine long enough that the push bends the line no tighter than the car's tightest turn
+// at the speed it would carry there (FreeSpeed). Re-solving the path across instead moved other
+// stretches onto new obstacles (whole), or left a dent with a 74 m bend at either end (round the
+// pinch alone). A push whose legs are not free is left out whole.
+void PushOutOfPinches(const NavMap &aMap, std::vector<Vec3> &aPts, const PlanParams &aParams) {
+  const size_t n = aPts.size();
+  if (aParams.linePinchClear <= 0.0f || n < 12) {
+    return;
+  }
+  const auto &car = aParams.vehicle;
+  std::vector<float> along(n, 0.0f), shift(n, 0.0f);
+  std::vector<Vec3> normal(n, {0.0f, 0.0f, 0.0f});
+  for (size_t i = 1; i < n; ++i) {
+    along[i] = along[i - 1] + Distance(aPts[i - 1], aPts[i]);
+  }
+  const auto free = FreeSpeed(aPts, car);
+  const float step = 0.5f, margin = aParams.lineCorridorMargin;
+  for (size_t i = 1; i + 1 < n; ++i) {
+    if ((aParams.lineTakeoff && along[i] <= aParams.lineFloorEnds) || (aParams.lineLanding && along.back() - along[i] <= aParams.lineFloorEnds)) {
+      continue;
+    }
+    const float tx = aPts[i + 1].x - aPts[i - 1].x, ty = aPts[i + 1].y - aPts[i - 1].y, tl = std::hypot(tx, ty);
+    if (tl < 1e-3f) {
+      continue;
+    }
+    normal[i] = {ty / tl, -tx / tl, 0.0f}; // to the right of the line
+    float extent[2];
+    for (int s = 0; s < 2; ++s) {
+      const float sign = s ? -1.0f : 1.0f;
+      float r = step;
+      while (r <= aParams.lineCorridorMax &&
+             aMap.IsFree(aPts[i].x + normal[i].x * r * sign, aPts[i].y + normal[i].y * r * sign, aPts[i].z)) {
+        r += step;
+      }
+      extent[s] = r - step;
+    }
+    // the near side under linePinchClear, the push towards the far side (+ right)
+    const int nearSide = extent[0] < extent[1] ? 0 : 1;
+    if (extent[nearSide] >= aParams.linePinchClear) {
+      continue;
+    }
+    const float push = std::min(margin - extent[nearSide], std::max(extent[1 - nearSide] - margin, 0.0f));
+    if (push > 0.5f) {
+      shift[i] = nearSide == 0 ? -push : push;
+    }
+  }
+  // runs of pinched points (within 10 m of each other, the same way) pushed as one: their largest push
+  // held over the run, eased in and out either side
+  struct Run {
+    size_t from, to;
+    float push;
+  };
+  std::vector<Run> runs;
+  for (size_t i = 0; i < n; ++i) {
+    if (shift[i] == 0.0f) {
+      continue;
+    }
+    if (!runs.empty() && along[i] - along[runs.back().to] <= 10.0f && (shift[i] > 0.0f) == (runs.back().push > 0.0f)) {
+      runs.back().to = i;
+      runs.back().push = std::abs(shift[i]) > std::abs(runs.back().push) ? shift[i] : runs.back().push;
+    } else {
+      runs.push_back({i, i, shift[i]});
+    }
+  }
+  if (runs.empty()) {
+    return;
+  }
+  int kept = 0;
+  for (const Run &run : runs) {
+    // raised cosine over w: its sharpest bend is A pi^2 / (2 w^2), held to the car's tightest turn
+    float v = 0.0f;
+    for (size_t i = run.from; i <= run.to; ++i) {
+      v = std::max(v, free[i]);
+    }
+    v = std::max(v, 10.0f);
+    const float radius = v * v / std::max(car.margin * Lateral(car, v), 1.0f);
+    const float a = std::abs(run.push);
+    const float w = std::max(3.14159265f * std::sqrt(a * radius / 2.0f), 20.0f);
+    std::vector<Vec3> moved = aPts;
+    size_t first = n, last = 0;
+    for (size_t i = 1; i + 1 < n; ++i) {
+      if (normal[i].x == 0.0f && normal[i].y == 0.0f) {
+        continue;
+      }
+      const float before = along[run.from] - along[i], after = along[i] - along[run.to];
+      const float out = std::max(before, after);
+      if (out >= w) {
+        continue;
+      }
+      const float k = out <= 0.0f ? 1.0f : 0.5f * (1.0f + std::cos(3.14159265f * out / w));
+      moved[i].x += normal[i].x * run.push * k;
+      moved[i].y += normal[i].y * run.push * k;
+      first = std::min(first, i);
+      last = std::max(last, i);
+    }
+    if (first > last) {
+      continue;
+    }
+    bool ok = true;
+    for (size_t i = first > 0 ? first - 1 : 0; i <= last && i + 1 < n && ok; ++i) {
+      ok = LegRunFree(aMap, moved, i) &&
+           ClearSides(aMap, moved[i], moved[i + 1], aParams.lineSide) >= std::min(1.0f, ClearSides(aMap, aPts[i], aPts[i + 1], aParams.lineSide));
+    }
+    if (ok) {
+      aPts = std::move(moved);
+      ++kept;
+    }
+  }
+  if (kept) {
+    spdlog::info("[Planner] line: {} of {} pinch(es) pushed out", kept, runs.size());
+  }
 }
 
 } // namespace
@@ -618,6 +891,7 @@ std::vector<Vec3> Line(const NavMap &aMap, const std::vector<Vec3> &aRoute, cons
     pts = Respace(aMap, pts, aParams.lineSpacing);
     SmoothHeights(aMap, pts, aParams);
   }
+  PushOutOfPinches(aMap, pts, aParams);
   spdlog::info("[Planner] line stages: passes {:.0f} ms, across {:.0f} ms, heights {:.0f} ms ({} points)", passesMs,
                lateralMs, ms(t2), pts.size());
   return pts;

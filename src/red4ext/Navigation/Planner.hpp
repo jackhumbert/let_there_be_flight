@@ -137,6 +137,14 @@ struct PlanParams {
   // (SmoothLateral, TurnCost); 0 = the smoothest shape alone. The car's limits come from vehicle.
   int lineTurnRounds = 1;
   float lineTurnWeightMax = 6.721f;  // the most a bend's weight grows
+  // the same for the heights (SmoothHeights, HeightTurnCost): each vertical bend weighted by the speed
+  // it costs the car, a crest on a bend by the turn's share of the lift too; 0 = the smoothest heights
+  int lineHeightTurnRounds = 1;
+  // m: a point the heights left closer than this to something on one side, with room on the other, is
+  // pushed out to lineCorridorMargin, eased in and out no tighter than the car turns (PushOutOfPinches);
+  // 0 = off. Every point inside lineCorridorMargin taken, street canyons the trajectory had no trouble
+  // with were bent too.
+  float linePinchClear = 3.0f;
   // the car flying the line (Vehicle.hpp); the Autopilot passes its own (FlightVehicleModel), the
   // default is the Shion in drone style
   VehicleSpec vehicle;
@@ -197,8 +205,8 @@ PlanResult PlanWithRetries(const NavMap &aMap, Vec3 aStart, Vec3 aGoal, const Pl
 
 // PlanWithRetries, then the line's slots whose room would cost the car too much speed
 // (Trajectory.hpp's room caps, over slotDetour*): the route searched again round them (Avoid), and
-// round any the new line finds, up to three searches; kept when its line has none left, takes at most
-// 20% longer and loses less speed in dips (DipLoss); otherwise the first line, flown slower there. A small slowdown is flown, a large one routed round.
+// round any the new line finds, up to three searches; the line whose trajectory is fastest is kept
+// (the first one flown slower in its slots, or a detour). A small slowdown is flown, a large one routed round.
 PlanResult PlanRace(const NavMap &aMap, Vec3 aStart, Vec3 aGoal, const PlanParams &aParams,
                     const std::function<void(const PlanResult &)> &aAttempt = {});
 
