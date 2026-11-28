@@ -24,6 +24,9 @@ jobs:
     - name: The repo stands alone (no private tooling, sessions or machine paths)
       run: python tools/maintenance/check_public.py
 
+    - name: Every language has every English key
+      run: python tools/packaging/check_localization.py
+
     # the archive is packed in the build (CMAKE_CI_BUILD turns LTBF_PACK_ARCHIVE on): the WolvenKit CLI is downloaded
     # and needs nothing of the game's
     - name: Configure CMake

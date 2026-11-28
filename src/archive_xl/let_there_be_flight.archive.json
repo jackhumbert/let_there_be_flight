@@ -2,7 +2,22 @@
   "localization": {
     "onscreens": {
       "en-us": "user\\jackhumbert\\localization\\let_there_be_flight.en-us.json",
-      "es-es": "user\\jackhumbert\\localization\\let_there_be_flight.es-es.json"
+      "es-es": "user\\jackhumbert\\localization\\let_there_be_flight.es-es.json",
+      "ar-ar": "user\\jackhumbert\\localization\\let_there_be_flight.ar-ar.json",
+      "cz-cz": "user\\jackhumbert\\localization\\let_there_be_flight.cz-cz.json",
+      "de-de": "user\\jackhumbert\\localization\\let_there_be_flight.de-de.json",
+      "es-mx": "user\\jackhumbert\\localization\\let_there_be_flight.es-mx.json",
+      "fr-fr": "user\\jackhumbert\\localization\\let_there_be_flight.fr-fr.json",
+      "hu-hu": "user\\jackhumbert\\localization\\let_there_be_flight.hu-hu.json",
+      "it-it": "user\\jackhumbert\\localization\\let_there_be_flight.it-it.json",
+      "jp-jp": "user\\jackhumbert\\localization\\let_there_be_flight.jp-jp.json",
+      "kr-kr": "user\\jackhumbert\\localization\\let_there_be_flight.kr-kr.json",
+      "pl-pl": "user\\jackhumbert\\localization\\let_there_be_flight.pl-pl.json",
+      "pt-br": "user\\jackhumbert\\localization\\let_there_be_flight.pt-br.json",
+      "th-th": "user\\jackhumbert\\localization\\let_there_be_flight.th-th.json",
+      "tr-tr": "user\\jackhumbert\\localization\\let_there_be_flight.tr-tr.json",
+      "ua-ua": "user\\jackhumbert\\localization\\let_there_be_flight.ua-ua.json",
+      "zh-tw": "user\\jackhumbert\\localization\\let_there_be_flight.zh-tw.json"
     }
   },
   "streaming": {

@@ -732,6 +732,41 @@
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
               "femaleVariant": "Hide the flight keys from the input hints. Only Enable / Disable Flight, Autopilot and, while the Autopilot flies, the cinematic camera stay. The keys still work."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Standard",
+              "femaleVariant": "Standard"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Hover-Fly",
+              "femaleVariant": "Hover & Fly"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Hover",
+              "femaleVariant": "Hover"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Fly",
+              "femaleVariant": "Fly"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Autopilot",
+              "femaleVariant": "Autopilot"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Drone",
+              "femaleVariant": "Drone"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Anti-Gravity-Drone",
+              "femaleVariant": "Anti-Gravity Drone"
             }
           ]
         }

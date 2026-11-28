@@ -56,17 +56,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Yaw",
-              "femaleVariant": "Virar"
+              "femaleVariant": "Guiñada"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Pitch",
-              "femaleVariant": "Inclinación"
+              "femaleVariant": "Cabeceo"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Roll",
-              "femaleVariant": "Cabeceo"
+              "femaleVariant": "Alabeo"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -246,32 +246,32 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Yaw-Left",
-              "femaleVariant": "Virar a la izquierda"
+              "femaleVariant": "Guiñada a la izquierda"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Yaw-Right",
-              "femaleVariant": "Virar a la derecha"
+              "femaleVariant": "Guiñada a la derecha"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Pitch-Forward",
-              "femaleVariant": "Inclinación hacia delante"
+              "femaleVariant": "Cabeceo hacia delante"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Pitch-Backward",
-              "femaleVariant": "Inclinación hacia atrás"
+              "femaleVariant": "Cabeceo hacia atrás"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Roll-Left",
-              "femaleVariant": "Cabeceo a la izquierda"
+              "femaleVariant": "Alabeo a la izquierda"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Roll-Right",
-              "femaleVariant": "Cabeceo a la derecha"
+              "femaleVariant": "Alabeo a la derecha"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -732,6 +732,41 @@
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
               "femaleVariant": "Oculta las teclas de vuelo de las indicaciones de controles. Solo quedan Activar / Desactivar vuelo, Piloto automático y, mientras vuela el piloto automático, la cámara cinemática. Las teclas siguen funcionando."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Standard",
+              "femaleVariant": "Estándar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Hover-Fly",
+              "femaleVariant": "Flotar y volar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Hover",
+              "femaleVariant": "Flotar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Fly",
+              "femaleVariant": "Volar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Autopilot",
+              "femaleVariant": "Piloto automático"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Drone",
+              "femaleVariant": "Dron"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Anti-Gravity-Drone",
+              "femaleVariant": "Dron antigravedad"
             }
           ]
         }

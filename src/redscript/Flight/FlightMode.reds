@@ -41,7 +41,17 @@ public abstract native class FlightMode extends IScriptable {
   public func Teleported() -> Void {
     this.NativeTeleported();
   }
+  // the mode's English name, also what tools and other mods match a mode by; GetDisplayName is what the player reads
   public func GetDescription() -> String = this.NativeDescription();
+
+  // The name shown on the HUD and in the mode-change message: the localization key LTBF-Mode-<name> ("Hover & Fly" is
+  // LTBF-Mode-Hover-Fly), or the English name for a mode with no key, such as another mod's.
+  public func GetDisplayName() -> String {
+    let name = this.GetDescription();
+    let key = "LTBF-Mode-" + StrReplaceAll(StrReplaceAll(name, " & ", "-"), " ", "-");
+    let text = GetLocalizedTextByKey(StringToName(key));
+    return StrLen(text) == 0 || Equals(text, key) ? name : text;
+  }
 
   public func Update(timeDelta: Float) -> Void {
     this.NativeUpdate(timeDelta);

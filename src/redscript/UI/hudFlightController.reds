@@ -215,7 +215,7 @@ public class hudFlightController extends inkHUDGameController {
     let component = FlightSystem.GetInstance().playerComponent;
     if IsDefined(component) && mode >= 0 && mode < ArraySize(component.modes) {
       // the blackboard changes before the component switches modes: name the new one
-      inkTextRef.SetText(this.m_CameraID, component.modes[mode].GetDescription());
+      inkTextRef.SetText(this.m_CameraID, component.modes[mode].GetDisplayName());
     }
     if this.IsUIactive() && this.IsActive() {
       this.Show(true);
@@ -328,7 +328,7 @@ public class hudFlightController extends inkHUDGameController {
           }
         }
         if IsDefined(component) {
-          inkTextRef.SetText(this.m_CameraID, component.GetFlightMode().GetDescription());
+          inkTextRef.SetText(this.m_CameraID, component.GetFlightMode().GetDisplayName());
         }
 
         let hp_gauge = this.GetRootCompoundWidget().GetWidget(n"hp_gauge");

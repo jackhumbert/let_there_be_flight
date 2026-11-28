@@ -397,7 +397,7 @@ public native class FlightController extends IScriptable {
     evt.mode = this.mode;
     GetMountedVehicle(this.player).QueueEvent(evt);
     let newMode = this.sys.playerComponent.modes[this.mode];
-    this.ShowSimpleMessage(StringToName(newMode.GetDescription() + " " + GetLocalizedTextByKey(n"Simple-Message-Suffix-Enabled")));
+    this.ShowSimpleMessage(StringToName(newMode.GetDisplayName() + " " + GetLocalizedTextByKey(n"Simple-Message-Suffix-Enabled")));
     GameInstance.GetAudioSystem(this.gameInstance).Play(n"ui_menu_onpress");
     this.SetupActions();
   }
