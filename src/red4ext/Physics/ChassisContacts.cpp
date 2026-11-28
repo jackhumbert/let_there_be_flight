@@ -1,5 +1,6 @@
 #include "Utils/FlightModule.hpp"
 #include "Flight/Component.hpp"
+#include "Flight/DeveloperSettings.hpp"
 #include <RED4ext/Scripting/Natives/vehiclePhysicsData.hpp>
 #include <RED4ext/Scripting/Natives/Generated/WorldTransform.hpp>
 #include <RED4ext/Scripting/Natives/Generated/Quaternion.hpp>
@@ -127,6 +128,38 @@ void SetTracking(void *sync, const Vector3 &linear, const Vector3 &angular) {
   *reinterpret_cast<Vector3 *>(t + kTrackingAngular) = angular;
 }
 
+// The RigidBody's world inertia and its inverse turned to aPose from its local ones (I_world = R I_local R^T). The game
+// turns them in RigidBody::IntegrateMotion, which PhysX-owned flight skips, so they stayed at the last pose before
+// PhysX took over: PushToPhysX turned the flight torque into spin with a tensor 38 degrees off the car's yaw, and a
+// Shion's pitch answered 3x harder than its inertia with 0.54 of it into roll (a torque held on each axis in turn,
+// and the world inertia read in the car's axes against its momentOfInertia).
+void TurnInertia(RED4ext::vehicle::PhysicsData *rb, const RED4ext::Quaternion &aPose) {
+  const float x = aPose.i, y = aPose.j, z = aPose.k, w = aPose.r;
+  // column c is the body's axis c in the world
+  const float R[3][3] = {{1.0f - 2.0f * (y * y + z * z), 2.0f * (x * y - z * w), 2.0f * (x * z + y * w)},
+                         {2.0f * (x * y + z * w), 1.0f - 2.0f * (x * x + z * z), 2.0f * (y * z - x * w)},
+                         {2.0f * (x * z - y * w), 2.0f * (y * z + x * w), 1.0f - 2.0f * (x * x + y * y)}};
+  auto turn = [&](const RED4ext::Matrix &aLocal, RED4ext::Matrix &aWorld) {
+    const RED4ext::Vector4 *rows[3] = {&aLocal.X, &aLocal.Y, &aLocal.Z};
+    const float l[3][3] = {{rows[0]->X, rows[0]->Y, rows[0]->Z}, {rows[1]->X, rows[1]->Y, rows[1]->Z},
+                           {rows[2]->X, rows[2]->Y, rows[2]->Z}};
+    float o[3][3] = {};
+    for (int a = 0; a < 3; ++a)
+      for (int b = 0; b < 3; ++b)
+        for (int c = 0; c < 3; ++c)
+          for (int d = 0; d < 3; ++d)
+            o[a][b] += R[a][c] * l[c][d] * R[b][d];
+    RED4ext::Vector4 *out[3] = {&aWorld.X, &aWorld.Y, &aWorld.Z};
+    for (int a = 0; a < 3; ++a) {
+      out[a]->X = o[a][0];
+      out[a]->Y = o[a][1];
+      out[a]->Z = o[a][2];
+    }
+  };
+  turn(rb->localInertiaTensor, rb->worldInertiaTensor);
+  turn(rb->invertedLocalInertiaTensor, rb->invertedWorldInertiaTensor);
+}
+
 FlightComponent *GetActiveFlightComponent(RED4ext::vehicle::PhysicsData *rb) {
   if (!rb || !rb->vehicle) {
     return nullptr;
@@ -159,6 +192,9 @@ REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 547299556, PhysXSynchronizer_SyncFrom
     xform.Orientation = pose.orientation;
     // void vehicle::RigidBody::ApplyNewXform(WorldTransform const &)
     RED4ext::IHookable::StaticHook<void, 3129742900>(rb, &xform);
+    if (Flight::Developer().currentInertia) {
+      TurnInertia(rb, pose.orientation);
+    }
 
     auto lv = ChassisLinearVelocity(chassis);
     auto av = ChassisAngularVelocity(chassis);

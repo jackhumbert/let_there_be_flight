@@ -39,6 +39,13 @@ contacts and material friction in one place.
 - LTBF's per-frame force/torque (already impulses: script multiplies by dt and mass) is held on
   the FlightComponent (`pendingImpulse`) instead of the RigidBody accumulator and applied in the
   PushToPhysX hook.
+- The RigidBody's world inertia (and its inverse) is turned to the car's pose in SyncFromPhysX each frame
+  (`TurnInertia`, developer setting `currentInertia`). The game turns it in IntegrateMotion, which is skipped, so it
+  stayed at the pose before PhysX took over, and PushToPhysX turned the torque impulse into spin with a tensor off
+  the car's yaw: a Shion's pitch answered 3 times its inertia with 0.54 of it into roll at one heading
+  (a torque held on each axis in turn, and the world inertia read in the car's axes against its moment of inertia),
+  and Standard's attitude shook at low frame rates. FlightComponent's
+  `worldInertia` (the Autopilot's attitude control inverts with it) is the same tensor.
 - Gravity is added to the written velocity rather than enabling PhysX gravity (state 22), so no
   PhysX state is left changed when flight ends.
 - The synchronizer's tracking velocities (+0x10/+0x20, state +0 = 0) are kept equal to what

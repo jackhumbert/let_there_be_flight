@@ -58,6 +58,14 @@ struct DeveloperSettings {
   float thrusterOpenBottom = 0.15f;
   float thrusterRadius = 0.4f;
   bool thrusterContacts = true;
+  // currentInertia: while PhysX owns flight, the RigidBody's world inertia (what PushToPhysX turns the flight torque
+  // into spin with, and FlightComponent.worldInertia) is turned to the car's pose each frame (Physics/ChassisContacts);
+  // off, it stays as the game last turned it before PhysX took over, so a car answered pitch and roll differently by
+  // heading and coupled them (a Shion's pitch 3x stiffer than its inertia, with 0.54 of it into roll, at one heading).
+  // standardPid: Standard's attitude as a PID on each tilt axis (Flight::Standard, docs/design/flight-modes.md); off,
+  // the PD it replaced.
+  bool currentInertia = true;
+  bool standardPid = true;
   // The Autopilot's tuning (Navigation::AutopilotParams) by field name, set as "autopilot.<name>" (a Bool as
   // true/false/1/0/on/off, an Int32 rounded), in the order set, a name set again keeping its place. Each
   // FlightModeAutopilot writes them over its tuning when it is set up, when it is engaged and when

@@ -36,6 +36,8 @@ const Entry kEntries[] = {
     {"thrusterRadius", nullptr, &DeveloperSettings::thrusterRadius, 0.05f, 1.0f},
     {"thrusterOpenBottom", nullptr, &DeveloperSettings::thrusterOpenBottom, 0.0f, 0.4f},
     {"droneSkidPerThruster", &DeveloperSettings::droneSkidPerThruster, nullptr, 0.0f, 0.0f},
+    {"currentInertia", &DeveloperSettings::currentInertia, nullptr, 0.0f, 0.0f},
+    {"standardPid", &DeveloperSettings::standardPid, nullptr, 0.0f, 0.0f},
 };
 
 const Entry *Find(const std::string &aName) {
