@@ -109,7 +109,7 @@ And find the Cyberpunk2077.dmp file, shown here:
 
 <img width="584" alt="explorer_iuXThrg7iB" src="https://user-images.githubusercontent.com/141431/186788246-eaa77ba1-5891-4f93-9abd-2f033b7e6f1a.png">
 
-Copy this file, along with your `red4ext/logs/ctd_helper.log` file *before* you run the game again - it will get overwritten on each launch:
+Copy this file, along with `red4ext/logs/let_there_be_flight.log`, *before* you run the game again - both get overwritten on each launch:
 
 <img width="584" alt="explorer_vV4IdIzcT7" src="https://user-images.githubusercontent.com/141431/186788320-f909c7b4-ca0d-4fcc-b77a-14b3021fe45b.png">
 
