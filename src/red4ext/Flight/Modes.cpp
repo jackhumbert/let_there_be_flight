@@ -199,6 +199,26 @@ Vec3 TorqueResponse(const StatsStatic &st, Vec3 t) {
           axis(kEngineTorqueGain.z, t.z, st.momentOfInertia.z)};
 }
 
+Vec3 AttitudeAccel(const AttitudeLaw &aLaw, Vec3 aError, Vec3 aRateError, float aDt, Vec3 &aIntegral, float aKeep) {
+  const float omega = std::fmin(aLaw.frequency, aLaw.frameLimit / std::fmax(aDt, 1e-3f));
+  const float P = omega * omega, D = 2.0f * aLaw.damping * omega, I = aLaw.integral * omega * omega * omega;
+  auto axis = [&](float aErr, float aRateErr, float &aInt) {
+    if (I > 0.0f) {
+      if (std::fabs(aErr) < aLaw.integralBand)
+        aInt = std::fmin(std::fmax(aInt + aErr * aDt, -aLaw.integralMax), aLaw.integralMax);
+      aInt *= aKeep; // the angular brake lets go of what it held
+    }
+    return (P * aErr + I * aInt + D * aRateErr) * aKeep;
+  };
+  return {axis(aError.x, aRateError.x, aIntegral.x), axis(aError.y, aRateError.y, aIntegral.y),
+          axis(aError.z, aRateError.z, aIntegral.z)};
+}
+
+Vec3 BodyTorqueResponse(const StatsStatic &st, Vec3 t) {
+  auto axis = [&](float tensor, float inertia) { return inertia > 0.0f ? st.mass * tensor / inertia : 0.0f; };
+  return {axis(t.x, st.momentOfInertia.x), axis(std::fmax(t.y, 1.0f), st.momentOfInertia.y), axis(t.z, st.momentOfInertia.z)};
+}
+
 float GroundRate(const Ground &g, Vec3 aVelocity, float aLimit) {
   if (!g.found || g.normal.z < 0.866f)
     return 0.0f;
@@ -209,7 +229,7 @@ float GroundRate(const Ground &g, Vec3 aVelocity, float aLimit) {
 
 ModeOutput Standard(StandardState &m, const StatsState &s, const StatsStatic &st, const Controls &c,
                     const StandardParams &p, const StandardGains &a, const Ground &g, Vec3 response, float dt,
-                    HoverBand band) {
+                    HoverBand band, Vec3 giveBack) {
   auto clamp = [](float x, float lo, float hi) { return std::fmin(std::fmax(x, lo), hi); };
   Quat toBody = Conjugate(s.d_orientation);
 
@@ -238,8 +258,23 @@ ModeOutput Standard(StandardState &m, const StatsState &s, const StatsStatic &st
   tilt.y += c.roll * p.rollInputAngle * (3.14159265f / 180.0f);
   Vec3 w = s.d_angularVelocity;
   Vec3 alpha;
-  alpha.x = (a.attitudeP * tilt.x - a.attitudeD * w.x) * (1.0f - c.angularBrake);
-  alpha.y = (a.attitudeP * tilt.y - a.attitudeD * w.y) * (1.0f - c.angularBrake);
+  const float keep = 1.0f - c.angularBrake;
+  if (a.pid) {
+    AttitudeLaw law;
+    law.frequency = a.attitudeFrequency;
+    law.damping = a.attitudeDamping;
+    law.integral = a.attitudeIntegral;
+    law.integralMax = a.attitudeIntegralMax;
+    law.integralBand = a.attitudeIntegralBand;
+    law.frameLimit = a.attitudeFrameLimit;
+    // pitch and roll here; yaw is a rate below
+    const Vec3 pid = AttitudeAccel(law, {tilt.x, tilt.y, 0.0f}, {-w.x, -w.y, 0.0f}, dt, m.attitudeIntegral, keep);
+    alpha.x = pid.x;
+    alpha.y = pid.y;
+  } else {
+    alpha.x = (a.attitudeP * tilt.x - a.attitudeD * w.x) * keep;
+    alpha.y = (a.attitudeP * tilt.y - a.attitudeD * w.y) * keep;
+  }
 
   // yaw: a rate about world up (AttitudeLift's sign: positive yaw input turns the body negatively about up)
   Vec3 up = s.d_localUp;
@@ -252,6 +287,10 @@ ModeOutput Standard(StandardState &m, const StatsState &s, const StatsStatic &st
   ModeOutput out;
   out.torque = {response.x > 0.0f ? alpha.x / response.x : 0.0f, response.y > 0.0f ? alpha.y / response.y : 0.0f,
                 response.z > 0.0f ? alpha.z / response.z : 0.0f};
+  if (a.pid) {
+    out.torque.x += giveBack.x;
+    out.torque.y += giveBack.y;
+  }
 
   // travel: along the level forward and right
   Vec3 fwd = s.d_forward2D;

@@ -684,3 +684,45 @@ TEST(modes_hover_fly_classic_activate) {
   HoverFlyClassicActivate(state, 5.0f, StandardParams{});
   CHECK_NEAR(state.hoverHeight, 5.0, kTol);
 }
+
+// The attitude law Standard and the Autopilot share (Flight::AttitudeAccel): P = w^2, D = 2 zeta w, on each axis.
+TEST(attitude_law_gains) {
+  AttitudeLaw law; // w 5, zeta 0.8, no integral
+  Vec3 integral;
+  // dt 1/60: w 5 is under 0.22 x 60 = 13.2, so P 25, D 8
+  const Vec3 a = AttitudeAccel(law, {0.1f, -0.2f, 0.0f}, {0.5f, 0.0f, -1.0f}, 1.0f / 60.0f, integral);
+  CHECK_NEAR(a.x, 25.0 * 0.1 + 8.0 * 0.5, kTol);
+  CHECK_NEAR(a.y, 25.0 * -0.2, kTol);
+  CHECK_NEAR(a.z, 8.0 * -1.0, kTol);
+  CHECK(integral.x == 0.0f && integral.y == 0.0f && integral.z == 0.0f); // no integral: left alone
+}
+
+TEST(attitude_law_frame_limit) {
+  // dt 0.1 (10 fps): w held at 0.22 / 0.1 = 2.2, so P 4.84 and D 3.52; the angular brake halves it all
+  AttitudeLaw law;
+  Vec3 integral;
+  const Vec3 a = AttitudeAccel(law, {0.1f, 0.0f, 0.0f}, {0.5f, 0.0f, 0.0f}, 0.1f, integral);
+  CHECK_NEAR(a.x, 4.84 * 0.1 + 3.52 * 0.5, kTol);
+  const Vec3 b = AttitudeAccel(law, {0.1f, 0.0f, 0.0f}, {0.5f, 0.0f, 0.0f}, 0.1f, integral, 0.5f);
+  CHECK_NEAR(b.x, 0.5 * a.x, kTol);
+}
+
+TEST(attitude_law_integral) {
+  AttitudeLaw law;
+  law.integral = 0.1f; // I = 0.1 x 125 = 12.5
+  const float dt = 1.0f / 60.0f;
+  Vec3 integral;
+  // within the band (0.15): winds by error x dt, and counts this frame
+  Vec3 a = AttitudeAccel(law, {0.1f, 0.3f, 0.0f}, {}, dt, integral);
+  CHECK_NEAR(integral.x, 0.1 * dt, kTol);
+  CHECK_NEAR(a.x, 25.0 * 0.1 + 12.5 * 0.1 * dt, kTol);
+  // out of the band: Y does not wind
+  CHECK(integral.y == 0.0f);
+  // held: it stops at integralMax (0.1 rad s)
+  for (int i = 0; i < 1000; ++i)
+    AttitudeAccel(law, {0.1f, 0.0f, 0.0f}, {}, dt, integral);
+  CHECK_NEAR(integral.x, 0.1, kTol);
+  // the full angular brake lets go of it and asks for nothing
+  a = AttitudeAccel(law, {0.1f, 0.0f, 0.0f}, {}, dt, integral, 0.0f);
+  CHECK(integral.x == 0.0f && a.x == 0.0f);
+}

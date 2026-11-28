@@ -38,6 +38,7 @@ struct Setup {
   Flight::DroneAssistParams droneAssist;
   // Drone's skid and the ground contact at points (Sim's fields of these names; 0 or 1 for the switches)
   float handling = 1.0f; // Sim::handling
+  float standardPid = 1.0f; // StandardGains::pid (Developer().standardPid): 0 flies the PD it replaced
   float skid = 0.0f, skidPerThruster = 0.0f, pointContact = 0.0f, sphereContacts = 1.0f;
   float skidTurn = Flight::DroneSkidParams{}.turn, sphereRadius = 0.4f, openBottom = 0.0f;
   float dt = 1.0f / 60.0f;

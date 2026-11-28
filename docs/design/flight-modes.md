@@ -47,9 +47,15 @@ the list only with the developer setting `nativeModeProbe`.
 `FlightModeStandard` (`Flight/FlightModeStandard.hpp`) over `Flight::Standard` (`Modes.hpp`). Every control asks for
 a speed; let go of everything and the car comes to rest, level, where it was.
 
-- **Attitude:** a PD on the rotation from the body's up to a target up. The target is world up blended towards the
-  ground's normal by the hover weight, tilted by the pitch and roll inputs. It holds at any tilt, upside down too,
-  and has no integral to wind up while a collision's recovery scales the torque down.
+- **Attitude:** a PID on the rotation from the body's up to a target up. The target is world up blended towards the
+  ground's normal by the hover weight, tilted by the pitch and roll inputs. It holds at any tilt, upside down too.
+  Its gains are a natural frequency and a damping ratio (`attitudeFrequency` 5 rad/s, `attitudeDamping` 0.8: P =
+  w^2, D = 2 zeta w, the PD's 25 and 8 it replaced; I = `attitudeIntegral` x w^3), so once divided by the car's
+  response every car has the same closed loop. w is held under `attitudeFrameLimit` / dt: a frame's damping step
+  stays stable with the car answering up to twice its response and a frame late (flightsim `hover_wobble`, 14 to
+  60 fps). The integral winds only within `attitudeIntegralBand` of the target, so a held input or a collision's
+  recovery (the torque scaled down) winds nothing. The force tail's general angular damping is given back on pitch
+  and roll, so this loop is all the damping there. The developer setting `standardPid` off flies the PD it replaced.
 - **Yaw:** a turn rate about world up (input x Standard Turn Speed), not a torque about the body's own up. At speed
   it turns no faster than the sideways grip can turn the velocity with it.
 - **Travel:** surge and sway accelerate along the level forward and right. Let go, the speed along each brakes to
@@ -66,8 +72,10 @@ a speed; let go of everything and the car comes to rest, level, where it was.
 - **Activate:** holds the height the car is at, and a hover height of the ground's distance, kept within the band.
 
 The attitude and yaw terms ask for an angular acceleration and divide it by the car's own response
-(`Flight::TorqueResponse`): `kEngineTorqueGain` x mass x thruster tensor / inertia, per body axis. Over the surveyed
-cars that response spans about 30 times on each axis, so no fixed torque gain suits them all.
+(`Flight::BodyTorqueResponse`): mass x thruster tensor / inertia, per body axis, exactly what the force tail and
+PushToPhysX make of a unit of mode torque now that the world inertia follows the car's pose (`docs/design/physx-flight.md`).
+Over the surveyed cars that response spans about 30 times on each axis, so no fixed torque gain suits them all.
+`Flight::TorqueResponse` (with `kEngineTorqueGain`, fitted while the world inertia was stale) is the PD's.
 
 The gains are `Flight::StandardGains`, the shared factors `Flight::StandardParams`. Surge and sway are scaled by the
 car's thrust (`FlightModeControl::Thrust`), the linear brake by Brake Strength, and the braking and side grip by

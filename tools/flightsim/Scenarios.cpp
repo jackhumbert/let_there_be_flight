@@ -173,6 +173,28 @@ Run Knocked(const std::string &aName, const Setup &s, Vec3 aSpin, float aYaw) {
   return f.run;
 }
 
+// Hovering 1 m up, as just after flight on, a light knock (a spin with no recovery timer, as the lift-off off the
+// wheels gives): how far it tips, how long until level within 1 degree, and how often the pitch rate turns about from
+// one frame to the next while it moves (the shake the attitude PD had at 18 to 25 fps: every frame, 25% bigger).
+Run HoverWobble(const std::string &aName, const Setup &s) {
+  Flown f = Hovering(aName, s);
+  f.sim.Place({0, 0, 1.0f}, 0.0f);
+  f.Settle(2.0f);
+  f.sim.Knock({1.5f, -0.8f, 0}, {}, 0.0f);
+  f.Hold({}, 4.0f);
+  int flips = 0;
+  for (size_t i = 2; i < f.End(); ++i) {
+    const float a = f.At(i - 2).angularVelocity.x, b = f.At(i - 1).angularVelocity.x, c = f.At(i).angularVelocity.x;
+    if (std::fabs(b) > 0.05f && (b - a) * (c - b) < 0.0f && std::fabs(c - b) > 0.05f)
+      ++flips;
+  }
+  f.Add("max_tilt", f.Max(0, f.End(), [](const Frame &x) { return x.tiltDeg; }), "deg");
+  f.Add("level_time", f.SettleTime(0, [](const Frame &x) { return x.tiltDeg < 1.0f; }), "s");
+  f.Add("rate_flips", static_cast<float>(flips), "frames");
+  f.Add("tilt_at_4s", f.At(f.End() - 1).tiltDeg, "deg");
+  return f.run;
+}
+
 // Drone: in the open, 500 m up over flat ground, at rest. Nothing holds Drone up but its lift input (the anti-gravity
 // drone cancels gravity), so it falls through the run, which changes nothing about how it turns.
 Flown Airborne(const std::string &aName, const Setup &aSetup) {
@@ -520,6 +542,7 @@ const std::map<std::string, Scenario> &Scenarios() {
        }},
       // a nose hit: pitch spin
       {"knock_pitch", [](const Setup &s) { return Knocked("knock_pitch", s, {3.0f, 0, 0}, 0.0f); }},
+    {"hover_wobble", [](const Setup &s) { return HoverWobble("hover_wobble", s); }},
       {"knock_pitch_yaw", [](const Setup &s) { return Knocked("knock_pitch_yaw", s, {3.0f, 0, 0}, 1.0f); }},
       // hold sideways for 2 s, then let go
       // full forward for 60 s, high above the ground (no hover band): the speed it levels off at
@@ -706,6 +729,7 @@ void Configure(Sim &aSim, const Setup &aSetup) {
   aSim.thrustPerThruster = aSetup.thrustPerThruster;
   aSim.mode = aSetup.mode;
   aSim.standardGains = aSetup.standardGains;
+  aSim.standardGains.pid = aSetup.standardPid != 0.0f;
   aSim.drone = aSetup.drone;
   aSim.droneAssist = aSetup.droneAssist;
   aSim.handling = static_cast<int>(aSetup.handling);

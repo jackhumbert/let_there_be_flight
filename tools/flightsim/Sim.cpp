@@ -151,7 +151,9 @@ std::vector<Car> LoadCars(const std::string &aPath) {
     StatsStatic st;
     st.mass = c.mass;
     st.momentOfInertia = c.inertia;
-    c.angularGain = TorqueResponse(st, c.tensor);
+    // the game with the world inertia following the car's pose (Developer().currentInertia): exactly mass x tensor /
+    // inertia (TorqueResponse's kEngineTorqueGain was fitted with it stale)
+    c.angularGain = BodyTorqueResponse(st, c.tensor);
     cars.push_back(c);
   }
   return cars;
@@ -363,13 +365,23 @@ Frame Sim::Advance(const Controls &c, const Ground *aGround, float aDt) {
   switch (mode) {
   case Mode::Standard:
   case Mode::Hover:
-  case Mode::Fly:
+  case Mode::Fly: {
+    // FlightModeStandard's give-back: the general angular damping Tail's ForceTail will take, without the brake, on the
+    // spin less the contact spin as Tail decays it
+    Vec3 giveBack;
+    if (standardGains.pid) {
+      const Vec3 world = Mul(contactSpin, std::exp(-aDt / 0.5f));
+      const Vec3 spin = Sub(stats.d_angularVelocity, Rotate(Conjugate(stats.d_orientation), world));
+      giveBack = AngularDamping(WithHandling(force, handling), statics, spin, c.pitch, c.roll, c.yaw, 0.0f, car.tensor);
+    }
     m = Flight::Standard(standardState, stats, statics, c, sp, WithHandling(standardGains, handling), g,
                          car.angularGain, aDt,
                          mode == Mode::Hover ? HoverBand::Always
                          : mode == Mode::Fly ? HoverBand::Never
-                                             : HoverBand::Blend);
+                                             : HoverBand::Blend,
+                         giveBack);
     break;
+  }
   case Mode::Drone:
   case Mode::AntiGravityDrone:
     m = Drone(stats, statics, c, dp);

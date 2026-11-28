@@ -184,13 +184,20 @@ struct StandardState {
   bool holdingAltitude = false;
   float outOfBand = 0; // s the ground has been out of the hover band
   float groundVz = 0;   // m/s, the ground's vertical speed under the car, smoothed (GroundRate)
+  Vec3 attitudeIntegral; // rad s, the PID's integral of the tilt error on X (pitch) and Y (roll)
 };
 
 // Standard (docs/design/flight-modes.md, Standard and Feel spec): every control asks for a speed, and
 // letting go of everything brings the car to rest, level, where it was let go.
-// - attitude: PD on the rotation from the body's up to the target up (world up blended to the ground normal by
-//   hovering, tilted by the pitch and roll inputs), so it holds at any tilt, upside down too, and has no integral to
-//   wind up while a collision's recovery has the torque scaled down;
+// - attitude: a PID on the rotation from the body's up to the target up (world up blended to the ground normal by
+//   hovering, tilted by the pitch and roll inputs), so it holds at any tilt, upside down too. Its gains are a
+//   natural frequency and a damping ratio (P = w^2, D = 2 zeta w, I = attitudeIntegral w^3), the same closed loop on
+//   every car once divided by the car's own response (BodyTorqueResponse: its mass, thruster tensor and inertia), and
+//   w is held under attitudeFrameLimit / dt so a frame's correction never overshoots at a low frame rate (the PD
+//   before it shook from flight on at 18 to 25 fps, pitch flipping 4 to 10 degrees a frame). The integral holds what
+//   P leaves (a centre of mass off the thrusters', a slope); it winds only within attitudeIntegralBand of the target,
+//   so a held input or a collision's recovery (the torque scaled down) winds nothing. The general angular damping
+//   the force tail adds is given back on X and Y (giveBack), so this loop is the whole damping there;
 // - yaw: a turn rate about world up (yaw x maxYawRate), not a torque about the body's own up; at speed no faster
 //   than the sideways grip can turn the velocity with it;
 // - travel: surge and sway accelerate along the level forward and right; let go, the speed along each brakes to 0,
@@ -203,7 +210,17 @@ struct StandardState {
 // (TorqueResponse): over the surveyed cars that response spans about 30 times on each axis, so no fixed torque gain
 // suits them all.
 struct StandardGains {
-  float attitudeP = 25, attitudeD = 8;   // rad/s2 per rad of tilt, per rad/s of tilting
+  // the attitude PID (pid true; Developer().standardPid): w 5 and zeta 0.8 are the PD's 25 and 8 it replaced
+  bool pid = true;
+  float attitudeFrequency = 5;           // rad/s, w
+  float attitudeDamping = 0.8f;          // zeta
+  float attitudeIntegral = 0.1f;         // I = this x w^3, rad/s2 per rad s
+  float attitudeIntegralMax = 0.1f;      // rad s the integral holds at most, each axis
+  float attitudeIntegralBand = 0.15f;    // rad of tilt error within which the integral winds
+  // w x dt at most, so the D step a frame (2 zeta w dt <= 0.35) stays stable with the car answering up to twice what
+  // its response says and the body a frame late (flightsim hover_wobble, 14 to 60 fps); 0.5 shook at 18 fps there
+  float attitudeFrameLimit = 0.22f;
+  float attitudeP = 25, attitudeD = 8;   // the PD (pid false): rad/s2 per rad of tilt, per rad/s of tilting
   float attitudeLimit = 1.2f;            // rad of tilt error the P term counts at most
   float maxYawRate = 1.57f, yawP = 8;    // rad/s at full yaw input; rad/s2 per rad/s off it
   float brake = 1.5f, sideBrake = 3;    // 1/s: the share of the speed along forward, and across, braked a second
@@ -218,6 +235,24 @@ struct StandardGains {
   float maxGroundRate = 15;              // m/s of the ground's vertical speed counted at most
   float groundRateTime = 0.15f;          // s, the smoothing of it: each ray crossing a seam or a kerb's edge steps it
 };
+
+// The attitude law Standard and the Autopilot's attitude control (Navigation::AttitudeControl) share: a PID on each
+// axis from a natural frequency and a damping ratio (P = w^2, D = 2 zeta w, I = integral x w^3), w held under
+// frameLimit / dt (StandardGains::attitudeFrameLimit). The caller turns the angular acceleration into torque with the
+// car's inertia: Standard per body axis (BodyTorqueResponse), the Autopilot through the world inertia.
+struct AttitudeLaw {
+  float frequency = 5.0f;    // rad/s, w
+  float damping = 0.8f;      // zeta
+  float integral = 0.0f;     // I = this x w^3, rad/s2 per rad s; 0, none
+  float integralMax = 0.1f;  // rad s the integral holds at most, each axis
+  float integralBand = 0.15f; // rad of error within which the integral winds
+  float frameLimit = 0.22f;  // w x dt at most
+};
+
+// The angular acceleration (rad/s2) on each axis for a rotation error (rad) and a rate error (rad/s: the rate wanted
+// less the rate), in the same frame. aIntegral (rad s) winds by aError x aDt on each axis whose error is within the
+// band (with integral > 0), and is scaled by aKeep, as the acceleration is (the angular brake: 1 - angularBrake).
+Vec3 AttitudeAccel(const AttitudeLaw &aLaw, Vec3 aError, Vec3 aRateError, float aDt, Vec3 &aIntegral, float aKeep = 1.0f);
 
 // The ground's vertical speed under a car moving at aVelocity, from its normal: 0 without ground or on a face
 // steeper than 30 degrees (a kerb's edge or a wall, not a road to follow), at most aLimit either way.
@@ -236,6 +271,11 @@ constexpr Vec3 kEngineTorqueGain{1.13f, 0.95f, 0.95f};
 // tensor's Y kept at 1 or more as the force tail keeps it. Zero on an axis with no inertia.
 Vec3 TorqueResponse(const StatsStatic &st, Vec3 thrusterTensor);
 
+// The same without kEngineTorqueGain: mass x tensor / inertia, exactly what the force tail and PushToPhysX make of a
+// unit of mode torque once the world inertia follows the car's pose (Developer().currentInertia;
+// Physics/ChassisContacts). kEngineTorqueGain was fitted to recordings made with that inertia stale.
+Vec3 BodyTorqueResponse(const StatsStatic &st, Vec3 thrusterTensor);
+
 // How Standard follows the ground. Blend (Standard): by how far into the hover band [minHoverHeight, maxHoverHeight]
 // the car is, 1 at the bottom, 0 at the top and without ground. Always (Hover): wherever the rays find ground, at any
 // height, so a car above the band sinks into it. Never (Fly): the ground is ignored and the height is held.
@@ -243,12 +283,14 @@ enum class HoverBand { Blend, Always, Never };
 
 // Standard. hovering is the hover weight, hoverHeight the height over the ground it holds in the band (lift moves
 // it), referenceZ the height held out of it, captured once the car has stopped climbing or sinking. The hover height
-// is taken from the ground again only when the band is entered after kRegainHoverHeight s out of it. response is
-// TorqueResponse's.
+// is taken from the ground again only when the band is entered after kRegainHoverHeight s out of it. response is the
+// car's response to a unit of mode torque on each axis (BodyTorqueResponse with the PID, TorqueResponse with the PD).
+// giveBack is the general angular damping the force tail will take this frame without the angular brake
+// (AngularDamping), in mode torque; the PID adds its X and Y back.
 constexpr float kRegainHoverHeight = 0.5f;
 ModeOutput Standard(StandardState &m, const StatsState &s, const StatsStatic &st, const Controls &c,
                     const StandardParams &p, const StandardGains &a, const Ground &g, Vec3 response, float dt,
-                    HoverBand band = HoverBand::Blend);
+                    HoverBand band = HoverBand::Blend, Vec3 giveBack = {});
 
 // Drone mode made car-independent, a proposal (docs/design/flight-modes.md, Drone); not called
 // by the game. Drone's torque is input x factor, so a held key spins a car at a rate that grows with its own response

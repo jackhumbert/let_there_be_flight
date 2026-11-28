@@ -2,6 +2,8 @@
 
 #include "Flight/Component.hpp"
 
+#include "Flight/DeveloperSettings.hpp"
+#include "Flight/Force.hpp"
 #include "Flight/FlightGround.hpp"
 #include "Flight/FlightModeControl.hpp"
 #include "Flight/FlightStats.hpp"
@@ -77,6 +79,24 @@ Flight::StandardParams Params(const Flight::StatsStatic &aStatic) {
   return p;
 }
 
+// The general angular damping the force tail (FlightComponent.NativeForceTail) takes this frame, without the angular
+// brake, in mode torque: its own settings, Handling's set over them, and the spin it damps (less the contact spin)
+Flight::Vec3 DampingGiveBack(const FlightComponent *aComponent, const Flight::StatsState &aStats,
+                             const Flight::StatsStatic &aStatic, const Flight::Controls &aControls, Flight::Vec3 aTensor) {
+  auto rtti = RED4ext::CRTTISystem::Get();
+  Flight::ForceParams f;
+  f.generalDampFactorAngular = GetFlightSettingsFloat(rtti, "generalDampFactorAngular", f.generalDampFactorAngular);
+  f.generalYawDampFactor = GetFlightSettingsFloat(rtti, "generalYawDampFactor", f.generalYawDampFactor);
+  f.generalDampFactorAngularMax = GetFlightSettingsFloat(rtti, "generalDampFactorAngularMax", f.generalDampFactorAngularMax);
+  f = Flight::WithHandling(f, FlightSettingsHandling());
+  f.dampStabilityK = FlightSettings::GetFloatN("dampStabilityK");
+  f.dampMaxPerFrame = FlightSettings::GetFloatN("dampMaxPerFrame");
+  const auto &cs = aComponent->contactSpin;
+  const Flight::Vec3 spin =
+      Flight::Sub(aStats.d_angularVelocity, Flight::Rotate(Flight::Conjugate(aStats.d_orientation), {cs.X, cs.Y, cs.Z}));
+  return Flight::AngularDamping(f, aStatic, spin, aControls.pitch, aControls.roll, aControls.yaw, 0.0f, aTensor);
+}
+
 } // namespace
 
 void FlightModeStandard::OnActivateNative() {
@@ -111,9 +131,14 @@ void FlightModeStandard::OnUpdateNative(float aTimeDelta) {
   a.maxClimbRate = Flight::Player().standardClimbRate;
 
   const Flight::Ground g = FlightGroundNative::Find(fr.component, p.maxHoverHeight);
-  const Flight::Vec3 response = Flight::TorqueResponse(st, {t.X, t.Y, t.Z});
+  a.pid = Flight::Developer().standardPid;
+  const Flight::Vec3 tensor{t.X, t.Y, t.Z};
+  const Flight::Vec3 response = a.pid ? Flight::BodyTorqueResponse(st, tensor) : Flight::TorqueResponse(st, tensor);
+  const Flight::StatsState s = fr.stats->State();
+  const Flight::Vec3 giveBack =
+      a.pid ? DampingGiveBack(static_cast<FlightComponent *>(fr.component), s, st, c, tensor) : Flight::Vec3{};
   a = Flight::WithHandling(a, FlightSettingsHandling());
-  const Flight::ModeOutput out = Flight::Standard(state, fr.stats->State(), st, c, p, a, g, response, aTimeDelta, Band());
+  const Flight::ModeOutput out = Flight::Standard(state, s, st, c, p, a, g, response, aTimeDelta, Band(), giveBack);
   force = {out.force.x, out.force.y, out.force.z, 0.0f};
   torque = {out.torque.x, out.torque.y, out.torque.z, 0.0f};
   *f.hoverHeight->GetValuePtr<float>(fr.component) = state.hoverHeight;

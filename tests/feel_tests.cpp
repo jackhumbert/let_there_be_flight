@@ -31,8 +31,9 @@ const std::vector<Car> &Fleet() {
 }
 
 // Every car through the scenarios named, in the mode given, at a Handling choice (Flight::Handling, Default unless
-// given): runs[car][scenario]. The cars are shared out over the cores.
-std::vector<std::vector<Run>> FlyFleet(Mode aMode, const std::vector<std::string> &aNames, float aHandling = 1.0f) {
+// given) and a frame time (the scenarios' 60 fps unless given): runs[car][scenario]. The cars are shared out over the cores.
+std::vector<std::vector<Run>> FlyFleet(Mode aMode, const std::vector<std::string> &aNames, float aHandling = 1.0f,
+                                      float aDt = 0.0f) {
   const std::vector<Car> &cars = Fleet();
   std::vector<std::vector<Run>> runs(cars.size());
   unsigned workers = std::max(1u, std::min(16u, std::thread::hardware_concurrency()));
@@ -44,6 +45,8 @@ std::vector<std::vector<Run>> FlyFleet(Mode aMode, const std::vector<std::string
         s.car = cars[i];
         s.mode = aMode;
         s.handling = aHandling;
+        if (aDt > 0.0f)
+          s.dt = aDt;
         for (const std::string &name : aNames) {
           Run r = RunScenario(name, s);
           r.frames.clear(); // only the metrics are checked
@@ -191,6 +194,16 @@ void StandardSpec(float aHandling) {
 } // namespace
 
 TEST(feel_standard_fleet) { StandardSpec(1.0f); }
+
+// Standard's attitude at 18 fps on every car: a knock while hovering 1 m up (hover_wobble) settles without turning about
+// every frame. The PD before the PID, with the world inertia stale, shook from flight on at 18 to 25 fps (pitch rate to
+// 520 deg/s, flipping each frame); flightsim reproduces that with the car answering 3x its response (errX=3).
+TEST(feel_standard_low_frame_rate) {
+  const auto runs = FlyFleet(Mode::Standard, {"hover_wobble"}, 1.0f, 1.0f / 18.0f);
+  BOUNDS(runs, "hover_wobble", "rate_flips", 0.0f, 3.0f);
+  BOUNDS(runs, "hover_wobble", "level_time", 0.0f, 3.5f);
+  BOUNDS(runs, "hover_wobble", "tilt_at_4s", 0.0f, 1.0f);
+}
 
 TEST(feel_handling_loose) { StandardSpec(0.0f); }
 
