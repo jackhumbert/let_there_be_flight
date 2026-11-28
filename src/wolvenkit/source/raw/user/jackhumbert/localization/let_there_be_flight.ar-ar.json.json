@@ -1,0 +1,777 @@
+{
+  "Header": {
+    "WolvenKitVersion": "8.7.0",
+    "WKitJsonVersion": "0.0.3",
+    "GameVersion": 1600,
+    "ExportedDateTime": "2022-10-15T15:01:07.0411571Z",
+    "DataType": "CR2W",
+    "ArchiveFileName": "C:\\Users\\Jack\\Documents\\cyberpunk\\flight_control\\wolvenkit\\source\\archive\\user\\jackhumbert\\localization\\en-us.json"
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "JsonResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "root": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "localizationPersistenceOnScreenEntries",
+          "entries": [
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-Control-Engaged",
+              "femaleVariant": "تم تفعيل التحكم بالطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-Control-Disengaged",
+              "femaleVariant": "تم إيقاف التحكم بالطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-UI-Shown",
+              "femaleVariant": "واجهة الطيران ظاهرة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-UI-Hidden",
+              "femaleVariant": "واجهة الطيران مخفية"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Suffix-Enabled",
+              "femaleVariant": "مُفعّل"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Enable-Flight",
+              "femaleVariant": "تفعيل الطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Disable-Flight",
+              "femaleVariant": "إيقاف الطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Yaw",
+              "femaleVariant": "انعراج"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pitch",
+              "femaleVariant": "ميل"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Roll",
+              "femaleVariant": "دوران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Lift",
+              "femaleVariant": "رفع"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Linear-Brake",
+              "femaleVariant": "كبح خطي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Angular-Brake",
+              "femaleVariant": "كبح الدوران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Brake",
+              "femaleVariant": "كبح"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Flight-Options",
+              "femaleVariant": "خيارات الطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Sway",
+              "femaleVariant": "انزياح جانبي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Next-Mode",
+              "femaleVariant": "الوضع التالي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Prev-Mode",
+              "femaleVariant": "الوضع السابق"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Toggle-UI",
+              "femaleVariant": "إظهار/إخفاء الواجهة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Mode-Settings",
+              "femaleVariant": "أوضاع الطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-General-Flight-Settings",
+              "femaleVariant": "عام"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Control-Settings",
+              "femaleVariant": "التحكم"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Camera-Settings",
+              "femaleVariant": "الكاميرا"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset",
+              "femaleVariant": "ميل كاميرا منظور الشخص الأول"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset-Description",
+              "femaleVariant": "ميل كاميرا منظور الشخص الأول أثناء الطيران، بالدرجات. القيم الموجبة للأعلى."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Enable-Auto-Activation",
+              "femaleVariant": "بدء الطيران في الجو"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Enable-Auto-Activation-Description",
+              "femaleVariant": "يُفعَّل الطيران تلقائياً عند ركوب مركبة ترتفع أكثر من 3 م عن الأرض."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Mode-Enabled",
+              "femaleVariant": "تفعيل وضع الطائرة المسيّرة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Engine-Volume",
+              "femaleVariant": "مستوى صوت المحرك"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Wind-Volume",
+              "femaleVariant": "مستوى صوت الرياح"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Warning-Volume",
+              "femaleVariant": "مستوى صوت التحذيرات"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Flight",
+              "femaleVariant": "تفعيل الطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Flight-Description",
+              "femaleVariant": "امنح هذه المركبة إذن الإقلاع واستخدم الوضع الافتراضي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Flight",
+              "femaleVariant": "إيقاف الطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Flight-Description",
+              "femaleVariant": "أوقف وضع الطيران ودع الركاب يتحملون العواقب"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Initiate-Launch",
+              "femaleVariant": "بدء الإطلاق"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Initiate-Launch-Description",
+              "femaleVariant": "مزّق ثقباً في السماء وارمِ هذا الوغد فيه"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Antigrav",
+              "femaleVariant": "تفعيل مضاد الجاذبية"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Antigrav-Description",
+              "femaleVariant": "حرّر هذه المركبة من سجن جاذبية الأرض"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Antigrav",
+              "femaleVariant": "إيقاف مضاد الجاذبية"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Antigrav-Description",
+              "femaleVariant": "تقبّل قانون نيوتن وأعِد هذه المركبة إلى الأرض بتسارعها الجميل البالغ 9.8 m/s^2"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Funhouse",
+              "femaleVariant": "بيت المرح"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Funhouse-Description",
+              "femaleVariant": "اسحر هذه المركبة بطيش الشباب واجعلها تقفز قليلاً"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Key-Bindings",
+              "femaleVariant": "تعيين المفاتيح"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Flight-Toggle",
+              "femaleVariant": "تبديل الطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Yaw-Left",
+              "femaleVariant": "انعراج لليسار"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Yaw-Right",
+              "femaleVariant": "انعراج لليمين"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pitch-Forward",
+              "femaleVariant": "ميل للأمام"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pitch-Backward",
+              "femaleVariant": "ميل للخلف"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Roll-Left",
+              "femaleVariant": "دوران لليسار"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Roll-Right",
+              "femaleVariant": "دوران لليمين"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Lift-Up",
+              "femaleVariant": "رفع للأعلى"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Lift-Down",
+              "femaleVariant": "خفض للأسفل"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Sway-Left",
+              "femaleVariant": "انزياح لليسار"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Sway-Right",
+              "femaleVariant": "انزياح لليمين"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Deploy-Glider",
+              "femaleVariant": "فتح الطائرة الشراعية"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pack-Glider",
+              "femaleVariant": "طي الطائرة الشراعية"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Detachable-Thrusters",
+              "femaleVariant": "انفصال الدافعات عند الاصطدام"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Explosion-Threshold",
+              "femaleVariant": "تحمّل الاصطدام"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Explosion-Threshold-Description",
+              "femaleVariant": "مدى قوة اصطدام مركبة طائرة لست بداخلها قبل أن تنفجر. عند الحد الأقصى لا تنفجر أبداً."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset",
+              "femaleVariant": "ميل كاميرا منظور الشخص الثالث"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset-Description",
+              "femaleVariant": "مقدار ميل كاميرا المطاردة نحو المركبة أثناء الطيران، بالدرجات."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Invert-Lift",
+              "femaleVariant": "عكس الرفع"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Invert-Lift-Description",
+              "femaleVariant": "اعكس محور الرفع بحيث يؤدي السحب للأسفل إلى الصعود والدفع للأعلى إلى الهبوط. ينطبق على عصا وحدة التحكم ومفاتيح الرفع في لوحة المفاتيح."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
+              "femaleVariant": "تبديل الطيران (وحدة التحكم)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability",
+              "femaleVariant": "إتاحة الطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Description",
+              "femaleVariant": "المركبات المسموح لك بالطيران بها. لا يغيّر التقييد شكل المركبات أو قيادتها، بل يحدد فقط أين يُعرض مفتاح تبديل الطيران وتلميحه والاختراقات السريعة الخاصة بالطيران."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-All-Vehicles",
+              "femaleVariant": "كل المركبات"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Owned-Vehicles",
+              "femaleVariant": "المركبات المملوكة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Player-Vehicle-Only",
+              "femaleVariant": "مركبة اللاعب فقط"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Whitelist-Only",
+              "femaleVariant": "القائمة المسموحة فقط"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Autopilot",
+              "femaleVariant": "الطيار الآلي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Disable-Autopilot",
+              "femaleVariant": "إيقاف الطيار الآلي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Autopilot-No-Destination",
+              "femaleVariant": "الطيار الآلي: حدّد وجهة على الخريطة أولاً"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Enabled",
+              "femaleVariant": "الطيار الآلي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
+              "femaleVariant": "أثناء الطيران، اضغط مطولاً على مفتاح القيادة الذاتية للطيران تلقائياً إلى الوجهة المتتبَّعة. أي إدخال طيران يستعيد التحكم مؤقتاً."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Next-Mode-Autopilot",
+              "femaleVariant": "الوضع التالي / مطولاً: الطيار الآلي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land",
+              "femaleVariant": "الهبوط عند الوجهة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-Description",
+              "femaleVariant": "اختر كيف ينهي الطيار الآلي الرحلة إلى وجهة على الأرض. الهبوط على العجلات: ينزل بسلاسة إلى ما فوق موضع استقرار العجلات مباشرة، ثم يوقف الطيران. ملامسة الأرض: يهبط حتى يلامس الأرض، ثم يوقف الطيران. التحليق: يبقى فوق الوجهة ويعيد إليك التحكم."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-Hover",
+              "femaleVariant": "التحليق"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-Wheels",
+              "femaleVariant": "الهبوط على العجلات"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-TouchDown",
+              "femaleVariant": "ملامسة الأرض"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Pad-Range",
+              "femaleVariant": "الهبوط على منصة قريبة (م)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
+              "femaleVariant": "الهبوط على منصة AV ضمن هذا العدد من الأمتار من الوجهة بدلاً من الشارع. 0: إيقاف."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style",
+              "femaleVariant": "أسلوب الطيار الآلي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style-Description",
+              "femaleVariant": "كيف يطير هيكل السيارة تحت الطيار الآلي. طائرة مسيّرة: يميل الهيكل للأمام ليتسارع وللخلف ليتباطأ، ويميل في المنعطفات. Spinner: يبقى مائلاً في المنعطفات، لكن المقدمة تظل مستوية والدافعات هي التي تسرّعه وتبطئه."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style-Drone",
+              "femaleVariant": "طائرة مسيّرة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style-Spinner",
+              "femaleVariant": "Spinner"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads",
+              "femaleVariant": "منصات الهبوط والاستدعاء"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Show",
+              "femaleVariant": "إظهار منصات الهبوط على الخريطة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
+              "femaleVariant": "تعليم منصات هبوط AV على خريطة العالم والخريطة المصغرة. تتبّع إحداها وفعّل الطيار الآلي للطيران إليها والهبوط عليها."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Discovered",
+              "femaleVariant": "المنصات المكتشفة فقط"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Discovered-Description",
+              "femaleVariant": "إظهار المنصات التي اقتربت منها فقط (ضمن 150 م). عند الإيقاف: إظهار كل منصات المدينة."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers",
+              "femaleVariant": "علامات منصات الهبوط في العالم"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Description",
+              "femaleVariant": "متى تُعلَّم منصات الهبوط في العالم من حولك، إضافة إلى الخريطة. دائماً: حتى سيراً على الأقدام. داخل مركبة: أثناء وجودك في مركبة. أثناء الطيران: فقط عندما يكون الطيران مفعّلاً."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Always",
+              "femaleVariant": "دائماً"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-In-Vehicle",
+              "femaleVariant": "داخل مركبة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Flying",
+              "femaleVariant": "أثناء الطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Pad-Summon",
+              "femaleVariant": "طيران المركبات المستدعاة إلى المنصات"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Pad-Summon-Description",
+              "femaleVariant": "عندما تكون على منصة هبوط أو قربها، تُقلع المركبة المستدعاة وتطير إلى المنصة بالطيار الآلي وتهبط عليها، بدلاً من القدوم عبر حركة المرور."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Fallback",
+              "femaleVariant": "طيران المركبات المستدعاة المتعذّر قيادتها"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Fallback-Description",
+              "femaleVariant": "عندما تتعذّر قيادة المركبة المستدعاة إليك (على سطح، أو خارج الطرق، أو إذا علقت في الطريق، أو تُركت في طابق آخر)، تطير بقية الطريق وتهبط بجانبك."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Always-Fly",
+              "femaleVariant": "طيران المركبات المستدعاة دائماً"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Always-Fly-Description",
+              "femaleVariant": "كل مركبة تستدعيها تطير إليك بالطيار الآلي وتهبط بجانبك، بدلاً من القدوم عبر حركة المرور. وقرب منصة هبوط تطير إلى المنصة."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad",
+              "femaleVariant": "منصة هبوط AV"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Discovered",
+              "femaleVariant": "تم اكتشاف منصة هبوط"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pads-Discovered",
+              "femaleVariant": "تم اكتشاف منصات هبوط: {count}"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Description",
+              "femaleVariant": "تتبّعها، ثم اضغط مطولاً على مفتاح القيادة الذاتية أثناء الطيران: يطير الطيار الآلي إليها ويهبط على المنصة."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Supplies",
+              "femaleVariant": "إمدادات منصة الهبوط"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
+              "femaleVariant": "مخبأة لأول طاقم يهبط هنا: {money} إيدي ومكونات صناعة."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
+              "femaleVariant": "أُضيفت إلى الخريطة. تتبّعها، ثم اضغط مطولاً على مفتاح القيادة الذاتية أثناء الطيران: يهبط الطيار الآلي عليها."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Crashes",
+              "femaleVariant": "الاصطدامات"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Hud-And-Sound",
+              "femaleVariant": "الواجهة والصوت"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
+              "femaleVariant": "اختراقات الطيران السريعة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
+              "femaleVariant": "إتاحة الاختراقات السريعة الخاصة بالطيران (تفعيل الطيران، ومضاد الجاذبية، والإطلاق وغيرها) على المركبات الأخرى."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling",
+              "femaleVariant": "التحكم بالمركبة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Description",
+              "femaleVariant": "إحساس الطيران. مرن: تنجرف السيارة وتستمر في الدوران لفترة أطول. محكم: تتوقف عن الانزلاق أسرع وتتبع مقدمتها في المنعطفات."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Loose",
+              "femaleVariant": "مرن"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Default",
+              "femaleVariant": "افتراضي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Tight",
+              "femaleVariant": "محكم"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Brake-Strength",
+              "femaleVariant": "قوة الكبح"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Brake-Strength-Description",
+              "femaleVariant": "مدى قوة إبطاء الكابح للمركبة وإيقاف دورانها."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold",
+              "femaleVariant": "مدة الضغط لتبديل الطيران بوحدة التحكم (ث)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
+              "femaleVariant": "مدة الضغط على زر تبديل الطيران في وحدة التحكم. 0: ضغطة واحدة. عند تعيين ضغط مطوّل، انقل زر التبديل بعيداً عن L3: فالضغط المطوّل على L3 يبدأ أيضاً القيادة الذاتية الأصلية، وأثناء الطيران الطيار الآلي."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Enabled",
+              "femaleVariant": "قياسي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Enabled-Description",
+              "femaleVariant": "الوضع الذي يبدأ به الطيران: كل أداة تحكم تطلب سرعة، وعند إفلاتها تستقر المركبة مستوية في مكانها."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled",
+              "femaleVariant": "تحليق وطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled-Description",
+              "femaleVariant": "الطيران كما كان حتى الإصدار 0.3.20: تميل المركبة وتدور مع إدخالك وتحافظ على زخمها. قرب الأرض تحلّق على ارتفاع ترفعه وتخفضه بالرفع وتميل مع سطح الأرض؛ وعلى ارتفاع أعلى يدفعها الرفع صعوداً وهبوطاً."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Turn-Speed",
+              "femaleVariant": "سرعة الدوران القياسية (درجة/ث)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Turn-Speed-Desc",
+              "femaleVariant": "سرعة دوران المركبة أثناء الضغط على مفتاح دوران."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Climb-Speed",
+              "femaleVariant": "سرعة الصعود والهبوط القياسية (م/ث)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Climb-Speed-Desc",
+              "femaleVariant": "سرعة صعود المركبة أو هبوطها أثناء الضغط على مفاتيح الرفع."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Turn-Speed",
+              "femaleVariant": "سرعة دوران الطائرة المسيّرة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Turn-Speed-Description",
+              "femaleVariant": "سرعة ميل الطائرة المسيّرة ودورانها وانعطافها."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Thrust",
+              "femaleVariant": "دفع الطائرة المسيّرة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Thrust-Description",
+              "femaleVariant": "مدى قوة دفع الطائرة المسيّرة للأعلى وللأمام وللجانبين."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Extra-Flight-Modes",
+              "femaleVariant": "أوضاع طيران إضافية"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Extra-Flight-Modes-Description",
+              "femaleVariant": "إضافة التحليق (يحافظ دائماً على ارتفاعه فوق الأرض) والطيران (يتجاهل الأرض) والطائرة المسيّرة المضادة للجاذبية إلى مبدّل الأوضاع."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Detachable-Thrusters-Description",
+              "femaleVariant": "السماح بانفصال الدافعات عن المركبة عند الاصطدام القوي."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Show-Flight-Hud",
+              "femaleVariant": "إظهار واجهة الطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Show-Flight-Hud-Description",
+              "femaleVariant": "إظهار واجهة الطيران أثناء الطيران. أوقفها إذا تداخلت مع تعديل واجهة آخر."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Minimal-Input-Hints",
+              "femaleVariant": "تلميحات إدخال مختصرة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
+              "femaleVariant": "إخفاء مفاتيح الطيران من تلميحات الإدخال. يبقى فقط تفعيل/إيقاف الطيران، والطيار الآلي، والكاميرا السينمائية أثناء طيران الطيار الآلي. تظل المفاتيح تعمل."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Standard",
+              "femaleVariant": "قياسي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Hover-Fly",
+              "femaleVariant": "تحليق وطيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Hover",
+              "femaleVariant": "تحليق"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Fly",
+              "femaleVariant": "طيران"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Autopilot",
+              "femaleVariant": "الطيار الآلي"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Drone",
+              "femaleVariant": "طائرة مسيّرة"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Anti-Gravity-Drone",
+              "femaleVariant": "طائرة مسيّرة مضادة للجاذبية"
+            }
+          ]
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}

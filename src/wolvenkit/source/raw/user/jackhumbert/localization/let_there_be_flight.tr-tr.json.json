@@ -1,0 +1,777 @@
+{
+  "Header": {
+    "WolvenKitVersion": "8.7.0",
+    "WKitJsonVersion": "0.0.3",
+    "GameVersion": 1600,
+    "ExportedDateTime": "2022-10-15T15:01:07.0411571Z",
+    "DataType": "CR2W",
+    "ArchiveFileName": "C:\\Users\\Jack\\Documents\\cyberpunk\\flight_control\\wolvenkit\\source\\archive\\user\\jackhumbert\\localization\\en-us.json"
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "JsonResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "root": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "localizationPersistenceOnScreenEntries",
+          "entries": [
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-Control-Engaged",
+              "femaleVariant": "Uçuş Kontrolü Devrede"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-Control-Disengaged",
+              "femaleVariant": "Uçuş Kontrolü Devre Dışı"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-UI-Shown",
+              "femaleVariant": "Uçuş Arayüzü Gösteriliyor"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-UI-Hidden",
+              "femaleVariant": "Uçuş Arayüzü Gizlendi"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Suffix-Enabled",
+              "femaleVariant": "Etkin"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Enable-Flight",
+              "femaleVariant": "Uçuşu Etkinleştir"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Disable-Flight",
+              "femaleVariant": "Uçuşu Devre Dışı Bırak"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Yaw",
+              "femaleVariant": "Sapma"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pitch",
+              "femaleVariant": "Yunuslama"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Roll",
+              "femaleVariant": "Yatış"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Lift",
+              "femaleVariant": "Yükselme"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Linear-Brake",
+              "femaleVariant": "Doğrusal Fren"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Angular-Brake",
+              "femaleVariant": "Dönüş Freni"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Brake",
+              "femaleVariant": "Fren"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Flight-Options",
+              "femaleVariant": "Uçuş Seçenekleri"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Sway",
+              "femaleVariant": "Yanal Kayma"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Next-Mode",
+              "femaleVariant": "Sonraki Mod"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Prev-Mode",
+              "femaleVariant": "Önceki Mod"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Toggle-UI",
+              "femaleVariant": "Arayüzü Aç/Kapat"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Mode-Settings",
+              "femaleVariant": "Uçuş Modları"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-General-Flight-Settings",
+              "femaleVariant": "Genel"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Control-Settings",
+              "femaleVariant": "Kontroller"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Camera-Settings",
+              "femaleVariant": "Kamera"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset",
+              "femaleVariant": "Birinci Şahıs Kamera Eğimi"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset-Description",
+              "femaleVariant": "Uçuştaki birinci şahıs kameranın derece cinsinden eğimi. Yukarı pozitiftir."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Enable-Auto-Activation",
+              "femaleVariant": "Havadayken Uçmaya Başla"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Enable-Auto-Activation-Description",
+              "femaleVariant": "Yerden 3 metreden yüksekteki bir araca bindiğinde uçuşu kendiliğinden açar."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Mode-Enabled",
+              "femaleVariant": "Drone Modu Etkin"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Engine-Volume",
+              "femaleVariant": "Motor Ses Seviyesi"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Wind-Volume",
+              "femaleVariant": "Rüzgâr Ses Seviyesi"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Warning-Volume",
+              "femaleVariant": "Uyarı Ses Seviyesi"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Flight",
+              "femaleVariant": "Uçuşu Etkinleştir"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Flight-Description",
+              "femaleVariant": "Bu araca kalkış izni ver ve varsayılan modu kullan"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Flight",
+              "femaleVariant": "Uçuşu Devre Dışı Bırak"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Flight-Description",
+              "femaleVariant": "Uçuş modunu kapat ve içindekiler sonuçlarına katlansın"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Initiate-Launch",
+              "femaleVariant": "Fırlatmayı Başlat"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Initiate-Launch-Description",
+              "femaleVariant": "Gökyüzünde bir delik aç ve bu pisliği içine fırlat"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Antigrav",
+              "femaleVariant": "Antigravı Etkinleştir"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Antigrav-Description",
+              "femaleVariant": "Bu aracı Dünya'nın yerçekimi denen hapishaneden kurtar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Antigrav",
+              "femaleVariant": "Antigravı Devre Dışı Bırak"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Antigrav-Description",
+              "femaleVariant": "Newton yasasını kabul et ve bu aracı o güzelim 9,8 m/s² ile Dünya'ya geri indir"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Funhouse",
+              "femaleVariant": "Lunapark"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Funhouse-Description",
+              "femaleVariant": "Bu araca gençliğin çılgınlığını aşıla ve biraz zıplamasını sağla"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Key-Bindings",
+              "femaleVariant": "Tuş Atamaları"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Flight-Toggle",
+              "femaleVariant": "Uçuşu Aç/Kapat"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Yaw-Left",
+              "femaleVariant": "Sola Sap"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Yaw-Right",
+              "femaleVariant": "Sağa Sap"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pitch-Forward",
+              "femaleVariant": "Burnu Aşağı"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pitch-Backward",
+              "femaleVariant": "Burnu Yukarı"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Roll-Left",
+              "femaleVariant": "Sola Yatış"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Roll-Right",
+              "femaleVariant": "Sağa Yatış"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Lift-Up",
+              "femaleVariant": "Yüksel"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Lift-Down",
+              "femaleVariant": "Alçal"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Sway-Left",
+              "femaleVariant": "Sola Kay"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Sway-Right",
+              "femaleVariant": "Sağa Kay"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Deploy-Glider",
+              "femaleVariant": "Planörü Aç"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pack-Glider",
+              "femaleVariant": "Planörü Topla"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Detachable-Thrusters",
+              "femaleVariant": "İticiler Kazada Kopar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Explosion-Threshold",
+              "femaleVariant": "Kaza Dayanıklılığı"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Explosion-Threshold-Description",
+              "femaleVariant": "İçinde olmadığın uçan bir aracın patlamadan önce bir şeye ne kadar sert çarpabileceği. En yüksek değerde hiç patlamaz."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset",
+              "femaleVariant": "Üçüncü Şahıs Kamera Eğimi"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset-Description",
+              "femaleVariant": "Uçarken takip kamerasının araca derece cinsinden ne kadar yukarıdan baktığı."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Invert-Lift",
+              "femaleVariant": "Yükselmeyi Ters Çevir"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Invert-Lift-Description",
+              "femaleVariant": "Yükselme eksenini ters çevirir: aşağı çekmek yükseltir, yukarı itmek alçaltır. Oyun kumandası çubuğu ve klavyedeki yükselme tuşları için geçerlidir."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
+              "femaleVariant": "Uçuşu Aç/Kapat (Oyun Kumandası)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability",
+              "femaleVariant": "Uçuş Kullanılabilirliği"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Description",
+              "femaleVariant": "Hangi araçlarla uçabileceğin. Bunu kısıtlamak araçların görünüşünü veya sürüşünü değiştirmez; yalnızca uçuş açma/kapama tuşunun, giriş ipucunun ve uçuş hızlı hacklerinin nerede sunulacağını belirler."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-All-Vehicles",
+              "femaleVariant": "Tüm Araçlar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Owned-Vehicles",
+              "femaleVariant": "Sahip Olunan Araçlar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Player-Vehicle-Only",
+              "femaleVariant": "Yalnızca Oyuncu Aracı"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Whitelist-Only",
+              "femaleVariant": "Yalnızca Beyaz Liste"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Autopilot",
+              "femaleVariant": "Otopilot"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Disable-Autopilot",
+              "femaleVariant": "Otopilotu Kapat"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Autopilot-No-Destination",
+              "femaleVariant": "Otopilot: önce haritada bir hedef belirle"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Enabled",
+              "femaleVariant": "Otopilot"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
+              "femaleVariant": "Uçarken otomatik sürüş tuşunu basılı tutarak takip edilen hedefe kendiliğinden uçarsın. Herhangi bir uçuş girdisi kontrolü bir anlığına geri alır."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Next-Mode-Autopilot",
+              "femaleVariant": "Sonraki Mod / Basılı Tut: Otopilot"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land",
+              "femaleVariant": "Hedefe İniş"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-Description",
+              "femaleVariant": "Otopilotun yerdeki bir hedefe yapılan yolculuğu nasıl bitireceğini seç. Tekerleklerin Üzerine İn: tekerleklerin duracağı yerin hemen üstüne yumuşakça iner, sonra uçuşu kapatır. Yere Değ: yere değene kadar alçalır, sonra uçuşu kapatır. Havada Asılı Kal: hedefin üzerinde kalır ve kontrolü sana geri verir."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-Hover",
+              "femaleVariant": "Havada Asılı Kal"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-Wheels",
+              "femaleVariant": "Tekerleklerin Üzerine İn"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-TouchDown",
+              "femaleVariant": "Yere Değ"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Pad-Range",
+              "femaleVariant": "Yakındaki Bir Piste İn (m)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
+              "femaleVariant": "Sokağa inmek yerine hedefe bu kadar metre mesafedeki bir AV pistine iner. 0: kapalı."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style",
+              "femaleVariant": "Otopilot Tarzı"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style-Description",
+              "femaleVariant": "Otopilot altında aracın gövdesinin nasıl uçtuğu. Drone: gövde hızlanmak için öne eğilir, yavaşlamak için geriye çekilir ve virajlara yatarak girer. Spinner: virajlara yine yatarak girer ama burun düz kalır ve iticiler hızlandırıp yavaşlatır."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style-Drone",
+              "femaleVariant": "Drone"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style-Spinner",
+              "femaleVariant": "Spinner"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads",
+              "femaleVariant": "İniş Pistleri ve Araç Çağırma"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Show",
+              "femaleVariant": "İniş Pistlerini Haritada Göster"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
+              "femaleVariant": "AV iniş pistlerini dünya haritasında ve mini haritada işaretler. Birini takip et ve oraya uçup üzerine inmek için Otopilotu devreye sok."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Discovered",
+              "femaleVariant": "Yalnızca Keşfedilen Pistler"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Discovered-Description",
+              "femaleVariant": "Yalnızca yakınına gittiğin (150 m içinde) pistleri gösterir. Kapalı: şehirdeki tüm pistleri gösterir."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers",
+              "femaleVariant": "Dünyadaki İniş Pisti İşaretleri"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Description",
+              "femaleVariant": "İniş pistlerinin haritanın yanı sıra etrafındaki dünyada ne zaman işaretleneceği. Her Zaman: yayayken de. Araçtayken: bir araçtayken. Uçarken: yalnızca uçuş açıkken."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Always",
+              "femaleVariant": "Her Zaman"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-In-Vehicle",
+              "femaleVariant": "Araçtayken"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Flying",
+              "femaleVariant": "Uçarken"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Pad-Summon",
+              "femaleVariant": "Çağrılan Araçlar Pistlere Uçsun"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Pad-Summon-Description",
+              "femaleVariant": "Bir iniş pistindeyken veya yakınındayken çağırdığın araç trafikte sürerek gelmek yerine havalanır, Otopilotla piste uçar ve üzerine iner."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Fallback",
+              "femaleVariant": "Sürülemeyen Çağrılan Araçlar Uçsun"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Fallback-Description",
+              "femaleVariant": "Çağrılan bir araç sana sürülerek gelemediğinde (bir çatıda, yol dışında, yolda takılmış ya da başka bir katta bırakılmışsa) yolun geri kalanını uçarak gelir ve yanına iner."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Always-Fly",
+              "femaleVariant": "Çağrılan Araçlar Her Zaman Uçsun"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Always-Fly-Description",
+              "femaleVariant": "Çağırdığın her araç trafikte sürerek gelmek yerine Otopilotla sana uçar ve yanına iner. Bir iniş pistinin yakınındaysan yine piste uçar."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad",
+              "femaleVariant": "AV İniş Pisti"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Discovered",
+              "femaleVariant": "İniş pisti keşfedildi"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pads-Discovered",
+              "femaleVariant": "{count} iniş pisti keşfedildi"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Description",
+              "femaleVariant": "Takip et, sonra uçarken otomatik sürüş tuşunu basılı tut: Otopilot oraya uçar ve piste iner."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Supplies",
+              "femaleVariant": "İniş pisti malzemeleri"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
+              "femaleVariant": "Buraya ilk inen ekip için saklanmış: {money} eddie ve üretim bileşenleri."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
+              "femaleVariant": "Haritaya eklendi. Takip et, sonra uçarken otomatik sürüş tuşunu basılı tut: Otopilot üzerine iner."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Crashes",
+              "femaleVariant": "Kazalar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Hud-And-Sound",
+              "femaleVariant": "HUD ve Ses"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
+              "femaleVariant": "Uçuş Hızlı Hackleri"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
+              "femaleVariant": "Uçuş hızlı hacklerini (Uçuşu Etkinleştir, Antigrav, Fırlatma ve diğerleri) başka araçlarda sunar."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling",
+              "femaleVariant": "Yol Tutuş"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Description",
+              "femaleVariant": "Uçuşun nasıl hissettirdiği. Gevşek: araç kayar ve daha uzun süre dönmeye devam eder. Sıkı: kayması daha çabuk durur ve virajlarda burnunu takip eder."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Loose",
+              "femaleVariant": "Gevşek"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Default",
+              "femaleVariant": "Varsayılan"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Tight",
+              "femaleVariant": "Sıkı"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Brake-Strength",
+              "femaleVariant": "Fren Gücü"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Brake-Strength-Description",
+              "femaleVariant": "Frenin aracı ne kadar sert yavaşlattığı ve dönüşünü ne kadar sert durdurduğu."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold",
+              "femaleVariant": "Kumanda Uçuş Tuşu Basılı Tutma (sn)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
+              "femaleVariant": "Oyun kumandasındaki uçuş açma/kapama tuşunun ne kadar basılı tutulacağı. 0: tek dokunuş. Basılı tutma süresi ayarlıysan tuşu L3'ten başka bir tuşa taşı: L3'ü basılı tutmak oyunun kendi otomatik sürüşünü ve uçarken Otopilotu da başlatır."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Enabled",
+              "femaleVariant": "Standart"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Enabled-Description",
+              "femaleVariant": "Uçuşun başladığı mod: her kontrol bir hız ister ve bırakınca araç olduğu yerde düz bir şekilde durur."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled",
+              "femaleVariant": "Süzül ve Uç"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled-Description",
+              "femaleVariant": "0.3.20 sürümüne kadarki uçuş: araç girdine göre yunuslama ve yatış yapar, momentumunu korur. Yere yakınken yükselme ile ayarladığın bir yükseklikte süzülür ve zemine göre eğilir; daha yüksekte yükselme onu yukarı ve aşağı iter."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Turn-Speed",
+              "femaleVariant": "Standart Dönüş Hızı (derece/sn)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Turn-Speed-Desc",
+              "femaleVariant": "Bir dönüş tuşunu basılı tuttuğunda aracın ne kadar hızlı döndüğü."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Climb-Speed",
+              "femaleVariant": "Standart Tırmanma ve Alçalma Hızı (m/sn)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Climb-Speed-Desc",
+              "femaleVariant": "Yükselme tuşlarını basılı tuttuğunda aracın ne kadar hızlı tırmandığı veya alçaldığı."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Turn-Speed",
+              "femaleVariant": "Drone Dönüş Hızı"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Turn-Speed-Description",
+              "femaleVariant": "Drone'un ne kadar hızlı yunuslama, yatış ve dönüş yaptığı."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Thrust",
+              "femaleVariant": "Drone İtkisi"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Thrust-Description",
+              "femaleVariant": "Drone'un yukarı, ileri ve yanlara ne kadar güçlü ittiği."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Extra-Flight-Modes",
+              "femaleVariant": "Ek Uçuş Modları"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Extra-Flight-Modes-Description",
+              "femaleVariant": "Mod değiştiriciye Süzül (her zaman yerden yüksekliğini korur), Uç (zemini yok sayar) ve Antigravite Drone modlarını ekler."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Detachable-Thrusters-Description",
+              "femaleVariant": "Sert bir kazada iticilerin araçtan kopmasına izin verir."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Show-Flight-Hud",
+              "femaleVariant": "Uçuş HUD'unu Göster"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Show-Flight-Hud-Description",
+              "femaleVariant": "Uçarken uçuş HUD'unu gösterir. Başka bir HUD moduyla çakışıyorsa kapat."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Minimal-Input-Hints",
+              "femaleVariant": "Asgari Giriş İpuçları"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
+              "femaleVariant": "Uçuş tuşlarını giriş ipuçlarından gizler. Yalnızca Uçuşu Etkinleştir / Devre Dışı Bırak, Otopilot ve Otopilot uçarken sinematik kamera kalır. Tuşlar yine çalışır."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Standard",
+              "femaleVariant": "Standart"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Hover-Fly",
+              "femaleVariant": "Süzül ve Uç"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Hover",
+              "femaleVariant": "Süzül"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Fly",
+              "femaleVariant": "Uç"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Autopilot",
+              "femaleVariant": "Otopilot"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Drone",
+              "femaleVariant": "Drone"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Anti-Gravity-Drone",
+              "femaleVariant": "Antigravite Drone"
+            }
+          ]
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}

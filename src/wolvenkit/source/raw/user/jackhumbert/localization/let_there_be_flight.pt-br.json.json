@@ -1,0 +1,777 @@
+{
+  "Header": {
+    "WolvenKitVersion": "8.7.0",
+    "WKitJsonVersion": "0.0.3",
+    "GameVersion": 1600,
+    "ExportedDateTime": "2022-10-15T15:01:07.0411571Z",
+    "DataType": "CR2W",
+    "ArchiveFileName": "C:\\Users\\Jack\\Documents\\cyberpunk\\flight_control\\wolvenkit\\source\\archive\\user\\jackhumbert\\localization\\en-us.json"
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "JsonResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "root": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "localizationPersistenceOnScreenEntries",
+          "entries": [
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-Control-Engaged",
+              "femaleVariant": "Controle de voo ativado"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-Control-Disengaged",
+              "femaleVariant": "Controle de voo desativado"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-UI-Shown",
+              "femaleVariant": "Interface de voo exibida"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Flight-UI-Hidden",
+              "femaleVariant": "Interface de voo oculta"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Suffix-Enabled",
+              "femaleVariant": "Ativado"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Enable-Flight",
+              "femaleVariant": "Ativar voo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Disable-Flight",
+              "femaleVariant": "Desativar voo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Yaw",
+              "femaleVariant": "Guinada"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pitch",
+              "femaleVariant": "Arfagem"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Roll",
+              "femaleVariant": "Rolagem"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Lift",
+              "femaleVariant": "Altitude"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Linear-Brake",
+              "femaleVariant": "Freio linear"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Angular-Brake",
+              "femaleVariant": "Freio angular"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Brake",
+              "femaleVariant": "Frear"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Flight-Options",
+              "femaleVariant": "Opções de voo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Sway",
+              "femaleVariant": "Deslocamento lateral"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Next-Mode",
+              "femaleVariant": "Próximo modo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Prev-Mode",
+              "femaleVariant": "Modo anterior"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Toggle-UI",
+              "femaleVariant": "Alternar interface"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Mode-Settings",
+              "femaleVariant": "Modos de voo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-General-Flight-Settings",
+              "femaleVariant": "Geral"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Control-Settings",
+              "femaleVariant": "Controles"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Camera-Settings",
+              "femaleVariant": "Câmera"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset",
+              "femaleVariant": "Inclinação da câmera em primeira pessoa"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset-Description",
+              "femaleVariant": "Inclinação da câmera em primeira pessoa durante o voo, em graus. Para cima é positivo."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Enable-Auto-Activation",
+              "femaleVariant": "Começar a voar no ar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Enable-Auto-Activation-Description",
+              "femaleVariant": "Ativa o voo automaticamente quando você entra em um veículo que está a mais de 3 m acima do chão."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Mode-Enabled",
+              "femaleVariant": "Modo drone ativado"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Engine-Volume",
+              "femaleVariant": "Volume do motor"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Wind-Volume",
+              "femaleVariant": "Volume do vento"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Warning-Volume",
+              "femaleVariant": "Volume dos alertas"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Flight",
+              "femaleVariant": "Ativar voo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Flight-Description",
+              "femaleVariant": "Autoriza a decolagem deste veículo e usa o modo padrão"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Flight",
+              "femaleVariant": "Desativar voo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Flight-Description",
+              "femaleVariant": "Desliga o modo de voo e deixa os ocupantes sofrerem as consequências"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Initiate-Launch",
+              "femaleVariant": "Iniciar lançamento"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Initiate-Launch-Description",
+              "femaleVariant": "Abre um buraco no céu e joga esse babaca lá dentro"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Antigrav",
+              "femaleVariant": "Ativar antigravidade"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Enable-Antigrav-Description",
+              "femaleVariant": "Liberta este veículo da prisão que é a gravidade da Terra"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Antigrav",
+              "femaleVariant": "Desativar antigravidade"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Disable-Antigrav-Description",
+              "femaleVariant": "Aceita a lei de Newton e traz este veículo de volta à Terra a adoráveis 9,8 m/s²"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Funhouse",
+              "femaleVariant": "Casa Maluca"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Quickhacks-Funhouse-Description",
+              "femaleVariant": "Enfeitiça este veículo com a insensatez da juventude e o deixa um pouco saltitante"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Key-Bindings",
+              "femaleVariant": "Atribuição de teclas"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Flight-Toggle",
+              "femaleVariant": "Alternar voo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Yaw-Left",
+              "femaleVariant": "Guinar à esquerda"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Yaw-Right",
+              "femaleVariant": "Guinar à direita"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pitch-Forward",
+              "femaleVariant": "Inclinar para a frente"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pitch-Backward",
+              "femaleVariant": "Inclinar para trás"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Roll-Left",
+              "femaleVariant": "Rolar à esquerda"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Roll-Right",
+              "femaleVariant": "Rolar à direita"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Lift-Up",
+              "femaleVariant": "Subir"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Lift-Down",
+              "femaleVariant": "Descer"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Sway-Left",
+              "femaleVariant": "Deslocar à esquerda"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Sway-Right",
+              "femaleVariant": "Deslocar à direita"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Deploy-Glider",
+              "femaleVariant": "Abrir planador"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Pack-Glider",
+              "femaleVariant": "Recolher planador"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Detachable-Thrusters",
+              "femaleVariant": "Propulsores se soltam em batidas"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Explosion-Threshold",
+              "femaleVariant": "Resistência a batidas"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Explosion-Threshold-Description",
+              "femaleVariant": "Com que força um veículo voador em que você não está pode bater em algo antes de explodir. No máximo, ele nunca explode."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset",
+              "femaleVariant": "Inclinação da câmera em terceira pessoa"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset-Description",
+              "femaleVariant": "O quanto a câmera de perseguição olha para baixo, para o veículo, durante o voo, em graus."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Invert-Lift",
+              "femaleVariant": "Inverter altitude"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Invert-Lift-Description",
+              "femaleVariant": "Inverte o eixo de altitude: puxar para baixo sobe e empurrar para cima desce. Vale para o analógico do controle e para as teclas de altitude do teclado."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
+              "femaleVariant": "Alternar voo (controle)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability",
+              "femaleVariant": "Disponibilidade do voo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Description",
+              "femaleVariant": "Quais veículos você pode pilotar no ar. Restringir isso não muda a aparência nem a direção dos veículos, só decide onde o botão de voo, sua dica de comando e os hacks rápidos de voo são oferecidos."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-All-Vehicles",
+              "femaleVariant": "Todos os veículos"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Owned-Vehicles",
+              "femaleVariant": "Veículos próprios"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Player-Vehicle-Only",
+              "femaleVariant": "Só o veículo do jogador"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Availability-Whitelist-Only",
+              "femaleVariant": "Só a lista de permitidos"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Autopilot",
+              "femaleVariant": "Piloto automático"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Disable-Autopilot",
+              "femaleVariant": "Desativar piloto automático"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Simple-Message-Autopilot-No-Destination",
+              "femaleVariant": "Piloto automático: primeiro defina um destino no mapa"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Enabled",
+              "femaleVariant": "Piloto automático"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
+              "femaleVariant": "Durante o voo, segure a tecla de direção automática para voar sozinho até o destino rastreado. Qualquer comando de voo assume o controle por um momento."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "Input-Hint-Next-Mode-Autopilot",
+              "femaleVariant": "Próximo modo / Segurar: piloto automático"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land",
+              "femaleVariant": "Pousar no destino"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-Description",
+              "femaleVariant": "Escolha como o piloto automático termina uma viagem até um destino no chão. Baixar sobre as rodas: desce suavemente até logo acima de onde as rodas tocariam e desliga o voo. Tocar o chão: desce até tocar o chão e desliga o voo. Pairar: fica sobre o destino e devolve os controles."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-Hover",
+              "femaleVariant": "Pairar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-Wheels",
+              "femaleVariant": "Baixar sobre as rodas"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Land-TouchDown",
+              "femaleVariant": "Tocar o chão"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Pad-Range",
+              "femaleVariant": "Pousar em plataforma próxima (m)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
+              "femaleVariant": "Pousa em uma plataforma de AV a até esta distância do destino, em metros, em vez de na rua. 0: desativado."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style",
+              "femaleVariant": "Estilo do piloto automático"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style-Description",
+              "femaleVariant": "Como a carroceria do carro voa no piloto automático. Drone: a carroceria se inclina para a frente para acelerar, para trás para frear e se inclina nas curvas. Spinner: ainda se inclina nas curvas, mas o nariz fica nivelado e os propulsores aceleram e freiam o veículo."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style-Drone",
+              "femaleVariant": "Drone"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Autopilot-Style-Spinner",
+              "femaleVariant": "Spinner"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads",
+              "femaleVariant": "Plataformas de pouso e chamados"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Show",
+              "femaleVariant": "Mostrar plataformas de pouso no mapa"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
+              "femaleVariant": "Marca as plataformas de pouso de AV no mapa e no minimapa. Rastreie uma e ative o piloto automático para voar até lá e pousar nela."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Discovered",
+              "femaleVariant": "Só plataformas descobertas"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-Discovered-Description",
+              "femaleVariant": "Mostra só as plataformas de que você já esteve perto (a até 150 m). Desativado: mostra todas as plataformas da cidade."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers",
+              "femaleVariant": "Marcadores de plataformas no mundo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Description",
+              "femaleVariant": "Quando as plataformas de pouso são marcadas no mundo ao seu redor, além do mapa. Sempre: também a pé. Em um veículo: enquanto você estiver em um. Voando: só com o voo ativado."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Always",
+              "femaleVariant": "Sempre"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-In-Vehicle",
+              "femaleVariant": "Em um veículo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Flying",
+              "femaleVariant": "Voando"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Pad-Summon",
+              "femaleVariant": "Veículos chamados voam até plataformas"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Pad-Summon-Description",
+              "femaleVariant": "Em uma plataforma de pouso ou perto dela, um veículo chamado decola, voa até a plataforma com o piloto automático e pousa nela, em vez de vir pelo trânsito."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Fallback",
+              "femaleVariant": "Chamados que não podem dirigir voam"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Fallback-Description",
+              "femaleVariant": "Quando um veículo chamado não consegue chegar até você dirigindo (em um telhado, fora das ruas, preso no caminho ou deixado em outro nível), ele voa o resto do caminho e pousa ao seu lado."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Always-Fly",
+              "femaleVariant": "Veículos chamados sempre voam"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Summon-Always-Fly-Description",
+              "femaleVariant": "Todo veículo que você chama voa até você com o piloto automático e pousa ao seu lado, em vez de vir pelo trânsito. Perto de uma plataforma de pouso, ele ainda voa até a plataforma."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad",
+              "femaleVariant": "Plataforma de pouso de AV"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Discovered",
+              "femaleVariant": "Plataforma de pouso descoberta"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pads-Discovered",
+              "femaleVariant": "{count} plataformas de pouso descobertas"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Description",
+              "femaleVariant": "Rastreie-a e segure a tecla de direção automática durante o voo: o piloto automático voa até lá e pousa na plataforma."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Supplies",
+              "femaleVariant": "Suprimentos da plataforma de pouso"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
+              "femaleVariant": "Guardados para a primeira equipe que pousar aqui: {money} eddies e componentes de fabricação."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
+              "femaleVariant": "Adicionada ao mapa. Rastreie-a e segure a tecla de direção automática durante o voo: o piloto automático pousa nela."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Crashes",
+              "femaleVariant": "Batidas"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Hud-And-Sound",
+              "femaleVariant": "HUD e som"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
+              "femaleVariant": "Hacks rápidos de voo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
+              "femaleVariant": "Oferece os hacks rápidos de voo (Ativar voo, Antigravidade, Lançamento e outros) em outros veículos."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling",
+              "femaleVariant": "Dirigibilidade"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Description",
+              "femaleVariant": "Como é a sensação do voo. Solta: o carro derrapa e continua virando por mais tempo. Firme: para de deslizar mais cedo e segue o nariz nas curvas."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Loose",
+              "femaleVariant": "Solta"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Default",
+              "femaleVariant": "Normal"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Handling-Tight",
+              "femaleVariant": "Firme"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Brake-Strength",
+              "femaleVariant": "Força do freio"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Brake-Strength-Description",
+              "femaleVariant": "Com que força o freio desacelera o veículo e o impede de girar."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold",
+              "femaleVariant": "Segurar para alternar voo no controle (s)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
+              "femaleVariant": "Por quanto tempo segurar o botão de voo no controle. 0: um toque. Com um tempo definido, tire o botão de voo do L3: segurar L3 também ativa a direção automática do jogo e, durante o voo, o piloto automático."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Enabled",
+              "femaleVariant": "Padrão"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Enabled-Description",
+              "femaleVariant": "O modo em que o voo começa: cada comando pede uma velocidade e, ao soltar, o veículo para, nivelado, onde está."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled",
+              "femaleVariant": "Pairar e Voar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled-Description",
+              "femaleVariant": "O voo como era até a versão 0.3.20: o veículo inclina e rola conforme seus comandos e mantém o impulso. Perto do chão, ele paira a uma altura que você sobe e desce com a altitude e acompanha a inclinação do terreno; mais alto, a altitude o empurra para cima e para baixo."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Turn-Speed",
+              "femaleVariant": "Velocidade de giro no Padrão (graus/s)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Turn-Speed-Desc",
+              "femaleVariant": "A rapidez com que o veículo gira enquanto você segura uma tecla de giro."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Climb-Speed",
+              "femaleVariant": "Velocidade de subida e descida no Padrão (m/s)"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Standard-Climb-Speed-Desc",
+              "femaleVariant": "A rapidez com que o veículo sobe ou desce enquanto você segura as teclas de altitude."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Turn-Speed",
+              "femaleVariant": "Velocidade de giro do drone"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Turn-Speed-Description",
+              "femaleVariant": "A rapidez com que o drone inclina, rola e gira."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Thrust",
+              "femaleVariant": "Empuxo do drone"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Drone-Thrust-Description",
+              "femaleVariant": "Com que força o drone se impulsiona para cima, para a frente e para os lados."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Extra-Flight-Modes",
+              "femaleVariant": "Modos de voo extras"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Extra-Flight-Modes-Description",
+              "femaleVariant": "Adiciona Pairar (sempre mantém a altura sobre o chão), Voar (ignora o chão) e Drone antigravidade à troca de modo."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Detachable-Thrusters-Description",
+              "femaleVariant": "Permite que os propulsores se soltem do veículo em uma batida forte."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Show-Flight-Hud",
+              "femaleVariant": "Mostrar HUD de voo"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Show-Flight-Hud-Description",
+              "femaleVariant": "Mostra a HUD de voo durante o voo. Desative se ela se sobrepuser a outro mod de HUD."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Minimal-Input-Hints",
+              "femaleVariant": "Dicas de comando mínimas"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
+              "femaleVariant": "Oculta as teclas de voo das dicas de comando. Só Ativar / Desativar voo, Piloto automático e, enquanto o piloto automático voa, a câmera cinematográfica permanecem. As teclas continuam funcionando."
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Standard",
+              "femaleVariant": "Padrão"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Hover-Fly",
+              "femaleVariant": "Pairar e Voar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Hover",
+              "femaleVariant": "Pairar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Fly",
+              "femaleVariant": "Voar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Autopilot",
+              "femaleVariant": "Piloto automático"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Drone",
+              "femaleVariant": "Drone"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "secondaryKey": "LTBF-Mode-Anti-Gravity-Drone",
+              "femaleVariant": "Drone antigravidade"
+            }
+          ]
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}
