@@ -31,12 +31,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Flight-UI-Shown",
-              "femaleVariant": "Interfaz de vuelo activada"
+              "femaleVariant": "HUD de vuelo mostrado"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Flight-UI-Hidden",
-              "femaleVariant": "Interfaz de vuelo oculta"
+              "femaleVariant": "HUD de vuelo oculto"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -46,12 +46,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Enable-Flight",
-              "femaleVariant": "Activar modo vuelo"
+              "femaleVariant": "Activar vuelo"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Disable-Flight",
-              "femaleVariant": "Desactivar modo vuelo"
+              "femaleVariant": "Desactivar vuelo"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -86,7 +86,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Brake",
-              "femaleVariant": "Freno"
+              "femaleVariant": "Frenar"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -111,47 +111,47 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Toggle-UI",
-              "femaleVariant": "Alternar interfaz"
+              "femaleVariant": "Activar/Desactivar HUD"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Mode-Settings",
-              "femaleVariant": "Ajustes de modo de vuelo"
+              "femaleVariant": "Modos de vuelo"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-General-Flight-Settings",
-              "femaleVariant": "Ajustes generales de vuelo"
+              "femaleVariant": "General"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Control-Settings",
-              "femaleVariant": "Ajustes de control de vuelo"
+              "femaleVariant": "Controles"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Camera-Settings",
-              "femaleVariant": "Ajustes de cámara de vuelo"
+              "femaleVariant": "Cámara"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset",
-              "femaleVariant": "Margen de inclinación de la cámara FPV"
+              "femaleVariant": "Inclinación de la cámara en primera persona"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset-Description",
-              "femaleVariant": "Ángulo en grados"
+              "femaleVariant": "Inclinación de la cámara en primera persona durante el vuelo, en grados. Hacia arriba es positivo."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Enable-Auto-Activation",
-              "femaleVariant": "Habilitar auto activación"
+              "femaleVariant": "Empezar a volar en el aire"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Enable-Auto-Activation-Description",
-              "femaleVariant": "Activar modo vuelo automáticamente al cargar el vehículo si se encuentra por debajo de la altura especificada"
+              "femaleVariant": "Activa el vuelo automáticamente al subir a un vehículo que esté a más de 3 m del suelo."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -181,17 +181,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Enable-Flight-Description",
-              "femaleVariant": "Autorizar este vehículo para el despegue y usar el modo predeterminado"
+              "femaleVariant": "Autoriza el despegue de este vehículo y usa el modo predeterminado."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Disable-Flight",
-              "femaleVariant": "Deshabilitar vuelo"
+              "femaleVariant": "Desactivar vuelo"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Disable-Flight-Description",
-              "femaleVariant": "Apagar el modo vuelo y dejar sufrir a los ocupantes las consecuencias"
+              "femaleVariant": "Apaga el modo de vuelo y deja que los ocupantes sufran las consecuencias."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -201,7 +201,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Initiate-Launch-Description",
-              "femaleVariant": "Abre un agujero en el cielo y lanza a este gilipollas dentro"
+              "femaleVariant": "Abre un agujero en el cielo y lanza dentro a este gilipollas."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -211,7 +211,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Enable-Antigrav-Description",
-              "femaleVariant": "Liverar este vehículo de la opresión de la gravedad de la Tierra"
+              "femaleVariant": "Libera a este vehículo de la prisión de la gravedad terrestre."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -221,7 +221,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Disable-Antigrav-Description",
-              "femaleVariant": "Respetar la ley de Newton y devolver este vehiculo a la tierra a esos encantadores 9.8 m/s^2"
+              "femaleVariant": "Acepta la ley de Newton y devuelve este vehículo a la Tierra a unos encantadores 9,8 m/s^2."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -231,7 +231,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Funhouse-Description",
-              "femaleVariant": "Encanta este vehiculo con la locura de la juventud y hazlo botar a tope"
+              "femaleVariant": "Hechiza a este vehículo con la locura de la juventud y lo vuelve un poco saltarín."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -241,7 +241,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle",
-              "femaleVariant": "Alternar vuelo"
+              "femaleVariant": "Activar/Desactivar vuelo"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -336,12 +336,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift-Description",
-              "femaleVariant": "Invierte el eje de ascenso: tirar hacia abajo asciende y empujar hacia arriba desciende. Se aplica al stick del mando y a las teclas de ascenso."
+              "femaleVariant": "Invierte el eje de ascenso: tirar hacia abajo asciende y empujar hacia arriba desciende. Se aplica a la palanca del mando y a las teclas de ascenso."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
-              "femaleVariant": "Alternar vuelo (mando)"
+              "femaleVariant": "Activar/Desactivar vuelo (mando)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -351,7 +351,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Description",
-              "femaleVariant": "Qué vehículos puedes hacer volar. Restringirlo no cambia el aspecto ni la conducción de los vehículos: solo decide dónde se ofrecen el botón de vuelo, su indicación y los quickhacks de vuelo."
+              "femaleVariant": "Qué vehículos puedes hacer volar. Restringirlo no cambia el aspecto ni la conducción de los vehículos: solo decide dónde se ofrecen la tecla de vuelo, su pista y los hackeos rápidos de vuelo."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -371,7 +371,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Whitelist-Only",
-              "femaleVariant": "Solo la lista blanca"
+              "femaleVariant": "Solo lista de aprobación"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -396,7 +396,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "Durante el vuelo, mantén pulsada la tecla de conducción automática para volar por sí solo hasta el destino marcado. Cualquier control de vuelo retoma el mando por un momento."
+              "femaleVariant": "Durante el vuelo, mantén pulsada la tecla de AutoDrive para que el vehículo vuele solo hasta el destino rastreado. Cualquier control de vuelo retoma el mando por un momento."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -431,12 +431,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range",
-              "femaleVariant": "Aterrizar en una plataforma cercana (m)"
+              "femaleVariant": "Aterrizar en un helipuerto cercano (m)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "Aterriza en una plataforma de AV a esta distancia en metros del destino en lugar de en la calle. 0: desactivado."
+              "femaleVariant": "Aterriza en un helipuerto de VA a esta distancia en metros del destino en lugar de en la calle. 0: desactivado."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -461,37 +461,37 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads",
-              "femaleVariant": "Plataformas de aterrizaje y llamadas"
+              "femaleVariant": "Helipuertos y llamadas de vehículos"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show",
-              "femaleVariant": "Mostrar plataformas de aterrizaje en el mapa"
+              "femaleVariant": "Mostrar helipuertos en el mapa"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "Marca las plataformas de aterrizaje de AV en el mapa del mundo y en el minimapa. Marca una como destino y activa el piloto automático para volar hasta ella y aterrizar."
+              "femaleVariant": "Marca los helipuertos de VA en el mapa y en el minimapa. Rastrea uno y activa el piloto automático para volar hasta él y aterrizar."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Discovered",
-              "femaleVariant": "Solo plataformas descubiertas"
+              "femaleVariant": "Solo helipuertos descubiertos"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Discovered-Description",
-              "femaleVariant": "Muestra solo las plataformas a las que te has acercado (a menos de 150 m). Desactivado: muestra todas las plataformas de la ciudad."
+              "femaleVariant": "Muestra solo los helipuertos a los que te has acercado (a menos de 150 m). Desactivado: muestra todos los helipuertos de la ciudad."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers",
-              "femaleVariant": "Marcadores de plataformas en el mundo"
+              "femaleVariant": "Marcadores de helipuertos en el mundo"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Description",
-              "femaleVariant": "Cuándo se marcan las plataformas de aterrizaje en el mundo a tu alrededor, además de en el mapa. Siempre: también a pie. En un vehículo: mientras estás en uno. Volando: solo con el vuelo activado."
+              "femaleVariant": "Cuándo se marcan los helipuertos en el mundo a tu alrededor, además de en el mapa. Siempre: también a pie. En un vehículo: mientras estés en uno. Volando: solo con el vuelo activado."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -511,17 +511,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon",
-              "femaleVariant": "Los vehículos llamados vuelan a las plataformas"
+              "femaleVariant": "Los vehículos llamados vuelan a los helipuertos"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon-Description",
-              "femaleVariant": "En una plataforma de aterrizaje o cerca de ella, el vehículo que llamas despega, vuela hasta la plataforma con el piloto automático y aterriza en ella, en lugar de llegar por el tráfico."
+              "femaleVariant": "En un helipuerto o cerca de él, el vehículo que llamas despega, vuela hasta el helipuerto con el piloto automático y aterriza en él, en lugar de llegar por el tráfico."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Fallback",
-              "femaleVariant": "Vuelan las llamadas que no pueden llegar por carretera"
+              "femaleVariant": "Volar si el vehículo llamado no puede llegar"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -536,42 +536,42 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly-Description",
-              "femaleVariant": "Todo vehículo que llamas vuela hasta ti con el piloto automático y aterriza a tu lado, en lugar de llegar por el tráfico. Cerca de una plataforma de aterrizaje sigue volando a la plataforma."
+              "femaleVariant": "Todo vehículo que llamas vuela hasta ti con el piloto automático y aterriza a tu lado, en lugar de llegar por el tráfico. Cerca de un helipuerto sigue volando al helipuerto."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "Plataforma de aterrizaje de AV"
+              "femaleVariant": "Helipuerto de VA"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered",
-              "femaleVariant": "Plataforma de aterrizaje descubierta"
+              "femaleVariant": "Helipuerto descubierto"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pads-Discovered",
-              "femaleVariant": "{count} plataformas de aterrizaje descubiertas"
+              "femaleVariant": "{count} helipuertos descubiertos"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "Márcala como destino y mantén pulsada la tecla de conducción automática durante el vuelo: el piloto automático vuela hasta allí y aterriza en la plataforma."
+              "femaleVariant": "Rastréalo y mantén pulsada la tecla de AutoDrive durante el vuelo: el piloto automático vuela hasta allí y aterriza en el helipuerto."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies",
-              "femaleVariant": "Suministros de la plataforma de aterrizaje"
+              "femaleVariant": "Suministros del helipuerto"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
-              "femaleVariant": "Guardados para la primera tripulación que aterrice aquí: {money} pavos y componentes de fabricación."
+              "femaleVariant": "Guardados para la primera tripulación que aterrice aquí: {money} edis y componentes de creación."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "Añadida al mapa. Márcala como destino y mantén pulsada la tecla de conducción automática durante el vuelo: el piloto automático aterriza en ella."
+              "femaleVariant": "Añadido al mapa. Rastréalo y mantén pulsada la tecla de AutoDrive durante el vuelo: el piloto automático aterriza en él."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -581,17 +581,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hud-And-Sound",
-              "femaleVariant": "Interfaz y sonido"
+              "femaleVariant": "HUD y sonido"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
-              "femaleVariant": "Quickhacks de vuelo"
+              "femaleVariant": "Hackeos rápidos de vuelo"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
-              "femaleVariant": "Ofrece los quickhacks de vuelo (Activar vuelo, Antigravedad, Lanzamiento y otros) en otros vehículos."
+              "femaleVariant": "Ofrece los hackeos rápidos de vuelo (Activar vuelo, Antigravedad, Lanzamiento y otros) en otros vehículos."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -636,7 +636,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "Cuánto tiempo hay que mantener pulsado el botón de vuelo del mando. 0: una pulsación. Si usas un tiempo, cambia el botón para que no sea L3: mantener L3 también inicia la conducción automática del juego y, en vuelo, el piloto automático."
+              "femaleVariant": "Cuánto tiempo hay que mantener pulsado el botón de vuelo del mando. 0: una pulsación. Si usas un tiempo, cambia el botón para que no sea L3: mantener L3 también inicia el AutoDrive del juego y, en vuelo, el piloto automático."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -651,12 +651,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled",
-              "femaleVariant": "Hover & Fly"
+              "femaleVariant": "Flotar y volar"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled-Description",
-              "femaleVariant": "El vuelo como era hasta la versión 0.3.20: el vehículo se inclina y cabecea con tus controles y conserva su inercia. Cerca del suelo flota a una altura que subes y bajas con el ascenso y se inclina con el terreno; más arriba, el ascenso lo empuja hacia arriba y hacia abajo."
+              "femaleVariant": "El vuelo como era hasta la versión 0.3.20: el vehículo cabecea y se alabea con tus controles y conserva su inercia. Cerca del suelo flota a una altura que subes y bajas con el ascenso y se inclina con el terreno; más arriba, el ascenso lo empuja hacia arriba y hacia abajo."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -686,7 +686,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Drone-Turn-Speed-Description",
-              "femaleVariant": "A qué velocidad el dron se inclina, cabecea y gira."
+              "femaleVariant": "A qué velocidad el dron cabecea, se alabea y gira."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -706,7 +706,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Extra-Flight-Modes-Description",
-              "femaleVariant": "Añade Hover (mantiene siempre su altura sobre el suelo), Fly (ignora el suelo) y Dron antigravedad al cambio de modo."
+              "femaleVariant": "Añade Flotar (mantiene siempre su altura sobre el suelo), Volar (ignora el suelo) y Dron antigravedad al cambio de modo."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -716,22 +716,22 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud",
-              "femaleVariant": "Mostrar la interfaz de vuelo"
+              "femaleVariant": "Mostrar HUD de vuelo"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud-Description",
-              "femaleVariant": "Muestra la interfaz de vuelo mientras vuelas. Desactívala si se superpone a otro mod de interfaz."
+              "femaleVariant": "Muestra el HUD de vuelo mientras vuelas. Desactívalo si se superpone a otro mod de HUD."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints",
-              "femaleVariant": "Indicaciones de controles mínimas"
+              "femaleVariant": "Pistas mínimas"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
-              "femaleVariant": "Oculta las teclas de vuelo de las indicaciones de controles. Solo quedan Activar / Desactivar vuelo, Piloto automático y, mientras vuela el piloto automático, la cámara cinemática. Las teclas siguen funcionando."
+              "femaleVariant": "Oculta las teclas de vuelo de las pistas. Solo quedan Activar / Desactivar vuelo, Piloto automático y, mientras vuela el piloto automático, la cámara cinemática. Las teclas siguen funcionando."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",

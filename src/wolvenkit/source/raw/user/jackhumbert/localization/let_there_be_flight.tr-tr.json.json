@@ -156,7 +156,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Drone-Mode-Enabled",
-              "femaleVariant": "Drone Modu Etkin"
+              "femaleVariant": "Dron Modu Etkin"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -331,12 +331,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift",
-              "femaleVariant": "Yükselmeyi Ters Çevir"
+              "femaleVariant": "Yükselmeyi Tersine Çevir"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift-Description",
-              "femaleVariant": "Yükselme eksenini ters çevirir: aşağı çekmek yükseltir, yukarı itmek alçaltır. Oyun kumandası çubuğu ve klavyedeki yükselme tuşları için geçerlidir."
+              "femaleVariant": "Yükselme eksenini tersine çevirir: aşağı çekmek yükseltir, yukarı itmek alçaltır. Oyun kumandası çubuğu ve klavyedeki yükselme tuşları için geçerlidir."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -386,7 +386,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Autopilot-No-Destination",
-              "femaleVariant": "Otopilot: önce haritada bir hedef belirle"
+              "femaleVariant": "Otopilot: önce haritada bir varış noktası belirle"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -396,7 +396,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "Uçarken otomatik sürüş tuşunu basılı tutarak takip edilen hedefe kendiliğinden uçarsın. Herhangi bir uçuş girdisi kontrolü bir anlığına geri alır."
+              "femaleVariant": "Uçarken OtoSürüş tuşunu basılı tutarak takip edilen varış noktasına kendiliğinden uçarsın. Herhangi bir uçuş girdisi kontrolü bir anlığına geri alır."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -406,12 +406,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Land",
-              "femaleVariant": "Hedefe İniş"
+              "femaleVariant": "Varış Noktasına İniş"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Land-Description",
-              "femaleVariant": "Otopilotun yerdeki bir hedefe yapılan yolculuğu nasıl bitireceğini seç. Tekerleklerin Üzerine İn: tekerleklerin duracağı yerin hemen üstüne yumuşakça iner, sonra uçuşu kapatır. Yere Değ: yere değene kadar alçalır, sonra uçuşu kapatır. Havada Asılı Kal: hedefin üzerinde kalır ve kontrolü sana geri verir."
+              "femaleVariant": "Otopilotun yerdeki bir varış noktasına yapılan yolculuğu nasıl bitireceğini seç. Tekerleklerin Üzerine İn: tekerleklerin duracağı yerin hemen üstüne yumuşakça iner, sonra uçuşu kapatır. Yere Değ: yere değene kadar alçalır, sonra uçuşu kapatır. Havada Asılı Kal: varış noktasının üzerinde kalır ve kontrolü sana geri verir."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -436,7 +436,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "Sokağa inmek yerine hedefe bu kadar metre mesafedeki bir AV pistine iner. 0: kapalı."
+              "femaleVariant": "Sokağa inmek yerine varış noktasına bu kadar metre mesafedeki bir hava aracı iniş pistine iner. 0: kapalı."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -446,12 +446,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style-Description",
-              "femaleVariant": "Otopilot altında aracın gövdesinin nasıl uçtuğu. Drone: gövde hızlanmak için öne eğilir, yavaşlamak için geriye çekilir ve virajlara yatarak girer. Spinner: virajlara yine yatarak girer ama burun düz kalır ve iticiler hızlandırıp yavaşlatır."
+              "femaleVariant": "Otopilot altında aracın gövdesinin nasıl uçtuğu. Dron: gövde hızlanmak için öne eğilir, yavaşlamak için geriye çekilir ve virajlara yatarak girer. Spinner: virajlara yine yatarak girer ama burun düz kalır ve iticiler hızlandırıp yavaşlatır."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style-Drone",
-              "femaleVariant": "Drone"
+              "femaleVariant": "Dron"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -471,7 +471,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "AV iniş pistlerini dünya haritasında ve mini haritada işaretler. Birini takip et ve oraya uçup üzerine inmek için Otopilotu devreye sok."
+              "femaleVariant": "Hava aracı iniş pistlerini dünya haritasında ve mini haritada işaretler. Birini takip et ve oraya uçup üzerine inmek için Otopilotu devreye sok."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -541,7 +541,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "AV İniş Pisti"
+              "femaleVariant": "Hava Aracı İniş Pisti"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -556,7 +556,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "Takip et, sonra uçarken otomatik sürüş tuşunu basılı tut: Otopilot oraya uçar ve piste iner."
+              "femaleVariant": "Takip et, sonra uçarken OtoSürüş tuşunu basılı tut: Otopilot oraya uçar ve piste iner."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -566,12 +566,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
-              "femaleVariant": "Buraya ilk inen ekip için saklanmış: {money} eddie ve üretim bileşenleri."
+              "femaleVariant": "Buraya ilk inen ekip için saklanmış: {money} avrodolar ve üretim parçaları."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "Haritaya eklendi. Takip et, sonra uçarken otomatik sürüş tuşunu basılı tut: Otopilot üzerine iner."
+              "femaleVariant": "Haritaya eklendi. Takip et, sonra uçarken OtoSürüş tuşunu basılı tut: Otopilot üzerine iner."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -581,7 +581,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hud-And-Sound",
-              "femaleVariant": "HUD ve Ses"
+              "femaleVariant": "Göstergeler ve Ses"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -631,12 +631,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold",
-              "femaleVariant": "Kumanda Uçuş Tuşu Basılı Tutma (sn)"
+              "femaleVariant": "Oyun Kumandası Uçuş Tuşu Basılı Tutma (sn)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "Oyun kumandasındaki uçuş açma/kapama tuşunun ne kadar basılı tutulacağı. 0: tek dokunuş. Basılı tutma süresi ayarlıysan tuşu L3'ten başka bir tuşa taşı: L3'ü basılı tutmak oyunun kendi otomatik sürüşünü ve uçarken Otopilotu da başlatır."
+              "femaleVariant": "Oyun kumandasındaki uçuş açma/kapama tuşunun ne kadar basılı tutulacağı. 0: tek dokunuş. Basılı tutma süresi ayarlıysan tuşu L3'ten başka bir tuşa taşı: L3'ü basılı tutmak oyunun kendi OtoSürüş özelliğini ve uçarken Otopilotu da başlatır."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -681,22 +681,22 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Drone-Turn-Speed",
-              "femaleVariant": "Drone Dönüş Hızı"
+              "femaleVariant": "Dron Dönüş Hızı"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Drone-Turn-Speed-Description",
-              "femaleVariant": "Drone'un ne kadar hızlı yunuslama, yatış ve dönüş yaptığı."
+              "femaleVariant": "Dronun ne kadar hızlı yunuslama, yatış ve dönüş yaptığı."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Drone-Thrust",
-              "femaleVariant": "Drone İtkisi"
+              "femaleVariant": "Dron İtkisi"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Drone-Thrust-Description",
-              "femaleVariant": "Drone'un yukarı, ileri ve yanlara ne kadar güçlü ittiği."
+              "femaleVariant": "Dronun yukarı, ileri ve yanlara ne kadar güçlü ittiği."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -706,7 +706,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Extra-Flight-Modes-Description",
-              "femaleVariant": "Mod değiştiriciye Süzül (her zaman yerden yüksekliğini korur), Uç (zemini yok sayar) ve Antigravite Drone modlarını ekler."
+              "femaleVariant": "Mod değiştiriciye Süzül (her zaman yerden yüksekliğini korur), Uç (zemini yok sayar) ve Antigravite Dron modlarını ekler."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -716,12 +716,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud",
-              "femaleVariant": "Uçuş HUD'unu Göster"
+              "femaleVariant": "Uçuş Göstergelerini Göster"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud-Description",
-              "femaleVariant": "Uçarken uçuş HUD'unu gösterir. Başka bir HUD moduyla çakışıyorsa kapat."
+              "femaleVariant": "Uçarken uçuş göstergelerini gösterir. Başka bir gösterge moduyla çakışıyorsa kapat."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -761,12 +761,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Drone",
-              "femaleVariant": "Drone"
+              "femaleVariant": "Dron"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Anti-Gravity-Drone",
-              "femaleVariant": "Antigravite Drone"
+              "femaleVariant": "Antigravite Dron"
             }
           ]
         }

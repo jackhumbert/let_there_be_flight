@@ -76,17 +76,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Linear-Brake",
-              "femaleVariant": "線性煞車"
+              "femaleVariant": "線性剎車"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Angular-Brake",
-              "femaleVariant": "旋轉煞車"
+              "femaleVariant": "旋轉剎車"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Brake",
-              "femaleVariant": "煞車"
+              "femaleVariant": "剎車"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -126,22 +126,22 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Control-Settings",
-              "femaleVariant": "操控"
+              "femaleVariant": "控制"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Camera-Settings",
-              "femaleVariant": "鏡頭"
+              "femaleVariant": "視角"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset",
-              "femaleVariant": "第一人稱鏡頭傾角"
+              "femaleVariant": "第一人稱視角角度"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset-Description",
-              "femaleVariant": "飛行時第一人稱鏡頭的傾斜角度，單位為度。向上為正值。"
+              "femaleVariant": "飛行時第一人稱視角的傾斜角度，單位為度。向上為正值。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -151,7 +151,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Enable-Auto-Activation-Description",
-              "femaleVariant": "坐進離地超過 3 公尺的載具時，自動開啟飛行。"
+              "femaleVariant": "坐進離地超過 3 公尺的車輛時，自動開啟飛行。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -181,7 +181,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Enable-Flight-Description",
-              "femaleVariant": "准許此載具起飛，並使用預設模式"
+              "femaleVariant": "准許此車輛起飛，並使用預設模式。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -191,7 +191,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Disable-Flight-Description",
-              "femaleVariant": "關閉飛行模式，後果由車上的人自行承擔"
+              "femaleVariant": "關閉飛行模式，後果由車上的人自行承擔。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -201,7 +201,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Initiate-Launch-Description",
-              "femaleVariant": "在天空撕開一個洞，把這個混蛋直接丟進去"
+              "femaleVariant": "在天空撕開一個洞，把這個混蛋直接丟進去。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -211,7 +211,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Enable-Antigrav-Description",
-              "femaleVariant": "讓此載具掙脫地心引力的牢籠"
+              "femaleVariant": "讓此車輛掙脫地心引力的牢籠。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -221,7 +221,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Disable-Antigrav-Description",
-              "femaleVariant": "遵從牛頓定律，讓此載具以美妙的 9.8 m/s² 回到地面"
+              "femaleVariant": "遵從牛頓定律，讓此車輛以美妙的 9.8 m/s² 回到地面。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -231,12 +231,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Funhouse-Description",
-              "femaleVariant": "為此載具注入年少輕狂，讓它變得有點彈跳"
+              "femaleVariant": "為此車輛注入年少輕狂，讓它變得有點彈跳。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Key-Bindings",
-              "femaleVariant": "按鍵配置"
+              "femaleVariant": "快捷鍵"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -316,22 +316,22 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Explosion-Threshold-Description",
-              "femaleVariant": "你不在車上的飛行載具撞上東西時，能承受多大的衝擊才會爆炸。設為最大值時永遠不會爆炸。"
+              "femaleVariant": "你不在車上的飛行車輛撞上東西時，能承受多大的衝擊才會爆炸。設為最大值時永遠不會爆炸。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset",
-              "femaleVariant": "第三人稱鏡頭傾角"
+              "femaleVariant": "第三人稱視角角度"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset-Description",
-              "femaleVariant": "飛行時追蹤鏡頭俯視載具的角度，單位為度。"
+              "femaleVariant": "飛行時第三人稱視角俯視車輛的角度，單位為度。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift",
-              "femaleVariant": "反轉升降"
+              "femaleVariant": "升降軸反轉"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -346,27 +346,27 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability",
-              "femaleVariant": "可飛行載具"
+              "femaleVariant": "可飛行車輛"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Description",
-              "femaleVariant": "決定你可以駕駛哪些載具飛行。限制此項不會改變載具的外觀或駕駛方式，只決定在哪些載具上提供飛行切換、其按鍵提示與飛行快速破解。"
+              "femaleVariant": "決定你可以駕駛哪些車輛飛行。限制此項不會改變車輛的外觀或駕駛方式，只決定在哪些車輛上提供飛行切換、其按鍵提示與飛行速駭。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-All-Vehicles",
-              "femaleVariant": "所有載具"
+              "femaleVariant": "所有車輛"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Owned-Vehicles",
-              "femaleVariant": "已擁有的載具"
+              "femaleVariant": "已擁有的車輛"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Player-Vehicle-Only",
-              "femaleVariant": "僅限玩家載具"
+              "femaleVariant": "僅限玩家車輛"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -396,12 +396,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "飛行時按住自動駕駛鍵，載具會自行飛往追蹤中的目的地。任何飛行操作都會暫時接手控制。"
+              "femaleVariant": "飛行時長按自動駕駛鍵，車輛會自行飛往追蹤中的目的地。任何飛行操作都會暫時接手控制。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Next-Mode-Autopilot",
-              "femaleVariant": "下一個模式／按住：自動導航"
+              "femaleVariant": "下一個模式／長按：自動導航"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -411,12 +411,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Land-Description",
-              "femaleVariant": "選擇自動導航飛往地面目的地時如何結束行程。輪胎著地：平穩下降到車輪即將著地的高度，然後關閉飛行。觸地：下降直到碰到地面，然後關閉飛行。懸停：停在目的地上空，並將操控權交還給你。"
+              "femaleVariant": "選擇自動導航飛往地面目的地時如何結束行程。輪胎著地：平穩下降到車輪即將著地的高度，然後關閉飛行。觸地：下降直到碰到地面，然後關閉飛行。懸浮：停在目的地上空，並將控制權交還給你。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Land-Hover",
-              "femaleVariant": "懸停"
+              "femaleVariant": "懸浮"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -436,7 +436,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "降落在目的地此範圍內的浮空車停機坪，而不是街道上。0：關閉。"
+              "femaleVariant": "降落在目的地此範圍內的浮空載具停機坪，而不是街道上。0：關閉。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -461,7 +461,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads",
-              "femaleVariant": "停機坪與召喚"
+              "femaleVariant": "停機坪與呼叫車輛"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -471,7 +471,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "在世界地圖和小地圖上標示浮空車停機坪。追蹤其中一個並啟動自動導航，即可飛過去並降落在上面。"
+              "femaleVariant": "在世界地圖和小地圖上標示浮空載具停機坪。追蹤其中一個並啟動自動導航，即可飛過去並降落在上面。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -491,17 +491,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Description",
-              "femaleVariant": "除了地圖之外，何時也在你周圍的世界中標示停機坪。總是：步行時也顯示。在載具中：身在載具中時顯示。飛行中：僅在開啟飛行時顯示。"
+              "femaleVariant": "除了地圖之外，何時也在你周圍的世界中標示停機坪。始終：步行時也顯示。在車輛中：身在車輛中時顯示。飛行中：僅在開啟飛行時顯示。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Always",
-              "femaleVariant": "總是"
+              "femaleVariant": "始終"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-In-Vehicle",
-              "femaleVariant": "在載具中"
+              "femaleVariant": "在車輛中"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -511,37 +511,37 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon",
-              "femaleVariant": "召喚的載具飛往停機坪"
+              "femaleVariant": "呼叫的車輛飛往停機坪"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon-Description",
-              "femaleVariant": "在停機坪上或附近時，召喚的載具會起飛，由自動導航飛往停機坪並降落，而不是穿過車流開過來。"
+              "femaleVariant": "在停機坪上或附近時，呼叫的車輛會起飛，由自動導航飛往停機坪並降落，而不是穿過車流開過來。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Fallback",
-              "femaleVariant": "無法開過來的召喚載具改用飛行"
+              "femaleVariant": "無法開過來的呼叫車輛改用飛行"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Fallback-Description",
-              "femaleVariant": "當召喚的載具無法開到你身邊時（你在屋頂上、不在道路上、載具途中受困，或位於其他樓層），它會飛完剩下的路程並降落在你旁邊。"
+              "femaleVariant": "當呼叫的車輛無法開到你身邊時（你在屋頂上、不在道路上、車輛途中受困，或位於其他樓層），它會飛完剩下的路程並降落在你旁邊。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly",
-              "femaleVariant": "召喚的載具一律飛行"
+              "femaleVariant": "呼叫的車輛一律飛行"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly-Description",
-              "femaleVariant": "你召喚的每輛載具都會由自動導航飛到你身邊並降落，而不是穿過車流開過來。在停機坪附近時，仍會飛往停機坪。"
+              "femaleVariant": "你呼叫的每輛車輛都會由自動導航飛到你身邊並降落，而不是穿過車流開過來。在停機坪附近時，仍會飛往停機坪。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "浮空車停機坪"
+              "femaleVariant": "浮空載具停機坪"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -556,7 +556,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "追蹤它，然後在飛行時按住自動駕駛鍵：自動導航會飛過去並降落在停機坪上。"
+              "femaleVariant": "追蹤它，然後在飛行時長按自動駕駛鍵：自動導航會飛過去並降落在停機坪上。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -566,12 +566,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
-              "femaleVariant": "為第一批在此降落的人準備的：{money} 歐元和製作零件。"
+              "femaleVariant": "為第一批在此降落的人準備的：{money} 歐元和製作組件。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "已加入地圖。追蹤它，然後在飛行時按住自動駕駛鍵：自動導航會降落在上面。"
+              "femaleVariant": "已加入地圖。追蹤它，然後在飛行時長按自動駕駛鍵：自動導航會降落在上面。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -586,12 +586,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
-              "femaleVariant": "飛行快速破解"
+              "femaleVariant": "飛行速駭"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
-              "femaleVariant": "對其他載具提供飛行快速破解（啟用飛行、反重力、發射等）。"
+              "femaleVariant": "對其他車輛提供飛行速駭（啟用飛行、反重力、發射等）。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -621,22 +621,22 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Brake-Strength",
-              "femaleVariant": "煞車力道"
+              "femaleVariant": "剎車力道"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Brake-Strength-Description",
-              "femaleVariant": "煞車讓載具減速及停止轉動的力道。"
+              "femaleVariant": "剎車讓車輛減速及停止轉動的力道。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold",
-              "femaleVariant": "控制器飛行切換按住時間（秒）"
+              "femaleVariant": "控制器飛行切換長按時間（秒）"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "控制器飛行切換需要按住多久。0：輕按一下。設定按住時間時，請將飛行切換從 L3 改到其他按鍵：按住 L3 也會啟動原版自動駕駛，飛行時則會啟動自動導航。"
+              "femaleVariant": "控制器飛行切換需要長按多久。0：輕按一下。設定長按時間時，請將飛行切換從 L3 改到其他按鍵：長按 L3 也會啟動原版自動駕駛，飛行時則會啟動自動導航。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -646,17 +646,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Enabled-Description",
-              "femaleVariant": "開始飛行時的模式：每個操作都對應一個速度，放開按鍵後載具會在原地停下並保持水平。"
+              "femaleVariant": "開始飛行時的模式：每個操作都對應一個速度，放開按鍵後車輛會在原地停下並保持水平。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled",
-              "femaleVariant": "懸停與飛行"
+              "femaleVariant": "懸浮與飛行"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled-Description",
-              "femaleVariant": "0.3.20 版以前的飛行方式：載具會隨你的操作俯仰與翻滾，並保持慣性。靠近地面時，它會懸停在你用升降調整的高度，並隨地面傾斜；在較高處時，升降會直接推動它上升或下降。"
+              "femaleVariant": "0.3.20 版以前的飛行方式：車輛會隨你的操作俯仰與翻滾，並保持慣性。靠近地面時，它會懸浮在你用升降調整的高度，並隨地面傾斜；在較高處時，升降會直接推動它上升或下降。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -666,7 +666,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Turn-Speed-Desc",
-              "femaleVariant": "按住轉向鍵時載具轉動的速度。"
+              "femaleVariant": "長按轉向鍵時車輛轉動的速度。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -676,7 +676,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Climb-Speed-Desc",
-              "femaleVariant": "按住升降鍵時載具爬升或下降的速度。"
+              "femaleVariant": "長按升降鍵時車輛爬升或下降的速度。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -706,12 +706,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Extra-Flight-Modes-Description",
-              "femaleVariant": "在模式切換中加入懸停（始終保持離地高度）、飛行（無視地面）與反重力無人機。"
+              "femaleVariant": "在模式切換中加入懸浮（始終保持離地高度）、飛行（無視地面）與反重力無人機。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Detachable-Thrusters-Description",
-              "femaleVariant": "讓推進器在劇烈撞擊時從載具上脫落。"
+              "femaleVariant": "讓推進器在劇烈撞擊時從車輛上脫落。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -731,7 +731,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
-              "femaleVariant": "在按鍵提示中隱藏飛行按鍵。只保留啟用／停用飛行、自動導航，以及自動導航飛行時的電影鏡頭。按鍵仍可使用。"
+              "femaleVariant": "在按鍵提示中隱藏飛行按鍵。只保留啟用／停用飛行、自動導航，以及自動導航飛行時的電影視角。按鍵仍可使用。"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -741,12 +741,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Hover-Fly",
-              "femaleVariant": "懸停與飛行"
+              "femaleVariant": "懸浮與飛行"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Hover",
-              "femaleVariant": "懸停"
+              "femaleVariant": "懸浮"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",

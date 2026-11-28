@@ -136,12 +136,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset",
-              "femaleVariant": "一人称カメラの傾き"
+              "femaleVariant": "一人称視点カメラの傾き"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset-Description",
-              "femaleVariant": "飛行中の一人称カメラの傾き(度)。上向きがプラスです。"
+              "femaleVariant": "飛行中の一人称視点カメラの傾き（度）。上向きがプラス"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -151,7 +151,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Enable-Auto-Activation-Description",
-              "femaleVariant": "地上から3m以上の高さで車両に乗ると、自動的に飛行をオンにします。"
+              "femaleVariant": "地上から3m以上の高さで乗り物に乗ると、自動的に飛行をオンにする"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -181,7 +181,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Enable-Flight-Description",
-              "femaleVariant": "この車両に離陸許可を与え、デフォルトのモードで飛行させる"
+              "femaleVariant": "この乗り物に離陸許可を与え、デフォルトのモードで飛行させる"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -211,7 +211,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Enable-Antigrav-Description",
-              "femaleVariant": "地球の重力という牢獄からこの車両を解き放つ"
+              "femaleVariant": "地球の重力という牢獄からこの乗り物を解き放つ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -221,7 +221,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Disable-Antigrav-Description",
-              "femaleVariant": "ニュートンの法則に従い、心地よい9.8 m/s^2でこの車両を地上へ戻す"
+              "femaleVariant": "ニュートンの法則に従い、心地よい9.8 m/s^2でこの乗り物を地上へ戻す"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -231,12 +231,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Funhouse-Description",
-              "femaleVariant": "この車両に若気の至りの魔法をかけ、少し弾むようにする"
+              "femaleVariant": "この乗り物に若気の至りの魔法をかけ、少し弾むようにする"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Key-Bindings",
-              "femaleVariant": "キー割り当て"
+              "femaleVariant": "キーバインド"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -316,17 +316,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Explosion-Threshold-Description",
-              "femaleVariant": "自分が乗っていない飛行中の車両が、爆発せずに耐えられる衝撃の強さ。最大にすると爆発しなくなります。"
+              "femaleVariant": "自分が乗っていない飛行中の乗り物が、爆発せずに耐えられる衝撃の強さ。最大にすると爆発しなくなる"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset",
-              "femaleVariant": "三人称カメラの傾き"
+              "femaleVariant": "三人称視点カメラの傾き"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset-Description",
-              "femaleVariant": "飛行中、追従カメラが車両をどれだけ見下ろすか(度)。"
+              "femaleVariant": "飛行中、追従カメラが乗り物をどれだけ見下ろすか（度）"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -336,37 +336,37 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift-Description",
-              "femaleVariant": "上昇軸を反転し、下に入れると上昇、上に入れると下降するようにします。ゲームパッドのスティックとキーボードの上昇/下降キーに適用されます。"
+              "femaleVariant": "上昇軸を反転し、下に入れると上昇、上に入れると下降するようにする。コントローラーのスティックとキーボードの上昇/下降キーに適用される"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
-              "femaleVariant": "飛行切り替え(ゲームパッド)"
+              "femaleVariant": "飛行切り替え（コントローラー）"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability",
-              "femaleVariant": "飛行可能な車両"
+              "femaleVariant": "飛行可能な乗り物"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Description",
-              "femaleVariant": "飛行させられる車両。制限しても車両の見た目や運転は変わらず、飛行切り替え、その操作ガイド、飛行クイックハックが使える車両だけが変わります。"
+              "femaleVariant": "飛行させられる乗り物。制限しても乗り物の見た目や運転は変わらず、飛行切り替え、そのヒント、飛行クイックハックが使える乗り物だけが変わる"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-All-Vehicles",
-              "femaleVariant": "すべての車両"
+              "femaleVariant": "すべての乗り物"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Owned-Vehicles",
-              "femaleVariant": "所有車両"
+              "femaleVariant": "所有している乗り物"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Player-Vehicle-Only",
-              "femaleVariant": "プレイヤーの車両のみ"
+              "femaleVariant": "プレイヤーの乗り物のみ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -376,32 +376,32 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Autopilot",
-              "femaleVariant": "オートパイロット"
+              "femaleVariant": "自動操縦"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Disable-Autopilot",
-              "femaleVariant": "オートパイロット解除"
+              "femaleVariant": "自動操縦解除"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Autopilot-No-Destination",
-              "femaleVariant": "オートパイロット:先にマップで目的地を設定してください"
+              "femaleVariant": "自動操縦: 先にマップで目的地を設定してください"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled",
-              "femaleVariant": "オートパイロット"
+              "femaleVariant": "自動操縦"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "飛行中に自動運転キーを長押しすると、追跡中の目的地まで自動で飛行します。飛行操作を入力すると一時的に操作を引き継ぎます。"
+              "femaleVariant": "飛行中にオートドライブキーを長押しすると、追跡中の目的地まで自動で飛行する。飛行操作を入力すると一時的に操作を引き継ぐ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Next-Mode-Autopilot",
-              "femaleVariant": "次のモード/長押し:オートパイロット"
+              "femaleVariant": "次のモード/長押し: 自動操縦"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -411,7 +411,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Land-Description",
-              "femaleVariant": "地上の目的地に向かうとき、オートパイロットがどう移動を終えるかを選びます。車輪で着地:車輪が接地する位置のすぐ上までなめらかに降下し、飛行をオフにします。接地:地面に触れるまで降下し、飛行をオフにします。ホバー:目的地の上空にとどまり、操作を戻します。"
+              "femaleVariant": "地上の目的地に向かうとき、自動操縦がどう移動を終えるかを選択する。車輪で着地: 車輪が接地する位置のすぐ上までなめらかに降下し、飛行をオフにする。接地: 地面に触れるまで降下し、飛行をオフにする。ホバー: 目的地の上空にとどまり、操作を戻す"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -431,22 +431,22 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range",
-              "femaleVariant": "近くの発着場に着陸(m)"
+              "femaleVariant": "近くの着陸パッドに着陸（m）"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "目的地からこの距離(m)以内にAV発着場があれば、路上ではなくそこに着陸します。0:オフ。"
+              "femaleVariant": "目的地からこの距離（m）以内にAV着陸パッドがあれば、路上ではなくそこに着陸する。0: オフ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style",
-              "femaleVariant": "オートパイロットの飛び方"
+              "femaleVariant": "自動操縦の飛び方"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style-Description",
-              "femaleVariant": "オートパイロット中の車体の動き。ドローン:前傾して加速し、後傾して減速し、カーブでは車体を傾けます。Spinner:カーブでは車体を傾けますが、機首は水平のまま、スラスターで加速・減速します。"
+              "femaleVariant": "自動操縦中の車体の動き。ドローン: 前傾して加速し、後傾して減速し、カーブでは車体を傾ける。Spinner: カーブでは車体を傾けるが、機首は水平のまま、スラスターで加速・減速する"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -461,37 +461,37 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads",
-              "femaleVariant": "発着場と車両の呼び出し"
+              "femaleVariant": "着陸パッドと乗り物の呼び出し"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show",
-              "femaleVariant": "発着場をマップに表示"
+              "femaleVariant": "着陸パッドをマップに表示"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "ワールドマップとミニマップにAV発着場を表示します。発着場を追跡してオートパイロットを起動すると、そこまで飛行して着陸します。"
+              "femaleVariant": "マップとミニマップにAV着陸パッドを表示する。着陸パッドを追跡して自動操縦を起動すると、そこまで飛行して着陸する"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Discovered",
-              "femaleVariant": "発見済みの発着場のみ"
+              "femaleVariant": "発見済みの着陸パッドのみ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Discovered-Description",
-              "femaleVariant": "近く(150m以内)に行ったことのある発着場だけを表示します。オフ:街のすべての発着場を表示します。"
+              "femaleVariant": "近く（150m以内）に行ったことのある着陸パッドだけを表示する。オフ: 街のすべての着陸パッドを表示する"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers",
-              "femaleVariant": "ワールド内の発着場マーカー"
+              "femaleVariant": "ワールド内の着陸パッドマーカー"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Description",
-              "femaleVariant": "マップに加えて、周囲のワールド内に発着場マーカーを表示するタイミング。常時:徒歩でも表示。車両に乗車中:車両に乗っている間。飛行中:飛行がオンのときのみ。"
+              "femaleVariant": "マップに加えて、周囲のワールド内に着陸パッドマーカーを表示するタイミング。常時: 徒歩でも表示。乗り物に乗車中: 乗り物に乗っている間。飛行中: 飛行がオンのときのみ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -501,7 +501,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-In-Vehicle",
-              "femaleVariant": "車両に乗車中"
+              "femaleVariant": "乗り物に乗車中"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -511,67 +511,67 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon",
-              "femaleVariant": "呼び出した車両を発着場へ飛ばす"
+              "femaleVariant": "呼び出した乗り物を着陸パッドへ飛ばす"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon-Description",
-              "femaleVariant": "発着場の上か近くで車両を呼び出すと、車両が道路を走ってくる代わりに離陸し、オートパイロットで発着場まで飛んで着陸します。"
+              "femaleVariant": "着陸パッドの上か近くで乗り物を呼び出すと、乗り物が道路を走ってくる代わりに離陸し、自動操縦で着陸パッドまで飛んで着陸する"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Fallback",
-              "femaleVariant": "走行できない呼び出し車両を飛ばす"
+              "femaleVariant": "走行できない呼び出した乗り物を飛ばす"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Fallback-Description",
-              "femaleVariant": "呼び出した車両が走行して来られない場合(屋上にいる、道路から外れている、途中で動けなくなった、別の階に置いたままなど)、残りの道のりを飛行してプレイヤーの隣に着陸します。"
+              "femaleVariant": "呼び出した乗り物が走行して来られない場合（屋上にある、道路から外れている、途中で動けなくなった、別の階に置いたままなど）、残りの道のりを飛行してプレイヤーの隣に着陸する"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly",
-              "femaleVariant": "呼び出した車両を常に飛ばす"
+              "femaleVariant": "呼び出した乗り物を常に飛ばす"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly-Description",
-              "femaleVariant": "呼び出した車両はすべて、道路を走ってくる代わりにオートパイロットで飛んできて、プレイヤーの隣に着陸します。発着場の近くでは発着場へ飛びます。"
+              "femaleVariant": "呼び出した乗り物はすべて、道路を走ってくる代わりに自動操縦で飛んできて、プレイヤーの隣に着陸する。着陸パッドの近くでは着陸パッドへ飛ぶ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "AV発着場"
+              "femaleVariant": "AV着陸パッド"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered",
-              "femaleVariant": "発着場を発見"
+              "femaleVariant": "着陸パッドを発見"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pads-Discovered",
-              "femaleVariant": "発着場を{count}か所発見"
+              "femaleVariant": "着陸パッドを{count}か所発見"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "追跡してから飛行中に自動運転キーを長押しすると、オートパイロットがそこまで飛行して発着場に着陸します。"
+              "femaleVariant": "追跡してから飛行中にオートドライブキーを長押しすると、自動操縦がそこまで飛行して着陸パッドに着陸する"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies",
-              "femaleVariant": "発着場の物資"
+              "femaleVariant": "着陸パッドの物資"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
-              "femaleVariant": "最初にここへ着陸したクルーのために隠されていたもの:{money}エディーとクラフト素材。"
+              "femaleVariant": "最初にここへ着陸したクルーのために隠されていたもの: {money}エディーとクラフト素材"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "マップに追加されました。追跡してから飛行中に自動運転キーを長押しすると、オートパイロットが着陸します。"
+              "femaleVariant": "マップに追加済み。追跡してから飛行中にオートドライブキーを長押しすると、自動操縦が着陸する"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -591,7 +591,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
-              "femaleVariant": "他の車両に対して飛行クイックハック(飛行を有効化、反重力、打ち上げなど)を使えるようにします。"
+              "femaleVariant": "他の乗り物に対して飛行クイックハック（飛行を有効化、反重力、打ち上げなど）を使えるようにする"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -601,7 +601,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Handling-Description",
-              "femaleVariant": "飛行の操作感。ルーズ:車両が流れやすく、旋回が長く続きます。タイト:横滑りがすぐ止まり、旋回中も機首の向きに沿って進みます。"
+              "femaleVariant": "飛行の操作感。ルーズ: 乗り物が流れやすく、旋回が長く続く。タイト: 横滑りがすぐ止まり、旋回中も機首の向きに沿って進む"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -626,27 +626,27 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Brake-Strength-Description",
-              "femaleVariant": "ブレーキが車両を減速させ、回転を止める強さ。"
+              "femaleVariant": "ブレーキが乗り物を減速させ、回転を止める強さ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold",
-              "femaleVariant": "ゲームパッドの飛行切り替え長押し(秒)"
+              "femaleVariant": "コントローラーの飛行切り替え長押し（秒）"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "ゲームパッドで飛行を切り替えるときの長押し時間。0:短押し。長押しを設定する場合は、飛行切り替えをL3以外に割り当ててください。L3の長押しはゲーム本来の自動運転も起動し、飛行中はオートパイロットも起動します。"
+              "femaleVariant": "コントローラーで飛行を切り替えるときの長押し時間。0: 短押し。長押しを設定する場合は、飛行切り替えをL3以外に割り当てること。L3の長押しは通常のオートドライブも起動し、飛行中は自動操縦も起動する"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Enabled",
-              "femaleVariant": "スタンダード"
+              "femaleVariant": "標準"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Enabled-Description",
-              "femaleVariant": "飛行開始時のモード。各操作は速度を指定し、操作を離すと車両はその場で水平に静止します。"
+              "femaleVariant": "飛行開始時のモード。各操作は速度を指定し、操作を離すと乗り物はその場で水平に静止する"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -656,27 +656,27 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled-Description",
-              "femaleVariant": "バージョン0.3.20までの飛行。車両は入力に合わせてピッチとロールを行い、慣性を保ちます。地面の近くでは上昇/下降で調整した高さでホバーし、地面に合わせて傾きます。高い位置では上昇/下降で上下に移動します。"
+              "femaleVariant": "バージョン0.3.20までの飛行。乗り物は入力に合わせてピッチとロールを行い、慣性を保つ。地面の近くでは上昇/下降で調整した高さでホバーし、地面に合わせて傾く。高い位置では上昇/下降で上下に移動する"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Turn-Speed",
-              "femaleVariant": "スタンダードの旋回速度(度/秒)"
+              "femaleVariant": "標準モードの旋回速度（度/秒）"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Turn-Speed-Desc",
-              "femaleVariant": "旋回キーを押している間に車両が旋回する速さ。"
+              "femaleVariant": "旋回キーを押している間に乗り物が旋回する速さ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Climb-Speed",
-              "femaleVariant": "スタンダードの上昇・下降速度(m/s)"
+              "femaleVariant": "標準モードの上昇・下降速度（m/s）"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Climb-Speed-Desc",
-              "femaleVariant": "上昇/下降キーを押している間に車両が上昇・下降する速さ。"
+              "femaleVariant": "上昇/下降キーを押している間に乗り物が上昇・下降する速さ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -706,12 +706,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Extra-Flight-Modes-Description",
-              "femaleVariant": "モード切り替えにホバー(常に地面からの高さを保つ)、フライ(地面を無視する)、反重力ドローンを追加します。"
+              "femaleVariant": "モード切り替えにホバー（常に地面からの高さを保つ）、フライ（地面を無視する）、反重力ドローンを追加する"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Detachable-Thrusters-Description",
-              "femaleVariant": "激しい衝突でスラスターが車両から外れるようにします。"
+              "femaleVariant": "激しい衝突でスラスターが乗り物から外れるようにする"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -721,22 +721,22 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud-Description",
-              "femaleVariant": "飛行中に飛行HUDを表示します。他のHUD MODと重なる場合はオフにしてください。"
+              "femaleVariant": "飛行中に飛行HUDを表示する。他のHUD MODと重なる場合はオフにする"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints",
-              "femaleVariant": "操作ガイドを最小限にする"
+              "femaleVariant": "ヒントを最小限にする"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
-              "femaleVariant": "操作ガイドから飛行キーを隠します。表示されるのは飛行の有効化/無効化、オートパイロット、オートパイロット飛行中のシネマティックカメラだけです。キーは引き続き使えます。"
+              "femaleVariant": "ヒントから飛行キーを隠す。表示されるのは飛行の有効化/無効化、自動操縦、自動操縦飛行中のシネマティックカメラだけ。キーは引き続き使える"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Standard",
-              "femaleVariant": "スタンダード"
+              "femaleVariant": "標準"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -756,7 +756,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Autopilot",
-              "femaleVariant": "オートパイロット"
+              "femaleVariant": "自動操縦"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",

@@ -31,12 +31,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Flight-UI-Shown",
-              "femaleVariant": "Fluganzeige eingeblendet"
+              "femaleVariant": "Flug-UI eingeblendet"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Flight-UI-Hidden",
-              "femaleVariant": "Fluganzeige ausgeblendet"
+              "femaleVariant": "Flug-UI ausgeblendet"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -106,12 +106,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Prev-Mode",
-              "femaleVariant": "Vorheriger Modus"
+              "femaleVariant": "Voriger Modus"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Toggle-UI",
-              "femaleVariant": "Anzeige umschalten"
+              "femaleVariant": "UI ein-/ausblenden"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -136,12 +136,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset",
-              "femaleVariant": "Neigung der Egoperspektive"
+              "femaleVariant": "Neigung der First-Person-Kamera"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset-Description",
-              "femaleVariant": "Neigung der Kamera in der Egoperspektive beim Fliegen, in Grad. Positive Werte neigen nach oben."
+              "femaleVariant": "Neigung der First-Person-Kamera beim Fliegen, in Grad. Positive Werte neigen nach oben."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -161,17 +161,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Engine-Volume",
-              "femaleVariant": "Lautstärke Triebwerk"
+              "femaleVariant": "Motorlautstärke"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Wind-Volume",
-              "femaleVariant": "Lautstärke Wind"
+              "femaleVariant": "Windlautstärke"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Warning-Volume",
-              "femaleVariant": "Lautstärke Warnungen"
+              "femaleVariant": "Warnton-Lautstärke"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -241,7 +241,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle",
-              "femaleVariant": "Flug umschalten"
+              "femaleVariant": "Flug ein/aus"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -306,7 +306,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Detachable-Thrusters",
-              "femaleVariant": "Triebwerke brechen bei Unfällen ab"
+              "femaleVariant": "Düsen brechen bei Unfällen ab"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -341,7 +341,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
-              "femaleVariant": "Flug umschalten (Controller)"
+              "femaleVariant": "Flug ein/aus (Controller)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -351,7 +351,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Description",
-              "femaleVariant": "Welche Fahrzeuge du fliegen darfst. Eine Einschränkung ändert nicht, wie Fahrzeuge aussehen oder fahren, sondern nur, wo der Flugschalter, sein Eingabehinweis und die Flug-Schnellhacks angeboten werden."
+              "femaleVariant": "Welche Fahrzeuge du fliegen darfst. Eine Einschränkung ändert nicht, wie Fahrzeuge aussehen oder fahren, sondern nur, wo der Flugschalter, sein Eingabehinweis und die Flug-Quickhacks angeboten werden."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -396,7 +396,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "Halte beim Fliegen die Taste für autonomes Fahren gedrückt, um selbstständig zum verfolgten Ziel zu fliegen. Jede Flugeingabe übernimmt kurzzeitig die Steuerung."
+              "femaleVariant": "Halte beim Fliegen die AutoDrive-Taste gedrückt, um selbstständig zum verfolgten Ziel zu fliegen. Jede Flugeingabe übernimmt kurzzeitig die Steuerung."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -446,7 +446,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style-Description",
-              "femaleVariant": "Wie die Karosserie unter dem Autopiloten fliegt. Drohne: Die Karosserie neigt sich zum Beschleunigen nach vorn, zum Abbremsen nach hinten und legt sich in Kurven. Spinner: Sie legt sich weiterhin in Kurven, aber die Nase bleibt waagerecht, und die Triebwerke beschleunigen und bremsen."
+              "femaleVariant": "Wie die Karosserie unter dem Autopiloten fliegt. Drohne: Die Karosserie neigt sich zum Beschleunigen nach vorn, zum Abbremsen nach hinten und legt sich in Kurven. Spinner: Sie legt sich weiterhin in Kurven, aber die Nase bleibt waagerecht, und die Düsen beschleunigen und bremsen."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -471,7 +471,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "Markiert AV-Landeplätze auf der Weltkarte und der Minikarte. Verfolge einen und aktiviere den Autopiloten, um dorthin zu fliegen und darauf zu landen."
+              "femaleVariant": "Markiert AV-Landeplätze auf der Karte und der Minimap. Verfolge einen und aktiviere den Autopiloten, um dorthin zu fliegen und darauf zu landen."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -556,7 +556,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "Verfolge ihn und halte beim Fliegen die Taste für autonomes Fahren gedrückt: Der Autopilot fliegt dorthin und landet auf dem Landeplatz."
+              "femaleVariant": "Verfolge ihn und halte beim Fliegen die AutoDrive-Taste gedrückt: Der Autopilot fliegt dorthin und landet auf dem Landeplatz."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -566,12 +566,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
-              "femaleVariant": "Versteckt für die erste Crew, die hier landet: {money} Eddies und Herstellungskomponenten."
+              "femaleVariant": "Versteckt für die erste Crew, die hier landet: {money} Eddies und Komponenten."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "Zur Karte hinzugefügt. Verfolge ihn und halte beim Fliegen die Taste für autonomes Fahren gedrückt: Der Autopilot landet darauf."
+              "femaleVariant": "Zur Karte hinzugefügt. Verfolge ihn und halte beim Fliegen die AutoDrive-Taste gedrückt: Der Autopilot landet darauf."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -586,12 +586,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
-              "femaleVariant": "Flug-Schnellhacks"
+              "femaleVariant": "Flug-Quickhacks"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
-              "femaleVariant": "Bietet die Flug-Schnellhacks (Flug aktivieren, Antigrav, Start und weitere) bei anderen Fahrzeugen an."
+              "femaleVariant": "Bietet die Flug-Quickhacks (Flug aktivieren, Antigrav, Start und weitere) bei anderen Fahrzeugen an."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -636,7 +636,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "Wie lange der Flugschalter am Controller gehalten werden muss. 0: kurzes Antippen. Wenn du eine Haltedauer festlegst, lege den Schalter nicht auf L3: Langes Drücken von L3 startet auch das normale autonome Fahren und beim Fliegen den Autopiloten."
+              "femaleVariant": "Wie lange der Flugschalter am Controller gehalten werden muss. 0: kurzes Antippen. Wenn du eine Haltedauer festlegst, lege den Schalter nicht auf L3: Langes Drücken von L3 startet auch das normale AutoDrive und beim Fliegen den Autopiloten."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -711,7 +711,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Detachable-Thrusters-Description",
-              "femaleVariant": "Bei einem heftigen Aufprall können sich die Triebwerke vom Fahrzeug lösen."
+              "femaleVariant": "Bei einem heftigen Aufprall können sich die Düsen vom Fahrzeug lösen."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",

@@ -31,12 +31,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Flight-UI-Shown",
-              "femaleVariant": "Repülési kijelző megjelenítve"
+              "femaleVariant": "Repülési HUD megjelenítve"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Flight-UI-Hidden",
-              "femaleVariant": "Repülési kijelző elrejtve"
+              "femaleVariant": "Repülési HUD elrejtve"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -111,7 +111,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Toggle-UI",
-              "femaleVariant": "Kijelző be/ki"
+              "femaleVariant": "HUD be/ki"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -126,7 +126,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Control-Settings",
-              "femaleVariant": "Irányítás"
+              "femaleVariant": "Vezérlés"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -136,12 +136,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset",
-              "femaleVariant": "Belső nézetes kamera dőlése"
+              "femaleVariant": "Belső nézetű kamera dőlése"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset-Description",
-              "femaleVariant": "A repülés közbeni belső nézetes kamera dőlése fokban. A felfelé irány pozitív."
+              "femaleVariant": "A repülés közbeni belső nézetű kamera dőlése fokban. A felfelé irány pozitív."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -236,7 +236,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Key-Bindings",
-              "femaleVariant": "Billentyűkiosztás"
+              "femaleVariant": "Billentyűzetkiosztás"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -321,7 +321,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset",
-              "femaleVariant": "Külső nézetes kamera dőlése"
+              "femaleVariant": "Külső nézetű kamera dőlése"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -331,17 +331,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift",
-              "femaleVariant": "Emelés invertálása"
+              "femaleVariant": "Emelés megfordítása"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift-Description",
-              "femaleVariant": "Megfordítja az emelés tengelyét: lefelé húzva emelkedik, felfelé tolva süllyed. A kontroller karjára és a billentyűzet emelés gombjaira is vonatkozik."
+              "femaleVariant": "Megfordítja az emelés tengelyét: lefelé húzva emelkedik, felfelé tolva süllyed. A vezérlő karjára és a billentyűzet emelés gombjaira is vonatkozik."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
-              "femaleVariant": "Repülés be/ki (kontroller)"
+              "femaleVariant": "Repülés be/ki (vezérlő)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -351,7 +351,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Description",
-              "femaleVariant": "Mely járművekkel repülhetsz. A korlátozás nem változtat a járművek kinézetén vagy vezetésén, csak azt dönti el, hol érhető el a repülés kapcsolója, a hozzá tartozó gombsúgó és a repülési gyorshackek."
+              "femaleVariant": "Mely járművekkel repülhetsz. A korlátozás nem változtat a járművek kinézetén vagy vezetésén, csak azt dönti el, hol érhető el a repülés kapcsolója, a hozzá tartozó tipp és a repülési gyorshekkelések."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -371,7 +371,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Whitelist-Only",
-              "femaleVariant": "Csak engedélyezőlista"
+              "femaleVariant": "Csak fehérlista"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -386,7 +386,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Autopilot-No-Destination",
-              "femaleVariant": "Robotpilóta: előbb jelölj ki úti célt a térképen"
+              "femaleVariant": "Robotpilóta: előbb jelölj ki úticélt a térképen"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -396,7 +396,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "Repülés közben tartsd lenyomva az önvezetés gombját, és a jármű magától a követett úti célhoz repül. Bármilyen repülési bevitel egy pillanatra átveszi az irányítást."
+              "femaleVariant": "Repülés közben tartsd lenyomva az AutoDrive gombját, és a jármű magától a követett úticélhoz repül. Bármilyen repülési bevitel egy pillanatra átveszi az irányítást."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -406,12 +406,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Land",
-              "femaleVariant": "Leszállás az úti célnál"
+              "femaleVariant": "Leszállás az úticélnál"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Land-Description",
-              "femaleVariant": "Hogyan fejezze be a Robotpilóta az utat egy földön lévő úti célhoz. Leereszkedés kerekekre: finoman leereszkedik épp a kerekek helye fölé, majd kikapcsolja a repülést. Földet érés: addig süllyed, amíg talajt nem ér, majd kikapcsolja a repülést. Lebegés: a cél felett marad, és visszaadja az irányítást."
+              "femaleVariant": "Hogyan fejezze be a Robotpilóta az utat egy földön lévő úticélhoz. Leereszkedés kerekekre: finoman leereszkedik épp a kerekek helye fölé, majd kikapcsolja a repülést. Földet érés: addig süllyed, amíg talajt nem ér, majd kikapcsolja a repülést. Lebegés: a cél felett marad, és visszaadja az irányítást."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -436,7 +436,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "Az úti céltól ennyi méteren belüli AV-leszállóplatformon száll le az utca helyett. 0: ki."
+              "femaleVariant": "Az úticéltól ennyi méteren belüli leszállóplatformon száll le az utca helyett. 0: ki."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -471,7 +471,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "Megjelöli az AV-leszállóplatformokat a világtérképen és a minitérképen. Kövess egyet, és kapcsold be a Robotpilótát, hogy odarepülj és leszállj rajta."
+              "femaleVariant": "Megjelöli a leszállóplatformokat a világtérképen és a minitérképen. Kövess egyet, és kapcsold be a Robotpilótát, hogy odarepülj és leszállj rajta."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -541,7 +541,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "AV-leszállóplatform"
+              "femaleVariant": "Leszállóplatform"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -556,7 +556,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "Kövesd, majd repülés közben tartsd lenyomva az önvezetés gombját: a Robotpilóta odarepül, és leszáll a platformon."
+              "femaleVariant": "Kövesd, majd repülés közben tartsd lenyomva az AutoDrive gombját: a Robotpilóta odarepül, és leszáll a platformon."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -566,12 +566,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
-              "femaleVariant": "Az első itt leszálló csapatnak hagyták hátra: {money} eddie és barkácsalkatrészek."
+              "femaleVariant": "Az első itt leszálló csapatnak hagyták hátra: {money} eurodollár és tárgykészítési összetevők."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "Felkerült a térképre. Kövesd, majd repülés közben tartsd lenyomva az önvezetés gombját: a Robotpilóta leszáll rajta."
+              "femaleVariant": "Felkerült a térképre. Kövesd, majd repülés közben tartsd lenyomva az AutoDrive gombját: a Robotpilóta leszáll rajta."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -586,12 +586,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
-              "femaleVariant": "Repülési gyorshackek"
+              "femaleVariant": "Repülési gyorshekkelések"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
-              "femaleVariant": "Felkínálja a repülési gyorshackeket (Repülés bekapcsolása, Antigravitáció, Kilövés és mások) más járműveken."
+              "femaleVariant": "Felkínálja a repülési gyorshekkeléseket (Repülés bekapcsolása, Antigravitáció, Kilövés és mások) más járműveken."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -631,17 +631,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold",
-              "femaleVariant": "Kontrolleres repüléskapcsoló nyomva tartása (mp)"
+              "femaleVariant": "Vezérlős repüléskapcsoló nyomva tartása (mp)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "Meddig kell nyomva tartani a kontroller repüléskapcsolóját. 0: egy koppintás. Ha nyomva tartást állítasz be, tedd át a kapcsolót az L3-ról: az L3 nyomva tartása az alapjáték önvezetését is elindítja, repülés közben pedig a Robotpilótát."
+              "femaleVariant": "Meddig kell nyomva tartani a vezérlő repüléskapcsolóját. 0: egy koppintás. Ha nyomva tartást állítasz be, tedd át a kapcsolót az L3-ról: az L3 nyomva tartása az alapjáték AutoDrive funkcióját is elindítja, repülés közben pedig a Robotpilótát."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Enabled",
-              "femaleVariant": "Normál"
+              "femaleVariant": "Standard"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -661,7 +661,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Turn-Speed",
-              "femaleVariant": "Normál fordulási sebesség (fok/mp)"
+              "femaleVariant": "Standard fordulási sebesség (fok/mp)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -671,7 +671,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Climb-Speed",
-              "femaleVariant": "Normál emelkedési és süllyedési sebesség (m/s)"
+              "femaleVariant": "Standard emelkedési és süllyedési sebesség (m/s)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -726,17 +726,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints",
-              "femaleVariant": "Minimális gombsúgók"
+              "femaleVariant": "Minimális tippek"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
-              "femaleVariant": "Elrejti a repülés gombjait a gombsúgók közül. Csak a Repülés be / ki, a Robotpilóta és – amíg a Robotpilóta repül – a filmszerű kamera marad. A gombok továbbra is működnek."
+              "femaleVariant": "Elrejti a repülés gombjait a tippek közül. Csak a Repülés be / ki, a Robotpilóta és – amíg a Robotpilóta repül – a moziszerű kamera marad. A gombok továbbra is működnek."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Standard",
-              "femaleVariant": "Normál"
+              "femaleVariant": "Standard"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",

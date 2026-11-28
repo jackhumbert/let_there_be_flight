@@ -236,7 +236,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Key-Bindings",
-              "femaleVariant": "Atribuição de teclas"
+              "femaleVariant": "Teclas de atalho"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -256,7 +256,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Pitch-Forward",
-              "femaleVariant": "Inclinar para a frente"
+              "femaleVariant": "Inclinar para frente"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -396,7 +396,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "Durante o voo, segure a tecla de direção automática para voar sozinho até o destino rastreado. Qualquer comando de voo assume o controle por um momento."
+              "femaleVariant": "Durante o voo, segure a tecla do AutoDrive para voar sozinho até o destino rastreado. Qualquer comando de voo assume o controle por um momento."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -436,7 +436,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "Pousa em uma plataforma de AV a até esta distância do destino, em metros, em vez de na rua. 0: desativado."
+              "femaleVariant": "Pousa em uma plataforma de aterrissagem de VA a até esta distância do destino, em metros, em vez de na rua. 0: desativado."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -461,17 +461,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads",
-              "femaleVariant": "Plataformas de pouso e chamados"
+              "femaleVariant": "Plataformas de aterrissagem e chamados"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show",
-              "femaleVariant": "Mostrar plataformas de pouso no mapa"
+              "femaleVariant": "Mostrar plataformas de aterrissagem no mapa"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "Marca as plataformas de pouso de AV no mapa e no minimapa. Rastreie uma e ative o piloto automático para voar até lá e pousar nela."
+              "femaleVariant": "Marca as plataformas de aterrissagem de VA no mapa e no minimapa. Rastreie uma e ative o piloto automático para voar até lá e pousar nela."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -491,7 +491,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Description",
-              "femaleVariant": "Quando as plataformas de pouso são marcadas no mundo ao seu redor, além do mapa. Sempre: também a pé. Em um veículo: enquanto você estiver em um. Voando: só com o voo ativado."
+              "femaleVariant": "Quando as plataformas de aterrissagem são marcadas no mundo ao seu redor, além do mapa. Sempre: também a pé. Em um veículo: enquanto você estiver em um. Voando: só com o voo ativado."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -516,7 +516,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon-Description",
-              "femaleVariant": "Em uma plataforma de pouso ou perto dela, um veículo chamado decola, voa até a plataforma com o piloto automático e pousa nela, em vez de vir pelo trânsito."
+              "femaleVariant": "Em uma plataforma de aterrissagem ou perto dela, um veículo chamado decola, voa até a plataforma com o piloto automático e pousa nela, em vez de vir pelo trânsito."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -536,42 +536,42 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly-Description",
-              "femaleVariant": "Todo veículo que você chama voa até você com o piloto automático e pousa ao seu lado, em vez de vir pelo trânsito. Perto de uma plataforma de pouso, ele ainda voa até a plataforma."
+              "femaleVariant": "Todo veículo que você chama voa até você com o piloto automático e pousa ao seu lado, em vez de vir pelo trânsito. Perto de uma plataforma de aterrissagem, ele ainda voa até a plataforma."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "Plataforma de pouso de AV"
+              "femaleVariant": "Plataforma de aterrissagem de VA"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered",
-              "femaleVariant": "Plataforma de pouso descoberta"
+              "femaleVariant": "Plataforma de aterrissagem descoberta"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pads-Discovered",
-              "femaleVariant": "{count} plataformas de pouso descobertas"
+              "femaleVariant": "{count} plataformas de aterrissagem descobertas"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "Rastreie-a e segure a tecla de direção automática durante o voo: o piloto automático voa até lá e pousa na plataforma."
+              "femaleVariant": "Rastreie-a e segure a tecla do AutoDrive durante o voo: o piloto automático voa até lá e pousa na plataforma."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies",
-              "femaleVariant": "Suprimentos da plataforma de pouso"
+              "femaleVariant": "Suprimentos da plataforma de aterrissagem"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
-              "femaleVariant": "Guardados para a primeira equipe que pousar aqui: {money} eddies e componentes de fabricação."
+              "femaleVariant": "Guardados para a primeira equipe que pousar aqui: {money} edinhos e componentes de criação."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "Adicionada ao mapa. Rastreie-a e segure a tecla de direção automática durante o voo: o piloto automático pousa nela."
+              "femaleVariant": "Adicionada ao mapa. Rastreie-a e segure a tecla do AutoDrive durante o voo: o piloto automático pousa nela."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -636,7 +636,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "Por quanto tempo segurar o botão de voo no controle. 0: um toque. Com um tempo definido, tire o botão de voo do L3: segurar L3 também ativa a direção automática do jogo e, durante o voo, o piloto automático."
+              "femaleVariant": "Por quanto tempo segurar o botão de voo no controle. 0: um toque. Com um tempo definido, tire o botão de voo do L3: segurar L3 também ativa o AutoDrive do jogo e, durante o voo, o piloto automático."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -721,7 +721,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud-Description",
-              "femaleVariant": "Mostra a HUD de voo durante o voo. Desative se ela se sobrepuser a outro mod de HUD."
+              "femaleVariant": "Mostra a HUD de voo durante o voo. Desative se ela se sobrepuser a outra modificação de HUD."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",

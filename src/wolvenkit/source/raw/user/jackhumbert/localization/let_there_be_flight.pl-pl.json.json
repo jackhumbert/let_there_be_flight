@@ -86,7 +86,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Brake",
-              "femaleVariant": "Hamulec"
+              "femaleVariant": "Hamuj"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -136,7 +136,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset",
-              "femaleVariant": "Pochylenie kamery FPP"
+              "femaleVariant": "Pochylenie kamery z perspektywy pierwszej osoby"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -321,7 +321,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset",
-              "femaleVariant": "Pochylenie kamery TPP"
+              "femaleVariant": "Pochylenie kamery z perspektywy trzeciej osoby"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -331,17 +331,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift",
-              "femaleVariant": "Odwróć wznoszenie"
+              "femaleVariant": "Odwrócenie wznoszenia"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift-Description",
-              "femaleVariant": "Odwraca oś wznoszenia: ruch w dół wznosi pojazd, a ruch w górę go obniża. Dotyczy gałki pada i klawiszy wznoszenia na klawiaturze."
+              "femaleVariant": "Odwraca oś wznoszenia: ruch w dół wznosi pojazd, a ruch w górę go obniża. Dotyczy gałki kontrolera i klawiszy wznoszenia na klawiaturze."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
-              "femaleVariant": "Przełącz lot (pad)"
+              "femaleVariant": "Przełącz lot (kontroler)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -351,7 +351,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Description",
-              "femaleVariant": "Którymi pojazdami możesz latać. Ograniczenie nie zmienia wyglądu ani prowadzenia pojazdów, decyduje tylko o tym, gdzie dostępny jest przełącznik lotu, jego podpowiedź sterowania i szybkie hacki lotu."
+              "femaleVariant": "Którymi pojazdami możesz latać. Ograniczenie nie zmienia wyglądu ani prowadzenia pojazdów, decyduje tylko o tym, gdzie dostępny jest przełącznik lotu, jego podpowiedź sterowania i Hacki lotu."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -396,7 +396,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "Podczas lotu przytrzymaj klawisz autopilota, by pojazd sam poleciał do śledzonego celu. Każde polecenie sterowania lotem na chwilę przejmuje kontrolę."
+              "femaleVariant": "Podczas lotu przytrzymaj klawisz AutoDrive, by pojazd sam poleciał do śledzonego celu. Każde polecenie sterowania lotem na chwilę przejmuje kontrolę."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -436,7 +436,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "Ląduje na lądowisku AV w tej odległości od celu (w metrach) zamiast na ulicy. 0: wyłączone."
+              "femaleVariant": "Ląduje na lądowisku AV-ek w tej odległości od celu (w metrach) zamiast na ulicy. 0: wyłączone."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -471,7 +471,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "Zaznacza lądowiska AV na mapie świata i minimapie. Śledź jedno z nich i włącz autopilota, by tam polecieć i na nim wylądować."
+              "femaleVariant": "Zaznacza lądowiska AV-ek na mapie świata i minimapie. Śledź jedno z nich i włącz autopilota, by tam polecieć i na nim wylądować."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -541,7 +541,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "Lądowisko AV"
+              "femaleVariant": "Lądowisko AV-ek"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -556,7 +556,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "Śledź je, a potem podczas lotu przytrzymaj klawisz autopilota: autopilot poleci tam i wyląduje na lądowisku."
+              "femaleVariant": "Śledź je, a potem podczas lotu przytrzymaj klawisz AutoDrive: autopilot poleci tam i wyląduje na lądowisku."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -566,12 +566,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
-              "femaleVariant": "Schowane dla pierwszej ekipy, która tu wyląduje: {money} edków i komponenty do wytwarzania."
+              "femaleVariant": "Schowane dla pierwszej ekipy, która tu wyląduje: {money} €$ i komponenty do wytwarzania."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "Dodano do mapy. Śledź je, a potem podczas lotu przytrzymaj klawisz autopilota: autopilot na nim wyląduje."
+              "femaleVariant": "Dodano do mapy. Śledź je, a potem podczas lotu przytrzymaj klawisz AutoDrive: autopilot na nim wyląduje."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -586,12 +586,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
-              "femaleVariant": "Szybkie hacki lotu"
+              "femaleVariant": "Hacki lotu"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
-              "femaleVariant": "Udostępnia szybkie hacki lotu (Włącz lot, Antygrawitacja, Odpalenie i inne) na innych pojazdach."
+              "femaleVariant": "Udostępnia Hacki lotu (Włącz lot, Antygrawitacja, Odpalenie i inne) na innych pojazdach."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -631,12 +631,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold",
-              "femaleVariant": "Przytrzymanie przełącznika lotu na padzie (s)"
+              "femaleVariant": "Przytrzymanie przełącznika lotu na kontrolerze (s)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "Jak długo trzeba przytrzymać przełącznik lotu na padzie. 0: krótkie naciśnięcie. Jeśli ustawisz przytrzymanie, przypisz przełącznik do innego przycisku niż L3: przytrzymanie L3 włącza też zwykłą jazdę automatyczną, a podczas lotu autopilota."
+              "femaleVariant": "Jak długo trzeba przytrzymać przełącznik lotu na kontrolerze. 0: krótkie naciśnięcie. Jeśli ustawisz przytrzymanie, przypisz przełącznik do innego przycisku niż L3: przytrzymanie L3 włącza też zwykły AutoDrive, a podczas lotu autopilota."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -731,7 +731,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
-              "femaleVariant": "Ukrywa klawisze lotu w podpowiedziach sterowania. Zostają tylko Włącz / Wyłącz lot, Autopilot oraz, gdy leci autopilot, kamera filmowa. Klawisze nadal działają."
+              "femaleVariant": "Ukrywa klawisze lotu w podpowiedziach sterowania. Zostają tylko Włącz / Wyłącz lot, Autopilot oraz, gdy leci autopilot, kamera kinowa. Klawisze nadal działają."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",

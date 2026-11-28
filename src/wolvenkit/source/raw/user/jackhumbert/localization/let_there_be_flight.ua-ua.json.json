@@ -86,7 +86,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Brake",
-              "femaleVariant": "Гальмо"
+              "femaleVariant": "Гальмувати"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -161,7 +161,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Engine-Volume",
-              "femaleVariant": "Гучність двигуна"
+              "femaleVariant": "Гучність мотора"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -181,7 +181,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Enable-Flight-Description",
-              "femaleVariant": "Дає цьому транспортному засобу дозвіл на зліт і вмикає стандартний режим"
+              "femaleVariant": "Дає цьому транспортному засобу дозвіл на зліт і вмикає типовий режим"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -306,7 +306,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Detachable-Thrusters",
-              "femaleVariant": "Двигуни відриваються при аваріях"
+              "femaleVariant": "Рушії відриваються при аваріях"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -331,17 +331,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift",
-              "femaleVariant": "Інвертувати підйом"
+              "femaleVariant": "Обернути вісь підйому"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift-Description",
-              "femaleVariant": "Перевертає вісь підйому: рух униз — набір висоти, рух угору — зниження. Діє для стіка геймпада і клавіш підйому на клавіатурі."
+              "femaleVariant": "Обертає вісь підйому: рух униз — набір висоти, рух угору — зниження. Діє для стіка контролера і клавіш підйому на клавіатурі."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
-              "femaleVariant": "Перемкнути політ (геймпад)"
+              "femaleVariant": "Перемкнути політ (контролер)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -396,7 +396,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "Під час польоту утримуйте клавішу автокерування, щоб самостійно долетіти до відстежуваного пункту призначення. Будь-яке введення керування польотом ненадовго перебирає контроль."
+              "femaleVariant": "Під час польоту утримуйте клавішу автопілота, щоб самостійно долетіти до відстежуваного пункту призначення. Будь-яке введення керування польотом ненадовго перебирає контроль."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -436,7 +436,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "Сідати на майданчик для AV у межах цієї відстані від пункту призначення, а не на вулицю. 0: вимкнено."
+              "femaleVariant": "Сідати на майданчик для ПТ у межах цієї відстані від пункту призначення, а не на вулицю. 0: вимкнено."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -446,7 +446,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style-Description",
-              "femaleVariant": "Як кузов авто поводиться під автопілотом. Дрон: кузов нахиляється вперед, щоб розігнатися, відхиляється назад, щоб сповільнитися, і кренить у поворотах. Spinner: так само кренить у поворотах, але ніс тримається рівно, а розганяють і гальмують двигуни."
+              "femaleVariant": "Як кузов авто поводиться під автопілотом. Дрон: кузов нахиляється вперед, щоб розігнатися, відхиляється назад, щоб сповільнитися, і кренить у поворотах. Spinner: так само кренить у поворотах, але ніс тримається рівно, а розганяють і гальмують рушії."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -471,7 +471,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "Позначає посадкові майданчики для AV на мапі світу й мінімапі. Відстежуйте один і ввімкніть автопілот, щоб полетіти туди й сісти на нього."
+              "femaleVariant": "Позначає посадкові майданчики для ПТ на мапі світу й мінімапі. Відстежуйте один і ввімкніть автопілот, щоб полетіти туди й сісти на нього."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -541,7 +541,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "Посадковий майданчик для AV"
+              "femaleVariant": "Посадковий майданчик для ПТ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -556,7 +556,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "Відстежуйте його, а потім у польоті утримуйте клавішу автокерування: автопілот долетить туди й сяде на майданчик."
+              "femaleVariant": "Відстежуйте його, а потім у польоті утримуйте клавішу автопілота: автопілот долетить туди й сяде на майданчик."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -566,12 +566,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
-              "femaleVariant": "Схованка для першого екіпажу, що тут приземлиться: {money} едді та компоненти для створення."
+              "femaleVariant": "Схованка для першого екіпажу, що тут приземлиться: {money} євдиків і складники."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "Додано на мапу. Відстежуйте його, а потім у польоті утримуйте клавішу автокерування: автопілот сяде на нього."
+              "femaleVariant": "Додано на мапу. Відстежуйте його, а потім у польоті утримуйте клавішу автопілота: автопілот сяде на нього."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -581,7 +581,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hud-And-Sound",
-              "femaleVariant": "HUD і звук"
+              "femaleVariant": "Інтерфейс і звук"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -611,7 +611,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Handling-Default",
-              "femaleVariant": "Стандартна"
+              "femaleVariant": "Типова"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -631,17 +631,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold",
-              "femaleVariant": "Утримання перемикача польоту на геймпаді (с)"
+              "femaleVariant": "Утримання перемикача польоту на контролері (с)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "Як довго утримувати перемикач польоту на геймпаді. 0: натискання. Якщо задано утримання, перепризначте перемикач з L3: утримання L3 також вмикає звичайне автокерування, а в польоті — автопілот."
+              "femaleVariant": "Як довго утримувати перемикач польоту на контролері. 0: натискання. Якщо задано утримання, перепризначте перемикач з L3: утримання L3 також вмикає звичайний автопілот, а в польоті — автопілот польоту."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Enabled",
-              "femaleVariant": "Стандартний"
+              "femaleVariant": "Типовий"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -661,7 +661,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Turn-Speed",
-              "femaleVariant": "Стандартна швидкість повороту (°/с)"
+              "femaleVariant": "Швидкість повороту в типовому режимі (°/с)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -671,7 +671,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Climb-Speed",
-              "femaleVariant": "Стандартна швидкість набору й зниження (м/с)"
+              "femaleVariant": "Швидкість набору й зниження в типовому режимі (м/с)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -711,17 +711,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Detachable-Thrusters-Description",
-              "femaleVariant": "Двигуни можуть відірватися від транспортного засобу при сильній аварії."
+              "femaleVariant": "Рушії можуть відірватися від транспортного засобу при сильній аварії."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud",
-              "femaleVariant": "Показувати HUD польоту"
+              "femaleVariant": "Показувати інтерфейс польоту"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud-Description",
-              "femaleVariant": "Показувати HUD польоту під час польоту. Вимкніть, якщо він перекривається з іншим модом HUD."
+              "femaleVariant": "Показувати інтерфейс польоту під час польоту. Вимкніть, якщо він накладається на інтерфейс іншого мода."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -736,7 +736,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Standard",
-              "femaleVariant": "Стандартний"
+              "femaleVariant": "Типовий"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",

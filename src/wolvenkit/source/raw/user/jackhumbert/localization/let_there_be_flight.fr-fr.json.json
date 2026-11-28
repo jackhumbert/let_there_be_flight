@@ -111,7 +111,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Toggle-UI",
-              "femaleVariant": "Afficher/masquer l'interface"
+              "femaleVariant": "Afficher/Masquer l'interface"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -236,12 +236,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Key-Bindings",
-              "femaleVariant": "Raccourcis"
+              "femaleVariant": "Raccourcis clavier"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle",
-              "femaleVariant": "Activer/désactiver le vol"
+              "femaleVariant": "Activer/Désactiver le vol"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -341,7 +341,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
-              "femaleVariant": "Activer/désactiver le vol (manette)"
+              "femaleVariant": "Activer/Désactiver le vol (manette)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -351,7 +351,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Description",
-              "femaleVariant": "Les véhicules que vous pouvez faire voler. Restreindre ce choix ne change ni l'apparence ni la conduite des véhicules : il détermine seulement où sont proposés l'activation du vol, son aide aux commandes et les piratages rapides de vol."
+              "femaleVariant": "Les véhicules que vous pouvez faire voler. Restreindre ce choix ne change ni l'apparence ni la conduite des véhicules : il détermine seulement où sont proposés l'activation du vol, son astuce et les piratages rapides de vol."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -376,32 +376,32 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Autopilot",
-              "femaleVariant": "Pilote automatique"
+              "femaleVariant": "Pilotage automatique"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Disable-Autopilot",
-              "femaleVariant": "Désactiver le pilote automatique"
+              "femaleVariant": "Désactiver le pilotage automatique"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Autopilot-No-Destination",
-              "femaleVariant": "Pilote automatique : définissez d'abord une destination sur la carte"
+              "femaleVariant": "Pilotage automatique : définissez d'abord une destination sur la carte"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled",
-              "femaleVariant": "Pilote automatique"
+              "femaleVariant": "Pilotage automatique"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "En vol, maintenez la touche de conduite automatique pour voler seul jusqu'à la destination suivie. Toute commande de vol reprend la main un instant."
+              "femaleVariant": "En vol, maintenez la touche AutoDrive pour voler seul jusqu'à la destination suivie. Toute commande de vol reprend la main un instant."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Next-Mode-Autopilot",
-              "femaleVariant": "Mode suivant / Maintenir : pilote automatique"
+              "femaleVariant": "Mode suivant / Maintenir : pilotage automatique"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -436,17 +436,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "Atterrit sur une plateforme pour AV située à cette distance maximale de la destination, en mètres, plutôt que dans la rue. 0 : désactivé."
+              "femaleVariant": "Atterrit sur une plateforme pour Navi située à cette distance maximale de la destination, en mètres, plutôt que dans la rue. 0 : désactivé."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style",
-              "femaleVariant": "Style du pilote automatique"
+              "femaleVariant": "Style du pilotage automatique"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style-Description",
-              "femaleVariant": "Comportement de la carrosserie sous pilote automatique. Drone : elle pique pour accélérer, se cabre pour ralentir et s'incline dans les virages. Spinner : elle s'incline toujours dans les virages, mais le nez reste à plat et ce sont les propulseurs qui accélèrent et ralentissent."
+              "femaleVariant": "Comportement de la carrosserie en pilotage automatique. Drone : elle pique pour accélérer, se cabre pour ralentir et s'incline dans les virages. Spinner : elle s'incline toujours dans les virages, mais le nez reste à plat et ce sont les propulseurs qui accélèrent et ralentissent."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -471,7 +471,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "Indique les plateformes d'atterrissage pour AV sur la carte du monde et la mini-carte. Suivez-en une et activez le pilote automatique pour vous y rendre et y atterrir."
+              "femaleVariant": "Indique les plateformes d'atterrissage pour Navis sur la carte du monde et la mini-carte. Suivez-en une et activez le pilotage automatique pour vous y rendre et y atterrir."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -516,7 +516,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon-Description",
-              "femaleVariant": "Sur une plateforme d'atterrissage ou à proximité, un véhicule appelé décolle, rejoint la plateforme en pilote automatique et s'y pose, au lieu d'arriver par la route dans la circulation."
+              "femaleVariant": "Sur une plateforme d'atterrissage ou à proximité, un véhicule appelé décolle, rejoint la plateforme en pilotage automatique et s'y pose, au lieu d'arriver par la route dans la circulation."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -536,12 +536,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly-Description",
-              "femaleVariant": "Chaque véhicule que vous appelez vous rejoint en pilote automatique et se pose à côté de vous, au lieu d'arriver par la route dans la circulation. Près d'une plateforme d'atterrissage, il rejoint toujours la plateforme."
+              "femaleVariant": "Chaque véhicule que vous appelez vous rejoint en pilotage automatique et se pose à côté de vous, au lieu d'arriver par la route dans la circulation. Près d'une plateforme d'atterrissage, il rejoint toujours la plateforme."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "Plateforme d'atterrissage pour AV"
+              "femaleVariant": "Plateforme d'atterrissage pour Navi"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -556,7 +556,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "Suivez-la, puis maintenez la touche de conduite automatique en vol : le pilote automatique s'y rend et se pose sur la plateforme."
+              "femaleVariant": "Suivez-la, puis maintenez la touche AutoDrive en vol : le pilote automatique s'y rend et se pose sur la plateforme."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -571,7 +571,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "Ajoutée à la carte. Suivez-la, puis maintenez la touche de conduite automatique en vol : le pilote automatique s'y pose."
+              "femaleVariant": "Ajoutée à la carte. Suivez-la, puis maintenez la touche AutoDrive en vol : le pilote automatique s'y pose."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -581,7 +581,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hud-And-Sound",
-              "femaleVariant": "ATH et son"
+              "femaleVariant": "ATH et sons"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -636,7 +636,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "Durée de maintien de la touche de vol à la manette. 0 : simple pression. Si vous définissez un maintien, attribuez la touche de vol à autre chose que L3 : maintenir L3 lance aussi la conduite automatique du jeu et, en vol, le pilote automatique."
+              "femaleVariant": "Durée de maintien de la touche de vol à la manette. 0 : simple pression. Si vous définissez un maintien, attribuez la touche de vol à autre chose que L3 : maintenir L3 lance aussi l'AutoDrive du jeu et, en vol, le pilotage automatique."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -726,12 +726,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints",
-              "femaleVariant": "Aide aux commandes réduite"
+              "femaleVariant": "Astuces réduites"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
-              "femaleVariant": "Masque les touches de vol dans l'aide aux commandes. Seuls restent Activer/Désactiver le vol, le pilote automatique et, pendant que le pilote automatique vole, la caméra cinématique. Les touches restent actives."
+              "femaleVariant": "Masque les touches de vol dans les astuces. Seuls restent Activer/Désactiver le vol, le pilotage automatique et, pendant que le pilote automatique vole, la caméra cinématique. Les touches restent actives."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -756,7 +756,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Autopilot",
-              "femaleVariant": "Pilote automatique"
+              "femaleVariant": "Pilotage automatique"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",

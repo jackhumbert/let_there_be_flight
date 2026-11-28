@@ -41,7 +41,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Suffix-Enabled",
-              "femaleVariant": "مُفعّل"
+              "femaleVariant": "مفعل"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -56,7 +56,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Yaw",
-              "femaleVariant": "انعراج"
+              "femaleVariant": "انحراف"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -66,7 +66,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Roll",
-              "femaleVariant": "دوران"
+              "femaleVariant": "لف"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -86,7 +86,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Brake",
-              "femaleVariant": "كبح"
+              "femaleVariant": "الكبح"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -126,7 +126,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Control-Settings",
-              "femaleVariant": "التحكم"
+              "femaleVariant": "عناصر التحكم"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -156,7 +156,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Drone-Mode-Enabled",
-              "femaleVariant": "تفعيل وضع الطائرة المسيّرة"
+              "femaleVariant": "تفعيل وضع الطائرة الآلية"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -236,7 +236,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Key-Bindings",
-              "femaleVariant": "تعيين المفاتيح"
+              "femaleVariant": "تخصيص الأزرار"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -246,12 +246,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Yaw-Left",
-              "femaleVariant": "انعراج لليسار"
+              "femaleVariant": "انحراف لليسار"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Yaw-Right",
-              "femaleVariant": "انعراج لليمين"
+              "femaleVariant": "انحراف لليمين"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -266,12 +266,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Roll-Left",
-              "femaleVariant": "دوران لليسار"
+              "femaleVariant": "لف لليسار"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Roll-Right",
-              "femaleVariant": "دوران لليمين"
+              "femaleVariant": "لف لليمين"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -306,7 +306,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Detachable-Thrusters",
-              "femaleVariant": "انفصال الدافعات عند الاصطدام"
+              "femaleVariant": "انفصال أجهزة الدفع عند الاصطدام"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -351,7 +351,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Description",
-              "femaleVariant": "المركبات المسموح لك بالطيران بها. لا يغيّر التقييد شكل المركبات أو قيادتها، بل يحدد فقط أين يُعرض مفتاح تبديل الطيران وتلميحه والاختراقات السريعة الخاصة بالطيران."
+              "femaleVariant": "المركبات المسموح لك بالطيران بها. لا يغيّر التقييد شكل المركبات أو قيادتها، بل يحدد فقط أين يُعرض مفتاح تبديل الطيران وتلميحه وحيل الاختراق السريع الخاصة بالطيران."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -396,7 +396,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "أثناء الطيران، اضغط مطولاً على مفتاح القيادة الذاتية للطيران تلقائياً إلى الوجهة المتتبَّعة. أي إدخال طيران يستعيد التحكم مؤقتاً."
+              "femaleVariant": "أثناء الطيران، اضغط مطولاً على مفتاح القيادة الآلية للطيران تلقائياً إلى الوجهة المتتبَّعة. أي إدخال طيران يستعيد التحكم مؤقتاً."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -436,7 +436,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "الهبوط على منصة AV ضمن هذا العدد من الأمتار من الوجهة بدلاً من الشارع. 0: إيقاف."
+              "femaleVariant": "الهبوط على منصة هبوط للمركبات المحلقة ضمن هذا العدد من الأمتار من الوجهة بدلاً من الشارع. 0: إيقاف."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -446,12 +446,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style-Description",
-              "femaleVariant": "كيف يطير هيكل السيارة تحت الطيار الآلي. طائرة مسيّرة: يميل الهيكل للأمام ليتسارع وللخلف ليتباطأ، ويميل في المنعطفات. Spinner: يبقى مائلاً في المنعطفات، لكن المقدمة تظل مستوية والدافعات هي التي تسرّعه وتبطئه."
+              "femaleVariant": "كيف يطير هيكل السيارة تحت الطيار الآلي. طائرة آلية: يميل الهيكل للأمام ليتسارع وللخلف ليتباطأ، ويميل في المنعطفات. Spinner: يبقى مائلاً في المنعطفات، لكن المقدمة تظل مستوية وأجهزة الدفع هي التي تسرّعه وتبطئه."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style-Drone",
-              "femaleVariant": "طائرة مسيّرة"
+              "femaleVariant": "طائرة آلية"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -471,7 +471,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "تعليم منصات هبوط AV على خريطة العالم والخريطة المصغرة. تتبّع إحداها وفعّل الطيار الآلي للطيران إليها والهبوط عليها."
+              "femaleVariant": "تعليم منصات هبوط المركبات المحلقة على خريطة العالم والخريطة المصغرة. تتبّع إحداها وفعّل الطيار الآلي للطيران إليها والهبوط عليها."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -541,7 +541,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "منصة هبوط AV"
+              "femaleVariant": "منصة هبوط المركبات المحلقة"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -556,7 +556,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "تتبّعها، ثم اضغط مطولاً على مفتاح القيادة الذاتية أثناء الطيران: يطير الطيار الآلي إليها ويهبط على المنصة."
+              "femaleVariant": "تتبّعها، ثم اضغط مطولاً على مفتاح القيادة الآلية أثناء الطيران: يطير الطيار الآلي إليها ويهبط على المنصة."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -566,12 +566,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
-              "femaleVariant": "مخبأة لأول طاقم يهبط هنا: {money} إيدي ومكونات صناعة."
+              "femaleVariant": "مخبأة لأول طاقم يهبط هنا: {money} دولار ومكونات تصنيع."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "أُضيفت إلى الخريطة. تتبّعها، ثم اضغط مطولاً على مفتاح القيادة الذاتية أثناء الطيران: يهبط الطيار الآلي عليها."
+              "femaleVariant": "أُضيفت إلى الخريطة. تتبّعها، ثم اضغط مطولاً على مفتاح القيادة الآلية أثناء الطيران: يهبط الطيار الآلي عليها."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -581,17 +581,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hud-And-Sound",
-              "femaleVariant": "الواجهة والصوت"
+              "femaleVariant": "لوحة العرض الرأسية والصوت"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
-              "femaleVariant": "اختراقات الطيران السريعة"
+              "femaleVariant": "حيل الاختراق السريع للطيران"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
-              "femaleVariant": "إتاحة الاختراقات السريعة الخاصة بالطيران (تفعيل الطيران، ومضاد الجاذبية، والإطلاق وغيرها) على المركبات الأخرى."
+              "femaleVariant": "إتاحة حيل الاختراق السريع الخاصة بالطيران (تفعيل الطيران، ومضاد الجاذبية، والإطلاق وغيرها) على المركبات الأخرى."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -636,7 +636,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "مدة الضغط على زر تبديل الطيران في وحدة التحكم. 0: ضغطة واحدة. عند تعيين ضغط مطوّل، انقل زر التبديل بعيداً عن L3: فالضغط المطوّل على L3 يبدأ أيضاً القيادة الذاتية الأصلية، وأثناء الطيران الطيار الآلي."
+              "femaleVariant": "مدة الضغط على زر تبديل الطيران في وحدة التحكم. 0: ضغطة واحدة. عند تعيين ضغط مطوّل، انقل زر التبديل بعيداً عن L3: فالضغط المطوّل على L3 يبدأ أيضاً القيادة الآلية الأصلية، وأثناء الطيران الطيار الآلي."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -656,7 +656,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled-Description",
-              "femaleVariant": "الطيران كما كان حتى الإصدار 0.3.20: تميل المركبة وتدور مع إدخالك وتحافظ على زخمها. قرب الأرض تحلّق على ارتفاع ترفعه وتخفضه بالرفع وتميل مع سطح الأرض؛ وعلى ارتفاع أعلى يدفعها الرفع صعوداً وهبوطاً."
+              "femaleVariant": "الطيران كما كان حتى الإصدار 0.3.20: تميل المركبة وتلتف مع إدخالك وتحافظ على زخمها. قرب الأرض تحلّق على ارتفاع ترفعه وتخفضه بالرفع وتميل مع سطح الأرض؛ وعلى ارتفاع أعلى يدفعها الرفع صعوداً وهبوطاً."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -681,22 +681,22 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Drone-Turn-Speed",
-              "femaleVariant": "سرعة دوران الطائرة المسيّرة"
+              "femaleVariant": "سرعة دوران الطائرة الآلية"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Drone-Turn-Speed-Description",
-              "femaleVariant": "سرعة ميل الطائرة المسيّرة ودورانها وانعطافها."
+              "femaleVariant": "سرعة ميل الطائرة الآلية ولفها وانعطافها."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Drone-Thrust",
-              "femaleVariant": "دفع الطائرة المسيّرة"
+              "femaleVariant": "دفع الطائرة الآلية"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Drone-Thrust-Description",
-              "femaleVariant": "مدى قوة دفع الطائرة المسيّرة للأعلى وللأمام وللجانبين."
+              "femaleVariant": "مدى قوة دفع الطائرة الآلية للأعلى وللأمام وللجانبين."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -706,32 +706,32 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Extra-Flight-Modes-Description",
-              "femaleVariant": "إضافة التحليق (يحافظ دائماً على ارتفاعه فوق الأرض) والطيران (يتجاهل الأرض) والطائرة المسيّرة المضادة للجاذبية إلى مبدّل الأوضاع."
+              "femaleVariant": "إضافة التحليق (يحافظ دائماً على ارتفاعه فوق الأرض) والطيران (يتجاهل الأرض) والطائرة الآلية المضادة للجاذبية إلى مبدّل الأوضاع."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Detachable-Thrusters-Description",
-              "femaleVariant": "السماح بانفصال الدافعات عن المركبة عند الاصطدام القوي."
+              "femaleVariant": "السماح بانفصال أجهزة الدفع عن المركبة عند الاصطدام القوي."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud",
-              "femaleVariant": "إظهار واجهة الطيران"
+              "femaleVariant": "إظهار لوحة عرض الطيران الرأسية"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud-Description",
-              "femaleVariant": "إظهار واجهة الطيران أثناء الطيران. أوقفها إذا تداخلت مع تعديل واجهة آخر."
+              "femaleVariant": "إظهار لوحة عرض الطيران الرأسية أثناء الطيران. أوقفها إذا تداخلت مع تعديل آخر للوحة العرض الرأسية."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints",
-              "femaleVariant": "تلميحات إدخال مختصرة"
+              "femaleVariant": "تلميحات مختصرة"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
-              "femaleVariant": "إخفاء مفاتيح الطيران من تلميحات الإدخال. يبقى فقط تفعيل/إيقاف الطيران، والطيار الآلي، والكاميرا السينمائية أثناء طيران الطيار الآلي. تظل المفاتيح تعمل."
+              "femaleVariant": "إخفاء مفاتيح الطيران من التلميحات. يبقى فقط تفعيل/إيقاف الطيران، والطيار الآلي، والكاميرا السينمائية أثناء طيران الطيار الآلي. تظل المفاتيح تعمل."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -761,12 +761,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Drone",
-              "femaleVariant": "طائرة مسيّرة"
+              "femaleVariant": "طائرة آلية"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Anti-Gravity-Drone",
-              "femaleVariant": "طائرة مسيّرة مضادة للجاذبية"
+              "femaleVariant": "طائرة آلية مضادة للجاذبية"
             }
           ]
         }

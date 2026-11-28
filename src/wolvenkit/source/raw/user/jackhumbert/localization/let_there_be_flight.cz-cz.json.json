@@ -136,12 +136,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset",
-              "femaleVariant": "Sklon kamery z první osoby"
+              "femaleVariant": "Sklon kamery z pohledu první osoby"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset-Description",
-              "femaleVariant": "Sklon letové kamery z první osoby ve stupních. Nahoru je kladný směr."
+              "femaleVariant": "Sklon letové kamery z pohledu první osoby ve stupních. Nahoru je kladný směr."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -151,7 +151,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Enable-Auto-Activation-Description",
-              "femaleVariant": "Let se zapne sám, když nastoupíte do vozidla, které je výš než 3 m nad zemí."
+              "femaleVariant": "Let se zapne sám, když nastoupíš do vozidla, které je výš než 3 m nad zemí."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -316,12 +316,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Explosion-Threshold-Description",
-              "femaleVariant": "Jak silně může létající vozidlo, ve kterém nesedíte, do něčeho narazit, než vybuchne. Na maximu nevybuchne nikdy."
+              "femaleVariant": "Jak silně může létající vozidlo, ve kterém nesedíš, do něčeho narazit, než vybuchne. Na maximu nevybuchne nikdy."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset",
-              "femaleVariant": "Sklon kamery z třetí osoby"
+              "femaleVariant": "Sklon kamery z pohledu třetí osoby"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -331,12 +331,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift",
-              "femaleVariant": "Obrátit vztlak"
+              "femaleVariant": "Invertovat vztlak"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift-Description",
-              "femaleVariant": "Obrátí osu vztlaku, takže tah dolů stoupá a tlak nahoru klesá. Platí pro páčku ovladače i klávesy vztlaku na klávesnici."
+              "femaleVariant": "Invertuje osu vztlaku, takže tah dolů stoupá a tlak nahoru klesá. Platí pro páčku ovladače i klávesy vztlaku na klávesnici."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -351,7 +351,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Description",
-              "femaleVariant": "Kterými vozidly smíte létat. Omezení nemění vzhled ani jízdu vozidel, jen určuje, kde se nabízí přepnutí letu, jeho nápověda ovládání a letové rychlohacky."
+              "femaleVariant": "Kterými vozidly smíš létat. Omezení nemění vzhled ani jízdu vozidel, jen určuje, kde se nabízí přepnutí letu, jeho nápověda ovládání a letové rychlé hacky."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -386,7 +386,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Autopilot-No-Destination",
-              "femaleVariant": "Autopilot: nejdřív nastavte cíl na mapě"
+              "femaleVariant": "Autopilot: nejdřív nastav cíl na mapě"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -396,7 +396,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "Během letu podržte klávesu automatického řízení a vozidlo samo doletí ke sledovanému cíli. Jakýkoli letový vstup na chvíli převezme řízení."
+              "femaleVariant": "Během letu podrž klávesu AutoDrive a vozidlo samo doletí ke sledovanému cíli. Jakýkoli letový vstup na chvíli převezme řízení."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -411,7 +411,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Land-Description",
-              "femaleVariant": "Určuje, jak autopilot zakončí cestu k cíli na zemi. Dosednout na kola: plynule klesne těsně nad místo, kde by stála kola, a pak vypne let. Dotknout se země: klesá, dokud se nedotkne země, a pak vypne let. Vznášet se: zůstane nad cílem a vrátí vám řízení."
+              "femaleVariant": "Určuje, jak autopilot zakončí cestu k cíli na zemi. Dosednout na kola: plynule klesne těsně nad místo, kde by stála kola, a pak vypne let. Dotknout se země: klesá, dokud se nedotkne země, a pak vypne let. Vznášet se: zůstane nad cílem a vrátí ti řízení."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -436,7 +436,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "Přistane na přistávací ploše pro AV do této vzdálenosti v metrech od cíle místo na ulici. 0: vypnuto."
+              "femaleVariant": "Přistane na přistávací ploše pro vznášedla do této vzdálenosti v metrech od cíle místo na ulici. 0: vypnuto."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -471,7 +471,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "Označí přistávací plochy pro AV na mapě světa a na minimapě. Jednu sledujte a zapněte autopilota, který tam doletí a přistane na ní."
+              "femaleVariant": "Označí přistávací plochy pro vznášedla na mapě světa a na minimapě. Jednu sleduj a zapni autopilota, který tam doletí a přistane na ní."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -481,7 +481,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Discovered-Description",
-              "femaleVariant": "Zobrazí jen plochy, u kterých jste byli (do 150 m). Vypnuto: zobrazí všechny plochy ve městě."
+              "femaleVariant": "Zobrazí jen plochy, které už byly ve tvé blízkosti (do 150 m). Vypnuto: zobrazí všechny plochy ve městě."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -491,7 +491,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Description",
-              "femaleVariant": "Kdy jsou přistávací plochy označeny i ve světě kolem vás, nejen na mapě. Vždy: i pěšky. Ve vozidle: když v nějakém sedíte. Za letu: jen se zapnutým letem."
+              "femaleVariant": "Kdy jsou přistávací plochy označeny i ve světě kolem tebe, nejen na mapě. Vždy: i pěšky. Ve vozidle: když v nějakém sedíš. Za letu: jen se zapnutým letem."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -516,7 +516,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon-Description",
-              "femaleVariant": "Když stojíte na přistávací ploše nebo poblíž, přivolané vozidlo vzlétne, doletí na plochu s autopilotem a přistane na ní, místo aby přijelo v provozu."
+              "femaleVariant": "Když stojíš na přistávací ploše nebo poblíž, přivolané vozidlo vzlétne, doletí na plochu s autopilotem a přistane na ní, místo aby přijelo v provozu."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -526,7 +526,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Fallback-Description",
-              "femaleVariant": "Když přivolané vozidlo nemůže dojet až k vám (jste na střeše, mimo silnice, uvízlo cestou nebo zůstalo v jiném patře), zbytek cesty doletí a přistane vedle vás."
+              "femaleVariant": "Když přivolané vozidlo nemůže dojet až k tobě (jsi na střeše, mimo silnice, uvízlo cestou nebo zůstalo v jiném patře), zbytek cesty doletí a přistane vedle tebe."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -536,12 +536,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly-Description",
-              "femaleVariant": "Každé přivolané vozidlo k vám přiletí s autopilotem a přistane vedle vás, místo aby přijelo v provozu. U přistávací plochy stále letí na plochu."
+              "femaleVariant": "Každé přivolané vozidlo k tobě přiletí s autopilotem a přistane vedle tebe, místo aby přijelo v provozu. U přistávací plochy stále letí na plochu."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "Přistávací plocha pro AV"
+              "femaleVariant": "Přistávací plocha pro vznášedla"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -556,7 +556,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "Sledujte ji a za letu podržte klávesu automatického řízení: autopilot tam doletí a přistane na ploše."
+              "femaleVariant": "Sleduj ji a za letu podrž klávesu AutoDrive: autopilot tam doletí a přistane na ploše."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -571,7 +571,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "Přidáno na mapu. Sledujte ji a za letu podržte klávesu automatického řízení: autopilot na ní přistane."
+              "femaleVariant": "Přidáno na mapu. Sleduj ji a za letu podrž klávesu AutoDrive: autopilot na ní přistane."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -581,17 +581,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hud-And-Sound",
-              "femaleVariant": "HUD a zvuk"
+              "femaleVariant": "Rozhraní a zvuk"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
-              "femaleVariant": "Letové rychlohacky"
+              "femaleVariant": "Letové rychlé hacky"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
-              "femaleVariant": "Nabízí letové rychlohacky (Zapnout let, Antigrav, Start a další) na jiných vozidlech."
+              "femaleVariant": "Nabízí letové rychlé hacky (Zapnout let, Antigrav, Start a další) na jiných vozidlech."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -636,7 +636,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "Jak dlouho podržet tlačítko přepnutí letu na ovladači. 0: stisknutí. Pokud nastavíte podržení, přesuňte přepnutí z L3 jinam: podržení L3 také spouští běžné automatické řízení a za letu autopilota."
+              "femaleVariant": "Jak dlouho podržet tlačítko přepnutí letu na ovladači. 0: stisknutí. Pokud nastavíš podržení, přesuň přepnutí z L3 jinam: podržení L3 také spouští běžný AutoDrive a za letu autopilota."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -646,7 +646,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Enabled-Description",
-              "femaleVariant": "Režim, ve kterém let začíná: každý ovládací prvek určuje rychlost, a když ho pustíte, vozidlo se zastaví ve vodorovné poloze tam, kde je."
+              "femaleVariant": "Režim, ve kterém let začíná: každý ovládací prvek určuje rychlost, a když ho pustíš, vozidlo se zastaví ve vodorovné poloze tam, kde je."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -656,7 +656,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled-Description",
-              "femaleVariant": "Let jako do verze 0.3.20: vozidlo se podle vašeho vstupu sklápí a naklání a udržuje si hybnost. U země se vznáší ve výšce, kterou zvyšujete a snižujete vztlakem, a naklání se podle terénu; výš ho vztlak tlačí nahoru a dolů."
+              "femaleVariant": "Let jako do verze 0.3.20: vozidlo se podle tvého vstupu sklápí a naklání a udržuje si hybnost. U země se vznáší ve výšce, kterou zvyšuješ a snižuješ vztlakem, a naklání se podle terénu; výš ho vztlak tlačí nahoru a dolů."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -666,7 +666,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Turn-Speed-Desc",
-              "femaleVariant": "Jak rychle se vozidlo otáčí, když držíte klávesu zatáčení."
+              "femaleVariant": "Jak rychle se vozidlo otáčí, když držíš klávesu zatáčení."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -676,7 +676,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Climb-Speed-Desc",
-              "femaleVariant": "Jak rychle vozidlo stoupá nebo klesá, když držíte klávesy vztlaku."
+              "femaleVariant": "Jak rychle vozidlo stoupá nebo klesá, když držíš klávesy vztlaku."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -716,12 +716,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud",
-              "femaleVariant": "Zobrazit letový HUD"
+              "femaleVariant": "Zobrazit letové rozhraní"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud-Description",
-              "femaleVariant": "Během letu zobrazí letový HUD. Vypněte ho, pokud se překrývá s jiným modem HUD."
+              "femaleVariant": "Během letu zobrazí letové rozhraní. Vypni ho, pokud se překrývá s jiným modem rozhraní."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",

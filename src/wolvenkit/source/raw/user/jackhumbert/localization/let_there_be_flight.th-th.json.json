@@ -136,12 +136,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset",
-              "femaleVariant": "มุมเอียงกล้องมุมมองบุคคลที่หนึ่ง"
+              "femaleVariant": "มุมเอียงกล้องบุคคลที่หนึ่ง"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-FPV-Camera-Pitch-Offset-Description",
-              "femaleVariant": "มุมเอียงของกล้องมุมมองบุคคลที่หนึ่งขณะบิน หน่วยเป็นองศา ค่าบวกคือเงยขึ้น"
+              "femaleVariant": "มุมเอียงของกล้องบุคคลที่หนึ่งขณะบิน ใช้หน่วยองศา ค่าบวกคือเงยขึ้น"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -151,7 +151,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Enable-Auto-Activation-Description",
-              "femaleVariant": "เปิดการบินโดยอัตโนมัติเมื่อคุณขึ้นยานพาหนะที่อยู่สูงจากพื้นมากกว่า 3 ม."
+              "femaleVariant": "เปิดการบินโดยอัตโนมัติเมื่อคุณขึ้นพาหนะที่อยู่สูงจากพื้นมากกว่า 3 ม."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -181,7 +181,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Enable-Flight-Description",
-              "femaleVariant": "อนุญาตให้ยานพาหนะนี้ขึ้นบินได้ และใช้โหมดเริ่มต้น"
+              "femaleVariant": "อนุญาตให้พาหนะนี้ขึ้นบินได้ และใช้โหมดเริ่มต้น"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -211,7 +211,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Enable-Antigrav-Description",
-              "femaleVariant": "ปลดปล่อยยานพาหนะนี้จากคุกที่เรียกว่าแรงโน้มถ่วงของโลก"
+              "femaleVariant": "ปลดปล่อยพาหนะนี้จากคุกที่เรียกว่าแรงโน้มถ่วงของโลก"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -221,7 +221,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Disable-Antigrav-Description",
-              "femaleVariant": "ยอมรับกฎของนิวตัน แล้วส่งยานพาหนะนี้กลับลงสู่พื้นโลกด้วยอัตราเร่งแสนน่ารัก 9.8 m/s^2"
+              "femaleVariant": "ยอมรับกฎของนิวตัน แล้วส่งพาหนะนี้กลับลงสู่พื้นโลกด้วยอัตราเร่งแสนน่ารัก 9.8 m/s^2"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -231,12 +231,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Funhouse-Description",
-              "femaleVariant": "ใส่ความซนแบบวัยเยาว์ให้ยานพาหนะนี้ และทำให้มันเด้งดึ๋งนิดหน่อย"
+              "femaleVariant": "ใส่ความซนแบบวัยเยาว์ให้พาหนะนี้ และทำให้มันเด้งดึ๋งนิดหน่อย"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Key-Bindings",
-              "femaleVariant": "การกำหนดปุ่ม"
+              "femaleVariant": "การตั้งค่าปุ่ม"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -316,57 +316,57 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Explosion-Threshold-Description",
-              "femaleVariant": "ยานพาหนะที่บินอยู่ซึ่งคุณไม่ได้นั่งอยู่จะชนสิ่งต่างๆ ได้แรงแค่ไหนก่อนจะระเบิด ที่ค่าสูงสุดจะไม่ระเบิดเลย"
+              "femaleVariant": "พาหนะที่บินอยู่ซึ่งคุณไม่ได้นั่งอยู่จะชนสิ่งต่างๆ ได้แรงแค่ไหนก่อนจะระเบิด ที่ค่าสูงสุดจะไม่ระเบิดเลย"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset",
-              "femaleVariant": "มุมเอียงกล้องมุมมองบุคคลที่สาม"
+              "femaleVariant": "มุมเอียงกล้องบุคคลที่สาม"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset-Description",
-              "femaleVariant": "กล้องติดตามจะมองลงมาที่ยานพาหนะขณะบินมากแค่ไหน หน่วยเป็นองศา"
+              "femaleVariant": "กล้องติดตามจะมองลงมาที่พาหนะขณะบินมากแค่ไหน ใช้หน่วยองศา"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift",
-              "femaleVariant": "กลับทิศการยก"
+              "femaleVariant": "กลับทิศทางการยก"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift-Description",
-              "femaleVariant": "กลับแกนการยก ให้ดึงลงเพื่อไต่ขึ้นและดันขึ้นเพื่อลดระดับ ใช้กับก้านอนาล็อกของจอยและปุ่มยกบนคีย์บอร์ด"
+              "femaleVariant": "กลับทิศทางแกนการยก ให้ดึงลงเพื่อไต่ขึ้นและดันขึ้นเพื่อลดระดับ ใช้กับก้านอนาล็อกของคอนโทรลเลอร์และปุ่มยกบนคีย์บอร์ด"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
-              "femaleVariant": "เปิด/ปิดการบิน (จอย)"
+              "femaleVariant": "เปิด/ปิดการบิน (คอนโทรลเลอร์)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability",
-              "femaleVariant": "ยานพาหนะที่บินได้"
+              "femaleVariant": "พาหนะที่บินได้"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Description",
-              "femaleVariant": "ยานพาหนะที่คุณได้รับอนุญาตให้บิน การจำกัดตัวเลือกนี้ไม่เปลี่ยนรูปลักษณ์หรือการขับขี่ของยานพาหนะ แต่จะกำหนดเพียงว่าปุ่มเปิด/ปิดการบิน คำแนะนำปุ่ม และควิกแฮ็กการบินจะปรากฏที่ใด"
+              "femaleVariant": "พาหนะที่คุณได้รับอนุญาตให้บิน การจำกัดตัวเลือกนี้ไม่เปลี่ยนรูปลักษณ์หรือการขับขี่ของพาหนะ แต่จะกำหนดเพียงว่าปุ่มเปิด/ปิดการบิน คำแนะนำปุ่ม และแฮคด่วนการบินจะปรากฏที่ใด"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-All-Vehicles",
-              "femaleVariant": "ยานพาหนะทั้งหมด"
+              "femaleVariant": "พาหนะทั้งหมด"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Owned-Vehicles",
-              "femaleVariant": "ยานพาหนะที่เป็นเจ้าของ"
+              "femaleVariant": "พาหนะที่เป็นเจ้าของ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Player-Vehicle-Only",
-              "femaleVariant": "เฉพาะยานพาหนะของผู้เล่น"
+              "femaleVariant": "เฉพาะพาหนะของผู้เล่น"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -376,32 +376,32 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Autopilot",
-              "femaleVariant": "ออโต้ไพลอต"
+              "femaleVariant": "ออโต้ไพล็อต"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Disable-Autopilot",
-              "femaleVariant": "ปิดออโต้ไพลอต"
+              "femaleVariant": "ปิดออโต้ไพล็อต"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Autopilot-No-Destination",
-              "femaleVariant": "ออโต้ไพลอต: ตั้งจุดหมายบนแผนที่ก่อน"
+              "femaleVariant": "ออโต้ไพล็อต: ตั้งจุดหมายบนแผนที่ก่อน"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled",
-              "femaleVariant": "ออโต้ไพลอต"
+              "femaleVariant": "ออโต้ไพล็อต"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "ขณะบิน กดปุ่มขับอัตโนมัติค้างไว้เพื่อบินไปยังจุดหมายที่ติดตามอยู่เอง การควบคุมการบินใดๆ จะเข้าควบคุมแทนชั่วขณะ"
+              "femaleVariant": "ขณะบิน กดปุ่มออโต้ไดรฟ์ค้างไว้เพื่อบินไปยังจุดหมายที่ติดตามอยู่เอง การควบคุมการบินใดๆ จะเข้าควบคุมแทนชั่วขณะ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Next-Mode-Autopilot",
-              "femaleVariant": "โหมดถัดไป / กดค้าง: ออโต้ไพลอต"
+              "femaleVariant": "โหมดถัดไป / กดค้าง: ออโต้ไพล็อต"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -411,7 +411,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Land-Description",
-              "femaleVariant": "เลือกวิธีที่ออโต้ไพลอตจบการเดินทางไปยังจุดหมายบนพื้น วางล้อลงพื้น: ลดระดับอย่างนุ่มนวลจนอยู่เหนือจุดที่ล้อจะแตะพื้นเล็กน้อย แล้วปิดการบิน แตะพื้น: ลดระดับลงจนแตะพื้น แล้วปิดการบิน ลอยตัว: ลอยค้างอยู่เหนือจุดหมายและคืนการควบคุมให้คุณ"
+              "femaleVariant": "เลือกวิธีที่ออโต้ไพล็อตจบการเดินทางไปยังจุดหมายบนพื้น วางล้อลงพื้น: ลดระดับอย่างนุ่มนวลจนอยู่เหนือจุดที่ล้อจะแตะพื้นเล็กน้อย แล้วปิดการบิน แตะพื้น: ลดระดับลงจนแตะพื้น แล้วปิดการบิน ลอยตัว: ลอยค้างอยู่เหนือจุดหมายและคืนการควบคุมให้คุณ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -436,17 +436,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Pad-Range-Description",
-              "femaleVariant": "ลงจอดที่ลานจอด AV ซึ่งอยู่ภายในระยะกี่เมตรจากจุดหมาย แทนการลงบนถนน 0: ปิด"
+              "femaleVariant": "ลงจอดที่ลานจอดยานเอวีที่อยู่ภายในระยะกี่เมตรจากจุดหมาย แทนการลงบนถนน 0: ปิด"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style",
-              "femaleVariant": "สไตล์ออโต้ไพลอต"
+              "femaleVariant": "สไตล์ออโต้ไพล็อต"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Style-Description",
-              "femaleVariant": "ตัวรถบินอย่างไรขณะใช้ออโต้ไพลอต โดรน: ตัวรถโน้มไปข้างหน้าเพื่อเร่งความเร็ว เอนไปข้างหลังเพื่อชะลอ และเอียงเข้าโค้ง Spinner: ยังคงเอียงเข้าโค้ง แต่หัวรถอยู่ในแนวระนาบ และใช้ทรัสเตอร์เร่งและชะลอความเร็ว"
+              "femaleVariant": "ตัวรถบินอย่างไรขณะใช้ออโต้ไพล็อต โดรน: ตัวรถโน้มไปข้างหน้าเพื่อเร่งความเร็ว เอนไปข้างหลังเพื่อชะลอ และเอียงเข้าโค้ง Spinner: ยังคงเอียงเข้าโค้ง แต่หัวรถอยู่ในแนวระนาบ และใช้ทรัสเตอร์เร่งและชะลอความเร็ว"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -461,7 +461,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads",
-              "femaleVariant": "ลานจอดและการเรียกยานพาหนะ"
+              "femaleVariant": "ลานจอดและการเรียกพาหนะ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -471,7 +471,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "ทำเครื่องหมายลานจอด AV บนแผนที่โลกและมินิแมป ติดตามลานจอดหนึ่งแห่งแล้วเปิดออโต้ไพลอตเพื่อบินไปลงจอดที่นั่น"
+              "femaleVariant": "ทำเครื่องหมายลานจอดยานเอวีบนแผนที่และมินิแมพ ติดตามลานจอดหนึ่งแห่งแล้วเปิดออโต้ไพล็อตเพื่อบินไปลงจอดที่นั่น"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -491,7 +491,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Description",
-              "femaleVariant": "เมื่อใดที่ลานจอดจะถูกทำเครื่องหมายในโลกรอบตัวคุณ นอกเหนือจากบนแผนที่ ตลอดเวลา: แม้ขณะเดินเท้า ในยานพาหนะ: ขณะที่คุณอยู่ในยานพาหนะ ขณะบิน: เฉพาะเมื่อเปิดการบินอยู่"
+              "femaleVariant": "เมื่อใดที่ลานจอดจะถูกทำเครื่องหมายในโลกรอบตัวคุณ นอกเหนือจากบนแผนที่ ตลอดเวลา: แม้ขณะเดินเท้า ในพาหนะ: ขณะที่คุณอยู่ในพาหนะ ขณะบิน: เฉพาะเมื่อเปิดการบินอยู่"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -501,7 +501,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-In-Vehicle",
-              "femaleVariant": "ในยานพาหนะ"
+              "femaleVariant": "ในพาหนะ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -511,12 +511,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon",
-              "femaleVariant": "ยานพาหนะที่เรียกบินมาที่ลานจอด"
+              "femaleVariant": "พาหนะที่เรียกบินมาที่ลานจอด"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon-Description",
-              "femaleVariant": "เมื่ออยู่บนหรือใกล้ลานจอด ยานพาหนะที่เรียกจะขึ้นบินมายังลานจอดด้วยออโต้ไพลอตและลงจอดที่นั่น แทนการขับฝ่าการจราจรมา"
+              "femaleVariant": "เมื่ออยู่บนหรือใกล้ลานจอด พาหนะที่เรียกจะขึ้นบินมายังลานจอดด้วยออโต้ไพล็อตและลงจอดที่นั่น แทนการขับฝ่าการจราจรมา"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -526,22 +526,22 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Fallback-Description",
-              "femaleVariant": "เมื่อยานพาหนะที่เรียกไม่สามารถขับมาหาคุณได้ (อยู่บนหลังคา อยู่นอกถนน ติดอยู่ระหว่างทาง หรือจอดไว้ต่างชั้น) จะบินมาในระยะที่เหลือและลงจอดข้างคุณ"
+              "femaleVariant": "เมื่อพาหนะที่เรียกไม่สามารถขับมาหาคุณได้ (อยู่บนหลังคา อยู่นอกถนน ติดอยู่ระหว่างทาง หรือจอดไว้ต่างชั้น) จะบินมาในระยะที่เหลือและลงจอดข้างคุณ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly",
-              "femaleVariant": "ยานพาหนะที่เรียกบินมาเสมอ"
+              "femaleVariant": "พาหนะที่เรียกบินมาเสมอ"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly-Description",
-              "femaleVariant": "ยานพาหนะทุกคันที่คุณเรียกจะบินมาหาคุณด้วยออโต้ไพลอตและลงจอดข้างคุณ แทนการขับฝ่าการจราจรมา หากอยู่ใกล้ลานจอดจะยังคงบินไปที่ลานจอด"
+              "femaleVariant": "พาหนะทุกคันที่คุณเรียกจะบินมาหาคุณด้วยออโต้ไพล็อตและลงจอดข้างคุณ แทนการขับฝ่าการจราจรมา หากอยู่ใกล้ลานจอดจะยังคงบินไปที่ลานจอด"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad",
-              "femaleVariant": "ลานจอด AV"
+              "femaleVariant": "ลานจอดยานเอวี"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -556,7 +556,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "ติดตามลานจอดนี้ แล้วกดปุ่มขับอัตโนมัติค้างไว้ขณะบิน: ออโต้ไพลอตจะบินไปและลงจอดที่ลานจอด"
+              "femaleVariant": "ติดตามลานจอดนี้ แล้วกดปุ่มออโต้ไดรฟ์ค้างไว้ขณะบิน: ออโต้ไพล็อตจะบินไปและลงจอดที่ลานจอด"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -566,12 +566,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Supplies-Description",
-              "femaleVariant": "ซ่อนไว้ให้ทีมแรกที่ลงจอดที่นี่: {money} เอ็ดดี้ และชิ้นส่วนประดิษฐ์"
+              "femaleVariant": "ซ่อนไว้ให้ทีมแรกที่ลงจอดที่นี่: เงิน {money} €$ และส่วนประกอบสำหรับการคราฟต์"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "เพิ่มลงในแผนที่แล้ว ติดตามลานจอดนี้ แล้วกดปุ่มขับอัตโนมัติค้างไว้ขณะบิน: ออโต้ไพลอตจะลงจอดที่นั่น"
+              "femaleVariant": "เพิ่มลงในแผนที่แล้ว ติดตามลานจอดนี้ แล้วกดปุ่มออโต้ไดรฟ์ค้างไว้ขณะบิน: ออโต้ไพล็อตจะลงจอดที่นั่น"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -586,12 +586,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
-              "femaleVariant": "ควิกแฮ็กการบิน"
+              "femaleVariant": "แฮคด่วนการบิน"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
-              "femaleVariant": "แสดงควิกแฮ็กการบิน (เปิดการบิน ต้านแรงโน้มถ่วง สั่งปล่อยตัว และอื่นๆ) กับยานพาหนะอื่น"
+              "femaleVariant": "แสดงแฮคด่วนการบิน (เปิดการบิน ต้านแรงโน้มถ่วง สั่งปล่อยตัว และอื่นๆ) กับพาหนะอื่น"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -626,17 +626,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Brake-Strength-Description",
-              "femaleVariant": "เบรกจะชะลอยานพาหนะและหยุดการหมุนได้แรงแค่ไหน"
+              "femaleVariant": "เบรกจะชะลอพาหนะและหยุดการหมุนได้แรงแค่ไหน"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold",
-              "femaleVariant": "เวลากดค้างเปิด/ปิดการบินบนจอย (วิ)"
+              "femaleVariant": "เวลากดค้างเปิด/ปิดการบินบนคอนโทรลเลอร์ (วิ)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "ต้องกดปุ่มเปิด/ปิดการบินบนจอยค้างไว้นานแค่ไหน 0: กดครั้งเดียว หากตั้งให้กดค้าง ให้ย้ายปุ่มนี้ออกจาก L3: การกด L3 ค้างจะเริ่มการขับอัตโนมัติของเกมด้วย และขณะบินจะเริ่มออโต้ไพลอต"
+              "femaleVariant": "ต้องกดปุ่มเปิด/ปิดการบินบนคอนโทรลเลอร์ค้างไว้นานแค่ไหน 0: กดครั้งเดียว หากตั้งให้กดค้าง ให้ย้ายปุ่มนี้ออกจาก L3: การกด L3 ค้างจะเริ่มออโต้ไดรฟ์ของเกมด้วย และขณะบินจะเริ่มออโต้ไพล็อต"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -646,7 +646,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Enabled-Description",
-              "femaleVariant": "โหมดที่การบินเริ่มต้น: การควบคุมทุกแบบจะกำหนดความเร็ว และเมื่อปล่อยปุ่ม ยานพาหนะจะหยุดนิ่งในแนวระนาบ ณ ตำแหน่งนั้น"
+              "femaleVariant": "โหมดที่การบินเริ่มต้น: การควบคุมทุกแบบจะกำหนดความเร็ว และเมื่อปล่อยปุ่ม พาหนะจะหยุดนิ่งในแนวระนาบ ณ ตำแหน่งนั้น"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -656,7 +656,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled-Description",
-              "femaleVariant": "การบินแบบเดิมจนถึงเวอร์ชัน 0.3.20: ยานพาหนะก้มเงยและเอียงตามการควบคุมของคุณ และรักษาโมเมนตัมไว้ เมื่ออยู่ใกล้พื้นจะลอยตัวที่ความสูงที่คุณปรับขึ้นลงได้ด้วยการยก และเอียงตามพื้น เมื่ออยู่สูงขึ้น การยกจะดันขึ้นและลง"
+              "femaleVariant": "การบินแบบเดิมจนถึงเวอร์ชัน 0.3.20: พาหนะก้มเงยและเอียงตามการควบคุมของคุณ และรักษาโมเมนตัมไว้ เมื่ออยู่ใกล้พื้นจะลอยตัวที่ความสูงที่คุณปรับขึ้นลงได้ด้วยการยก และเอียงตามพื้น เมื่ออยู่สูงขึ้น การยกจะดันขึ้นและลง"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -666,7 +666,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Turn-Speed-Desc",
-              "femaleVariant": "ความเร็วที่ยานพาหนะเลี้ยวขณะที่คุณกดปุ่มเลี้ยวค้างไว้"
+              "femaleVariant": "ความเร็วที่พาหนะเลี้ยวขณะที่คุณกดปุ่มเลี้ยวค้างไว้"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -676,7 +676,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Climb-Speed-Desc",
-              "femaleVariant": "ความเร็วที่ยานพาหนะไต่ขึ้นหรือลดระดับขณะที่คุณกดปุ่มยกค้างไว้"
+              "femaleVariant": "ความเร็วที่พาหนะไต่ขึ้นหรือลดระดับขณะที่คุณกดปุ่มยกค้างไว้"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -711,7 +711,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Detachable-Thrusters-Description",
-              "femaleVariant": "ให้ทรัสเตอร์หลุดออกจากยานพาหนะเมื่อชนอย่างรุนแรง"
+              "femaleVariant": "ให้ทรัสเตอร์หลุดออกจากพาหนะเมื่อชนอย่างรุนแรง"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -731,7 +731,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
-              "femaleVariant": "ซ่อนปุ่มการบินจากคำแนะนำปุ่ม จะเหลือเพียง เปิด / ปิดการบิน ออโต้ไพลอต และกล้องภาพยนตร์ขณะที่ออโต้ไพลอตบินอยู่ ปุ่มต่างๆ ยังคงใช้งานได้"
+              "femaleVariant": "ซ่อนปุ่มการบินจากคำแนะนำปุ่ม จะเหลือเพียง เปิด / ปิดการบิน ออโต้ไพล็อต และกล้องภาพยนตร์ขณะที่ออโต้ไพล็อตบินอยู่ ปุ่มต่างๆ ยังคงใช้งานได้"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -756,7 +756,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Mode-Autopilot",
-              "femaleVariant": "ออโต้ไพลอต"
+              "femaleVariant": "ออโต้ไพล็อต"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",

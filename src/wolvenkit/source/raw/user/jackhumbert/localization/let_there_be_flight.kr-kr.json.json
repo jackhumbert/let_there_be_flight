@@ -41,7 +41,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Suffix-Enabled",
-              "femaleVariant": "활성화됨"
+              "femaleVariant": "활성화"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -151,7 +151,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Enable-Auto-Activation-Description",
-              "femaleVariant": "지면에서 3m 이상 높은 곳에 있는 차량에 탑승하면 비행이 자동으로 켜집니다."
+              "femaleVariant": "지면에서 3m 이상 높은 곳에 있는 이동 수단에 탑승하면 비행이 자동으로 켜집니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -161,17 +161,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Engine-Volume",
-              "femaleVariant": "엔진 음량"
+              "femaleVariant": "엔진 볼륨"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Wind-Volume",
-              "femaleVariant": "바람 음량"
+              "femaleVariant": "바람 볼륨"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Warning-Volume",
-              "femaleVariant": "경고음 음량"
+              "femaleVariant": "경고음 볼륨"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -181,7 +181,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Enable-Flight-Description",
-              "femaleVariant": "이 차량에 이륙 허가를 내리고 기본 모드로 비행시킵니다"
+              "femaleVariant": "이 이동 수단에 이륙 허가를 내리고 기본 모드로 비행시킵니다"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -211,7 +211,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Enable-Antigrav-Description",
-              "femaleVariant": "지구 중력이라는 감옥에서 이 차량을 해방시킵니다"
+              "femaleVariant": "지구 중력이라는 감옥에서 이 이동 수단을 해방시킵니다"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -221,7 +221,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Disable-Antigrav-Description",
-              "femaleVariant": "뉴턴의 법칙을 받아들이고 사랑스러운 9.8 m/s^2로 이 차량을 지구로 돌려보냅니다"
+              "femaleVariant": "뉴턴의 법칙을 받아들이고 사랑스러운 9.8 m/s^2로 이 이동 수단을 지구로 돌려보냅니다"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -231,12 +231,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Quickhacks-Funhouse-Description",
-              "femaleVariant": "이 차량에 젊음의 치기를 불어넣어 조금 통통 튀게 만듭니다"
+              "femaleVariant": "이 이동 수단에 젊음의 치기를 불어넣어 조금 통통 튀게 만듭니다"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Key-Bindings",
-              "femaleVariant": "키 설정"
+              "femaleVariant": "키 바인딩"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -316,7 +316,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Explosion-Threshold-Description",
-              "femaleVariant": "탑승하지 않은 비행 차량이 폭발하기 전까지 견딜 수 있는 충돌 강도입니다. 최대로 설정하면 폭발하지 않습니다."
+              "femaleVariant": "탑승하지 않은 비행 중인 이동 수단이 폭발하기 전까지 견딜 수 있는 충돌 강도입니다. 최대로 설정하면 폭발하지 않습니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -326,7 +326,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-TPP-Camera-Pitch-Offset-Description",
-              "femaleVariant": "비행 중 추적 카메라가 차량을 내려다보는 각도입니다(단위: 도)."
+              "femaleVariant": "비행 중 추적 카메라가 이동 수단을 내려다보는 각도입니다(단위: 도)."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -336,42 +336,42 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Invert-Lift-Description",
-              "femaleVariant": "고도 축을 뒤집어 아래로 당기면 상승하고 위로 밀면 하강합니다. 게임패드 스틱과 키보드 고도 키에 적용됩니다."
+              "femaleVariant": "고도 축을 뒤집어 아래로 당기면 상승하고 위로 밀면 하강합니다. 컨트롤러 스틱과 키보드 고도 키에 적용됩니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Input-Hint-Flight-Toggle-Pad",
-              "femaleVariant": "비행 전환(게임패드)"
+              "femaleVariant": "비행 전환(컨트롤러)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability",
-              "femaleVariant": "비행 가능 차량"
+              "femaleVariant": "비행 가능 이동 수단"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Description",
-              "femaleVariant": "비행할 수 있는 차량을 정합니다. 제한해도 차량의 외형이나 주행 방식은 바뀌지 않으며, 비행 전환과 해당 입력 안내, 비행 퀵해킹을 어디에서 사용할 수 있는지만 결정합니다."
+              "femaleVariant": "비행할 수 있는 이동 수단을 정합니다. 제한해도 이동 수단의 외형이나 주행 방식은 바뀌지 않으며, 비행 전환과 해당 힌트, 비행 퀵핵을 어디에서 사용할 수 있는지만 결정합니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-All-Vehicles",
-              "femaleVariant": "모든 차량"
+              "femaleVariant": "모든 이동 수단"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Owned-Vehicles",
-              "femaleVariant": "소유한 차량"
+              "femaleVariant": "소유한 이동 수단"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Player-Vehicle-Only",
-              "femaleVariant": "플레이어 차량만"
+              "femaleVariant": "플레이어 이동 수단만"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Availability-Whitelist-Only",
-              "femaleVariant": "허용 목록만"
+              "femaleVariant": "화이트리스트만"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -386,7 +386,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "Simple-Message-Autopilot-No-Destination",
-              "femaleVariant": "자동 조종: 먼저 지도에서 목적지를 설정하세요"
+              "femaleVariant": "자동 조종: 먼저 지도에서 목적지를 설정하십시오"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -396,7 +396,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Autopilot-Enabled-Description",
-              "femaleVariant": "비행 중 자율 주행 키를 길게 누르면 추적 중인 목적지까지 스스로 비행합니다. 비행 조작을 입력하면 잠시 조종을 넘겨받습니다."
+              "femaleVariant": "비행 중 오토드라이브 키를 길게 누르면 추적 중인 목적지까지 스스로 비행합니다. 비행 조작을 입력하면 잠시 조종을 넘겨받습니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -461,7 +461,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads",
-              "femaleVariant": "착륙장 및 차량 호출"
+              "femaleVariant": "착륙장 및 이동 수단 호출"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -471,7 +471,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-Show-Description",
-              "femaleVariant": "월드 맵과 미니맵에 AV 착륙장을 표시합니다. 착륙장을 추적하고 자동 조종을 켜면 그곳까지 날아가 착륙합니다."
+              "femaleVariant": "지도와 미니맵에 AV 착륙장을 표시합니다. 착륙장을 추적하고 자동 조종을 켜면 그곳까지 날아가 착륙합니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -486,12 +486,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers",
-              "femaleVariant": "월드 착륙장 표시"
+              "femaleVariant": "월드 내 착륙장 마커"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-Description",
-              "femaleVariant": "지도뿐 아니라 주변 월드에도 착륙장을 표시하는 시점입니다. 항상: 도보 중에도 표시. 차량 탑승 중: 차량에 타고 있을 때. 비행 중: 비행이 켜져 있을 때만."
+              "femaleVariant": "지도뿐 아니라 주변 월드에도 착륙장 마커를 표시하는 시점입니다. 항상: 도보 중에도 표시. 이동 수단 탑승 중: 이동 수단에 타고 있을 때. 비행 중: 비행이 켜져 있을 때만."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -501,7 +501,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Landing-Pads-World-Markers-In-Vehicle",
-              "femaleVariant": "차량 탑승 중"
+              "femaleVariant": "이동 수단 탑승 중"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -511,32 +511,32 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon",
-              "femaleVariant": "호출한 차량을 착륙장으로 비행"
+              "femaleVariant": "호출한 이동 수단을 착륙장으로 비행"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Pad-Summon-Description",
-              "femaleVariant": "착륙장 위나 근처에서 차량을 호출하면 도로로 달려오는 대신 이륙해 자동 조종으로 착륙장까지 날아와 착륙합니다."
+              "femaleVariant": "착륙장 위나 근처에서 이동 수단을 호출하면 도로로 달려오는 대신 이륙해 자동 조종으로 착륙장까지 날아와 착륙합니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Fallback",
-              "femaleVariant": "주행할 수 없는 호출 차량 비행"
+              "femaleVariant": "주행할 수 없는 호출 이동 수단 비행"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Fallback-Description",
-              "femaleVariant": "호출한 차량이 주행으로 올 수 없을 때(옥상 위, 도로 밖, 오는 길에 막힘, 다른 층에 있음) 남은 거리를 날아와 옆에 착륙합니다."
+              "femaleVariant": "호출한 이동 수단이 주행으로 올 수 없을 때(옥상 위, 도로 밖, 오는 길에 막힘, 다른 층에 있음) 남은 거리를 날아와 옆에 착륙합니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly",
-              "femaleVariant": "호출한 차량 항상 비행"
+              "femaleVariant": "호출한 이동 수단 항상 비행"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Summon-Always-Fly-Description",
-              "femaleVariant": "호출한 모든 차량이 도로로 달려오는 대신 자동 조종으로 날아와 옆에 착륙합니다. 착륙장 근처에서는 여전히 착륙장으로 날아갑니다."
+              "femaleVariant": "호출한 모든 이동 수단이 도로로 달려오는 대신 자동 조종으로 날아와 옆에 착륙합니다. 착륙장 근처에서는 여전히 착륙장으로 날아갑니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -556,7 +556,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Description",
-              "femaleVariant": "추적한 뒤 비행 중 자율 주행 키를 길게 누르면 자동 조종이 그곳까지 날아가 착륙장에 착륙합니다."
+              "femaleVariant": "추적한 뒤 비행 중 오토드라이브 키를 길게 누르면 자동 조종이 그곳까지 날아가 착륙장에 착륙합니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -571,7 +571,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "LTBF-Landing-Pad-Discovered-Description",
-              "femaleVariant": "지도에 추가되었습니다. 추적한 뒤 비행 중 자율 주행 키를 길게 누르면 자동 조종이 착륙합니다."
+              "femaleVariant": "지도에 추가되었습니다. 추적한 뒤 비행 중 오토드라이브 키를 길게 누르면 자동 조종이 착륙합니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -586,12 +586,12 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled",
-              "femaleVariant": "비행 퀵해킹"
+              "femaleVariant": "비행 퀵핵"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Flight-Quickhacks-Enabled-Description",
-              "femaleVariant": "다른 차량에 비행 퀵해킹(비행 활성화, 반중력, 발사 등)을 사용할 수 있게 합니다."
+              "femaleVariant": "다른 이동 수단에 비행 퀵핵(비행 활성화, 반중력, 발사 등)을 사용할 수 있게 합니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -601,7 +601,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Handling-Description",
-              "femaleVariant": "비행 조작감입니다. 느슨함: 차량이 미끄러지고 더 오래 회전합니다. 단단함: 미끄러짐이 빨리 멈추고 기수 방향을 따라 회전합니다."
+              "femaleVariant": "비행 조작감입니다. 느슨함: 자동차가 미끄러지고 더 오래 회전합니다. 단단함: 미끄러짐이 빨리 멈추고 기수 방향을 따라 회전합니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -611,7 +611,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Handling-Default",
-              "femaleVariant": "기본"
+              "femaleVariant": "기본값"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -626,17 +626,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Brake-Strength-Description",
-              "femaleVariant": "브레이크가 차량을 감속시키고 회전을 멈추는 강도입니다."
+              "femaleVariant": "브레이크가 이동 수단을 감속시키고 회전을 멈추는 강도입니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold",
-              "femaleVariant": "게임패드 비행 전환 누르기 시간(초)"
+              "femaleVariant": "컨트롤러 비행 전환 누르기 시간(초)"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Gamepad-Toggle-Hold-Description",
-              "femaleVariant": "게임패드 비행 전환 버튼을 누르고 있어야 하는 시간입니다. 0: 짧게 누르기. 누르기 시간을 설정하면 전환 버튼을 L3가 아닌 다른 버튼으로 바꾸세요. L3를 길게 누르면 기본 자율 주행과, 비행 중에는 자동 조종도 시작됩니다."
+              "femaleVariant": "컨트롤러 비행 전환 버튼을 누르고 있어야 하는 시간입니다. 0: 짧게 누르기. 누르기 시간을 설정하면 전환 버튼을 L3가 아닌 다른 버튼으로 바꾸십시오. L3를 길게 누르면 기본 오토드라이브와, 비행 중에는 자동 조종도 시작됩니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -646,7 +646,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Enabled-Description",
-              "femaleVariant": "비행이 시작될 때의 모드입니다. 모든 조작이 속도를 지정하며, 손을 떼면 차량이 그 자리에서 수평을 유지하며 멈춥니다."
+              "femaleVariant": "비행이 시작될 때의 모드입니다. 모든 조작이 속도를 지정하며, 손을 떼면 이동 수단이 그 자리에서 수평을 유지하며 멈춥니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -656,7 +656,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Hover-And-Fly-Enabled-Description",
-              "femaleVariant": "버전 0.3.20까지의 비행 방식입니다. 입력에 따라 차량이 앞뒤·좌우로 기울고 관성을 유지합니다. 지면 근처에서는 고도 조작으로 높이를 조절하며 떠 있고 지면을 따라 기울어집니다. 더 높은 곳에서는 고도 조작으로 위아래로 움직입니다."
+              "femaleVariant": "버전 0.3.20까지의 비행 방식입니다. 입력에 따라 이동 수단이 앞뒤·좌우로 기울고 관성을 유지합니다. 지면 근처에서는 고도 조작으로 높이를 조절하며 떠 있고 지면을 따라 기울어집니다. 더 높은 곳에서는 고도 조작으로 위아래로 움직입니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -666,7 +666,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Turn-Speed-Desc",
-              "femaleVariant": "회전 키를 누르고 있을 때 차량이 회전하는 속도입니다."
+              "femaleVariant": "회전 키를 누르고 있을 때 이동 수단이 회전하는 속도입니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -676,7 +676,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Standard-Climb-Speed-Desc",
-              "femaleVariant": "고도 키를 누르고 있을 때 차량이 상승하거나 하강하는 속도입니다."
+              "femaleVariant": "고도 키를 누르고 있을 때 이동 수단이 상승하거나 하강하는 속도입니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -711,7 +711,7 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Detachable-Thrusters-Description",
-              "femaleVariant": "강하게 충돌하면 추진기가 차량에서 떨어져 나갑니다."
+              "femaleVariant": "강하게 충돌하면 추진기가 이동 수단에서 떨어져 나갑니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -721,17 +721,17 @@
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Show-Flight-Hud-Description",
-              "femaleVariant": "비행 중 비행 HUD를 표시합니다. 다른 HUD 모드와 겹치면 끄세요."
+              "femaleVariant": "비행 중 비행 HUD를 표시합니다. 다른 HUD 모드와 겹치면 끄십시오."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints",
-              "femaleVariant": "최소 입력 안내"
+              "femaleVariant": "최소 힌트"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
               "secondaryKey": "UI-Settings-Minimal-Input-Hints-Description",
-              "femaleVariant": "입력 안내에서 비행 키를 숨깁니다. 비행 활성화/비활성화, 자동 조종, 그리고 자동 조종 비행 중의 시네마틱 카메라만 남습니다. 키는 계속 작동합니다."
+              "femaleVariant": "힌트에서 비행 키를 숨깁니다. 비행 활성화/비활성화, 자동 조종, 그리고 자동 조종 비행 중의 시네마틱 카메라만 남습니다. 키는 계속 작동합니다."
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
