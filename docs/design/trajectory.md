@@ -29,7 +29,11 @@ interpolated.
    the body tilts back to brake with the lift a crest or a pull-up is using); so does speeding up
    from the start. Push-over and pull-up, the sink limit on the approach (`maxSink` over
    `sinkApproach`), the gentle arrival (`arriveDecel` over `arriveLength`), and a stop at the end. Two
-   slowings close together are merged into one (`humpSpan`, `humpMerge`).
+   slowings close together are merged into one (`humpSpan`, `humpMerge`). From a drone already flying
+   (`startBanked`: a route starting at the car, as a rejoin's), a bend early on gets only the lateral
+   the car's tilt reaches by then from its tilt now (`startTilt`), eased as the Autopilot eases its roll
+   (critically damped at `rollFrequency`, at most `rollRateMax`): planned as if already banked, a rejoin
+   took a sharp bend half a second in at full bank from 18 degrees, and the car ran wide into a corner.
 2. **Room.** The car strays off its line more the faster it flies, so where the free room across the
    line (the nearest blocked space left, right, up and down) is short, the speed is capped to what
    leaves `roomMin + roomGrow x (v / roomSpeed)^2` of it, never below `roomSpeedMin`. A slot whose cap

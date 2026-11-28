@@ -25,6 +25,13 @@ struct TrajectoryParams {
   float humpSpan = 150.0f;    // m either side two slowings are looked for (speedHumpSpan)
   float humpMerge = 6.0f;     // m/s a rise between two slowings may be at most to be held down (speedHumpMerge)
   float startSpeed = 0.0f;    // m/s at the first sample
+  // a drone already flying: its tilt now (rad, towards the line's left at its start, as the car is banked), and the
+  // bend it can pull early on is what that tilt reaches by then, eased as the Autopilot eases its roll (critically
+  // damped at rollFrequency, no faster than rollRateMax), not its full lateral. Without it a plan from a car
+  // mid-flight (a rejoin) took a sharp bend half a second in at full bank from 18 degrees, and the car ran wide
+  bool startBanked = false;
+  float startTilt = 0.0f;
+  float rollFrequency = 2.5f; // rad/s (raceRollFrequency)
   bool stopAtEnd = true;      // 0 m/s at the last sample (a landing or an arrival)
   // drone attitude (FlightModeAutopilot's drone tuning)
   float bodyShare = 0.5f;     // share of the thrust's tilt the body takes (droneBodyShare)

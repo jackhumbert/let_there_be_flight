@@ -218,10 +218,24 @@ Trajectory BuildTrajectory(const VehicleSpec &aSpec, const std::vector<Vec3> &aL
       // a bend that fits only at the plan's top is a bend limit (and the hold stays off in it)
       const float g = kG * aSpec.gravityFactor;
       const float flownTop = FlownTop(aSpec);
+      // banking from the car's tilt at the start (startBanked): the tilt short of the cap at this sample, eased towards
+      // the cap by the time the car gets here (at its start speed at least), costs its lateral
+      float shortOfCap = 0.0f;
+      if (aSpec.drone && aParams.startBanked && level > 1e-4f) {
+        const float flat = std::hypot(tangent[i].x, tangent[i].y);
+        const Vec3 left = flat > 0.1f ? Vec3{-tangent[i].y / flat, tangent[i].x / flat, 0.0f} : Vec3{0.0f, 0.0f, 0.0f};
+        const float from = Dot(across, left) >= 0.0f ? aParams.startTilt : -aParams.startTilt;
+        const float cap = aSpec.maxTilt * 3.14159265f / 180.0f;
+        const float t = s[i] / std::max(aParams.startSpeed, 5.0f), wt = aParams.rollFrequency * t;
+        const float eased = (cap - from) * (1.0f - (1.0f + wt) * std::exp(-wt));
+        const float reached = std::clamp(from + std::min(eased, aParams.rollRateMax * t), -cap, cap);
+        shortOfCap = g * (std::tan(cap) - std::tan(reached));
+      }
       float lo = 0.0f, hi = std::sqrt(lateral / curve);
       auto fits = [&](float aSpeed) {
         const float flown = aSpeed >= out.top - 0.01f ? std::max(aSpeed, flownTop) : aSpeed;
-        return flown * flown * curve <= aSpec.margin * LateralAt(aSpec, g + bend[i].z * flown * flown, flown);
+        const float can = std::max(LateralAt(aSpec, g + bend[i].z * flown * flown, flown) - shortOfCap, aSpec.sway);
+        return flown * flown * curve <= aSpec.margin * can;
       };
       if (!fits(std::min(hi, out.top))) {
         for (int32_t k = 0; k < 24; ++k) {

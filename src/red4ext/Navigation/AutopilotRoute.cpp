@@ -418,6 +418,18 @@ void Autopilot::BuildTrajectory() {
   TrajectoryParams tp;
   tp.startSpeed = std::max(start, 0.0f);
   tp.stopAtEnd = true;
+  if (tracker.closestS < 1.0f && in->stats.d_speed > 5.0f) {
+    // from the car flying: banked as it is now, towards the route's left where it starts
+    const Flight::Vec3 up = Flight::Rotate(in->stats.d_orientation, Flight::Vec3{0.0f, 0.0f, 1.0f});
+    const Vec3 t = route.Tangent(0.0f, 10.0f);
+    const float flat = std::hypot(t.x, t.y);
+    if (flat > 0.1f) {
+      tp.startBanked = true;
+      tp.startTilt = std::atan2((-t.y * up.x + t.x * up.y) / flat, std::max(up.z, 0.1f));
+      tp.rollFrequency = params.raceRollFrequency;
+      tp.rollRateMax = params.raceRollRateMax;
+    }
+  }
   trajectory = Navigation::BuildTrajectory(vehicle, route.points, tp, world.Map());
   if (!trajectory.violations.empty()) {
     std::string bad;
