@@ -743,30 +743,32 @@ public class FlightSummonSystem extends ScriptableSystem {
     }
   }
 
-  // The spawned vehicle: from ownership, then the summon blackboard's id (vanilla's machine
-  // writes it), then this class's own spawn record (LastSpawnEntity, our callback's stub - the
-  // pad summon's route, docs/design/vehicle-summon.md section 2), and else the record's vehicle
-  // nearest the spawn spot via the player's targeting.
+  // The summon's vehicle. One this system did not spawn (no record): the summon blackboard's, which
+  // vanilla's machine writes. One it did: the entity its spawn made (LastSpawnEntity, our callback's
+  // stub, docs/design/vehicle-summon.md section 2), waited for until it is in the world, and only
+  // with no id from the spawn the record's vehicle nearest the spawn spot via the player's targeting.
+  // Never the blackboard's then: that is still the car summoned before, which flew in its place and
+  // left the new one where it spawned, in the air.
   private func FindSpawnedVehicle() -> wref<VehicleObject> {
     let game = this.GetGameInstance();
     if IsDefined(this.vehicle) {
       return this.vehicle;
     }
-    let id = this.SummonedID();
-    if EntityID.IsDefined(id) {
-      let found = GameInstance.FindEntityByID(game, id) as VehicleObject;
+    let none: wref<VehicleObject>;
+    if !TDBID.IsValid(this.recordID) {
+      let found = GameInstance.FindEntityByID(game, this.SummonedID()) as VehicleObject;
       if IsDefined(found) && this.IsFlyableVehicle(found) && !this.IsSummonHandledElsewhere(found.GetRecordID()) {
         return found;
       }
+      return none;
     }
     let spawnEntity = FlightCarSummon.LastSpawnEntity();
     if EntityID.IsDefined(spawnEntity) {
-      let recent = GameInstance.FindEntityByID(game, spawnEntity) as VehicleObject;
-      if IsDefined(recent) && this.IsFlyableVehicle(recent) {
-        return recent;
+      let spawned = GameInstance.FindEntityByID(game, spawnEntity) as VehicleObject;
+      if IsDefined(spawned) && this.IsFlyableVehicle(spawned) {
+        return spawned;
       }
-    }
-    if TDBID.IsValid(this.recordID) {
+    } else {
       let player = GetPlayer(game);
       if IsDefined(player) {
         let query = TSQ_ALL();
@@ -791,7 +793,6 @@ public class FlightSummonSystem extends ScriptableSystem {
         }
       }
     }
-    let none: wref<VehicleObject>;
     return none;
   }
 
