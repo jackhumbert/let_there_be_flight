@@ -98,45 +98,8 @@ protected func SendQuickhackCommands(shouldOpen: Bool) {
   GameInstance.GetUISystem(this.GetGame()).QueueEvent(quickSlotsManagerNotification);
 }
 
-@addMethod(VehicleObject)
-protected cb func OnQuickSlotCommandUsed(evt: ref<QuickSlotCommandUsed>) -> Bool {
-  this.ExecuteAction(evt.action, GameInstance.GetPlayerSystem(this.GetGame()).GetLocalPlayerControlledGameObject());
-}
-
-@addMethod(VehicleObject)
-protected final const func ExecuteAction(choice: InteractionChoice, executor: wref<GameObject>, layerTag: CName) -> Void {
-  let action: ref<ScriptableDeviceAction>;
-  let sAction: ref<ScriptableDeviceAction>;
-  let i: Int32 = 0;
-  while i < ArraySize(choice.data) {
-    action = FromVariant<ref<ScriptableDeviceAction>>(choice.data[i]);
-    if IsDefined(action) {
-      if ChoiceTypeWrapper.IsType(choice.choiceMetaData.type, gameinteractionsChoiceType.CheckFailed) {
-        return;
-      };
-      this.ExecuteAction(action, executor);
-    };
-    sAction = action as ScriptableDeviceAction;
-    if IsDefined(sAction) {
-      sAction.SetInteractionLayer(layerTag);
-    };
-    i += 1;
-  };
-}
-
-@addMethod(VehicleObject)
-protected final const func ExecuteAction(action: ref<DeviceAction>, opt executor: wref<GameObject>) -> Bool {
-  let sAction: ref<ScriptableDeviceAction> = action as ScriptableDeviceAction;
-  if sAction != null {
-    sAction.RegisterAsRequester(this.GetEntityID());
-    if executor != null {
-      sAction.SetExecutor(executor);
-    };
-    sAction.ProcessRPGAction(this.GetGame());
-    return true;
-  };
-  return false;
-}
+// No OnQuickSlotCommandUsed here: vanilla's VehicleComponent has one, which runs LTBF's hacks too. With another on
+// VehicleObject, each hack on a vehicle ran twice.
 
 @addMethod(VehicleObject)
 protected cb func OnScanningLookedAt(evt: ref<ScanningLookAtEvent>) -> Bool {
