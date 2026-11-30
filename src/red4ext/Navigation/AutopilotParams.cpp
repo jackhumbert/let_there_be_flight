@@ -42,6 +42,7 @@ const std::vector<AutopilotParamRef> &AutopilotParamTable() {
       {"touchdownRate", &P::touchdownRate, nullptr, nullptr},
       {"descentAccel", &P::descentAccel, nullptr, nullptr},
       {"descentFrequency", &P::descentFrequency, nullptr, nullptr},
+      {"descentJerk", &P::descentJerk, nullptr, nullptr},
       {"wheelClearance", &P::wheelClearance, nullptr, nullptr},
       {"wheelTolerance", &P::wheelTolerance, nullptr, nullptr},
       {"wheelStill", &P::wheelStill, nullptr, nullptr},

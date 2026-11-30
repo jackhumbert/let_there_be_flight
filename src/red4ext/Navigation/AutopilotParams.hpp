@@ -81,6 +81,9 @@ struct AutopilotParams {
   // with a critically damped spring of descentFrequency
   float descentAccel = 2.0f; // m/s2
   float descentFrequency = 4.0f; // rad/s
+  // m/s3, rate limit of the acceleration command on the profile, in place of accelJerk: at that 20 the spring swung
+  // past the profile by more each time, from a command of 1.5 m/s2 up when it began (none do from 40 up)
+  float descentJerk = 60.0f;
   // kLandWheels: the car is held wheelClearance over the height it rests at on its wheels (the ground from the wheel
   // emitters' rays), and flight goes off once it has stayed within wheelTolerance of it, slower than wheelStill and
   // upright, for wheelSettle. Ground under the wheels further apart in height than wheelGroundSpread (a kerb under one

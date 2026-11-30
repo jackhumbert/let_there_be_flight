@@ -380,7 +380,7 @@ AutopilotOutput Autopilot::Step(const AutopilotInput &aIn) {
     desired = HoldVelocity(p, toTarget);
   }
   Vec3 accel = Mul(Sub(desired, v), params.velocityGain);
-  const float jerk = params.accelJerk;
+  float jerk = params.accelJerk;
   onLine = following && routeLine;
   if (!following) {
     // hovering: the acceleration capped
@@ -396,6 +396,7 @@ AutopilotOutput Autopilot::Step(const AutopilotInput &aIn) {
     // the descent's profile: its acceleration, and a critically damped spring onto its height and speed
     const float w = params.descentFrequency;
     accel.z = Clamp(descentA + w * w * (descentZ - p.z) + 2.0f * w * (descentV - v.z), -params.maxAccel, params.maxAccel);
+    jerk = params.descentJerk;
   }
   // the follower's acceleration (or, not following, the one above) rate limited, and the surge hold
   CommandInput command;

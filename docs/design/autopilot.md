@@ -167,8 +167,13 @@ the destination and hands back.
   capped at `descentRate`, so a descent of up to 32 m is half speeding up and half braking (the height
   two parabola halves). It ends still on the target (Wheels) or at `touchdownRate` on the spot (Touch
   Down, then sinking on at it until the floor stops the car). The car follows the reference's height,
-  speed and acceleration with a critically damped spring of `descentFrequency`. A target that moves (the
-  rays finding the ground) reshapes what is left; braking past 2 x `descentAccel` is not asked for.
+  speed and acceleration with a critically damped spring of `descentFrequency`. On the profile the
+  command's rate limit is `descentJerk` (60 m/s3, the route's `raceJerk`), not the hold's `accelJerk`
+  (20): the limit must leave the spring room. At 20 the spring lagged, and a car still sinking as it
+  arrived, pushed up hard by the hold before the profile began, swung past the profile by more each
+  time: it fell at 15 m/s, climbed 7 m and was left hovering as if held up. A model of the height alone
+  fails at 35 and under, and never at 40 and over. A target that moves (the rays finding the ground)
+  reshapes what is left; braking past 2 x `descentAccel` is not asked for.
   Landed, it keeps settling at `touchdownRate` while flight is switched off.
 - **Set down** (Wheels, `DescentTarget`): the target is `wheelClearance` over the height the car's
   centre rests at on its wheels (`AutopilotInput::restHeight`), over the ground straight down from the

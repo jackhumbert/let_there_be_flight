@@ -279,6 +279,44 @@ TEST(autopilot_lands_and_asks_flight_off) {
   CHECK(summon.seen.notifications.empty());
 }
 
+TEST(autopilot_descent_from_a_sinking_arrival) {
+  // The descent taken over while the car still sinks fast, beside the spot: held at its height until it is over the
+  // spot, it is pushed up hard, and the descent's profile starts from that push. With the command's rate limited more
+  // than the profile's spring needs (20 m/s3 for 4 rad/s), the car swung past the profile by more each time: in game
+  // it fell at 14.9 m/s onto a landing pad, rose 7 m and was left hovering ("arrived").
+  for (const float sink : {0.0f, 4.0f, 8.6f, 12.0f}) {
+    for (const float height : {20.0f, 33.0f, 50.0f}) {
+      Rig rig(Small(), {40, 40, 10});
+      rig.in.restHeight = 0.6f;
+      rig.Track({200, 200, 0});
+      rig.Engage();
+      CHECK(rig.UntilStatus("descending", 60.0f));
+      const Vec3 spot = rig.ap.landingSpot;
+      rig.position = {spot.x - 5.0f, spot.y, spot.z + height};
+      rig.velocity = {5.0f, 0.0f, -sink};
+      rig.ap.landingStartZ = rig.position.z;
+      rig.Stats();
+      float fastest = 0.0f, low = rig.position.z, rise = 0.0f;
+      const bool landed = rig.Until(
+          [&] {
+            // the sink it came with aside
+            if (rig.ap.descentProfile) {
+              fastest = std::max(fastest, -rig.velocity.z);
+            }
+            low = std::min(low, rig.position.z);
+            rise = std::max(rise, rig.position.z - low);
+            return rig.ap.status != "descending";
+          },
+          60.0f);
+      std::printf("  sinking %4.1f m/s, %2.0f m up: %s, fastest sink %.1f m/s, rose %.2f m\n", sink, height,
+                  rig.ap.status.c_str(), fastest, rise);
+      CHECK(landed && rig.ap.status == "landed");
+      CHECK(fastest < rig.params.descentRate + 2.0f + std::max(sink - rig.params.descentRate, 0.0f));
+      CHECK(rise < 1.0f);
+    }
+  }
+}
+
 TEST(autopilot_arrives_without_landing) {
   Rig rig(Small(), {40, 40, 1});
   rig.params.landingMode = kLandHover;

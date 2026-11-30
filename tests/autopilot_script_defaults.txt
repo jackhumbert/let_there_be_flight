@@ -152,6 +152,7 @@ public let positionJumpHold: Float = 0.5;
 public let landingMode: Int32 = 1;
 public let descentAccel: Float = 2.0;
 public let descentFrequency: Float = 4.0;
+public let descentJerk: Float = 60.0;
 public let wheelClearance: Float = 0.1;
 public let wheelTolerance: Float = 0.05;
 public let wheelStill: Float = 0.3;
