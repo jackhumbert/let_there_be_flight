@@ -203,8 +203,23 @@ FlightSummonSystem.GetInstance(game).RegisterSummonHandler(handler);
   `wrappedMethod` runs. The watch of an earlier press ends, so its case 1 cannot fly a car in over
   the claimed one. A summon flight under way goes on.
 - **At the car**, by its record: `OnForeignCandidate` does not take over a claimed car that goes
-  `EnRoute` near a pad, and a spawn of LTBF's own does not take the summon blackboard's car for its
-  own when it is claimed.
+  `EnRoute` near a pad. A spawn of LTBF's own never takes the summon blackboard's car, claimed or
+  not: until the new car is in the world, that is the one summoned before (`FindSpawnedVehicle`).
+- **Updates**, for a mod that shows or times a summon. All do nothing by default, so a handler has only the
+  ones it needs:
+  - `OnSummonTaken(record, toPad)`: LTBF flies this summon, to a landing pad or (`toPad` false) next to V.
+    For the pad summon, Always Fly and a re-summon it comes during the press, also when the press never
+    reaches the other mod's wrap. For the fallback and a car taken over near a pad it comes when they start.
+  - `OnSummonFlying(vehicle, toPad)`: the Autopilot is on in the car.
+  - `OnSummonEnded(record, landed)`: it is over. `landed` is true only for a landing that completed, and
+    false when no car came, there was no room or no route, flight was switched off, the car was destroyed or
+    it was left hovering. It can come without `OnSummonFlying`. This system has let go of the summon by
+    then: all ends go through `Reset`.
+
+  Each comes once for a summon, in that order. A summon left to vanilla or to another mod has none, nor
+  does a press answered by a car that is already next to V or flying in. A session that ends mid-flight
+  has no end. Do not summon from an update. They say what LTBF does, not what it would do: a prediction
+  would have to know the cooldown, the room to spawn and the fallback's later cases.
 - **`UnregisterSummonHandler`** removes a handler. Handlers are not saved: register again after each
   load.
 

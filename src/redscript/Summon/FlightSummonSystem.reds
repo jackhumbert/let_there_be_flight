@@ -45,6 +45,15 @@ public abstract class FlightSummonHandler extends IScriptable {
   public func IsSummonHandledElsewhere(record: TweakDBID) -> Bool {
     return false;
   }
+
+  // What LTBF does with a summon, as it happens: taken, then flying if it gets that far, then ended, each once.
+  // Do not summon from any of them.
+  // LTBF flies this one: to a landing pad, or next to V (toPad false). Its car may still have to be spawned.
+  public func OnSummonTaken(record: TweakDBID, toPad: Bool) -> Void {}
+  // The Autopilot is on in the car.
+  public func OnSummonFlying(vehicle: wref<VehicleObject>, toPad: Bool) -> Void {}
+  // It is over. landed is false when LTBF gave up, the car was lost or it was left hovering.
+  public func OnSummonEnded(record: TweakDBID, landed: Bool) -> Void {}
 }
 
 public class FlightSummonTickCallback extends DelayCallback {
@@ -135,6 +144,8 @@ public class FlightSummonSystem extends ScriptableSystem {
   private let watchStall: Float;              // s since it last got stallProgress closer
   private let lastState: Int32;
   private let handlers: array<ref<FlightSummonHandler>>;
+  private let taken: Bool;                    // the handlers were told of this summon, and are owed its end
+  private let takenRecord: TweakDBID;
 
   public static func GetInstance(game: GameInstance) -> ref<FlightSummonSystem> {
     return GameInstance.GetScriptableSystemsContainer(game).Get(n"FlightSummonSystem") as FlightSummonSystem;
@@ -241,6 +252,26 @@ public class FlightSummonSystem extends ScriptableSystem {
     return false;
   }
 
+  // The handlers' updates go to a copy of the list: a handler may be registered or removed in one.
+  private func NotifyTaken(record: TweakDBID) -> Void {
+    this.taken = true;
+    this.takenRecord = record;
+    let toPad = this.pad >= 0;
+    let told = this.handlers;
+    for handler in told {
+      handler.OnSummonTaken(record, toPad);
+    }
+  }
+
+  private func NotifyFlying() -> Void {
+    let vehicle = this.vehicle;
+    let toPad = this.pad >= 0;
+    let told = this.handlers;
+    for handler in told {
+      handler.OnSummonFlying(vehicle, toPad);
+    }
+  }
+
   // The summon wraps' first check: true when another mod claims the press. The watch of V's press before it ends
   // too, so it cannot fly a car in over the claimed one; a flight under way goes on.
   public func LeaveSummonToOthers(record: TweakDBID) -> Bool {
@@ -320,6 +351,7 @@ public class FlightSummonSystem extends ScriptableSystem {
     FlightLog.Info("[Summon] spawn at " + FloatToStringPrec(spot.X, 1) + ", " + FloatToStringPrec(spot.Y, 1) + ", "
       + FloatToStringPrec(spot.Z, 1) + " yaw " + FloatToStringPrec(yaw, 0) + ": the Autopilot flies it to pad "
       + FlightNavMap.GetHelipadId(pad));
+    this.NotifyTaken(aRecord);
     return true;
   }
 
@@ -573,6 +605,7 @@ public class FlightSummonSystem extends ScriptableSystem {
     this.pressed = false;
     this.ClearWatch();
     FlightLog.Info("[Summon] vanilla's summon " + why + ": flying it to " + this.Where());
+    this.NotifyTaken(car.GetRecordID());
   }
 
   // Case 1: the record spawned out from V as at a pad (no pad here), and landed next to V.
@@ -618,6 +651,7 @@ public class FlightSummonSystem extends ScriptableSystem {
     this.ClearWatch();
     FlightLog.Info("[Summon] spawn at " + FloatToStringPrec(spot.X, 1) + ", " + FloatToStringPrec(spot.Y, 1) + ", "
       + FloatToStringPrec(spot.Z, 1) + " yaw " + FloatToStringPrec(yaw, 0) + ": the Autopilot flies it to V (" + why + ")");
+    this.NotifyTaken(aRecord);
     return true;
   }
 
@@ -657,6 +691,7 @@ public class FlightSummonSystem extends ScriptableSystem {
     this.ClearWatch();
     FlightLog.Info("[Summon] foreign summon EnRoute near a landing pad (pad " + FlightNavMap.GetHelipadId(pad)
       + "): taking it over");
+    this.NotifyTaken(car.GetRecordID());
     return true;
   }
 
@@ -876,6 +911,7 @@ public class FlightSummonSystem extends ScriptableSystem {
     this.flightTimer = 0.0;
     this.planningTimer = 0.0;
     FlightLog.Info("[Summon] flight engaged on the summoned vehicle, autopilot flying to " + this.Where() + " (" + this.reason + ")");
+    this.NotifyFlying();
   }
 
   // Where a car without a pad lands: the mode's landing spot search a metre over where V stood (V's
@@ -1019,7 +1055,7 @@ public class FlightSummonSystem extends ScriptableSystem {
         this.vehicle.QueueEvent(evt);
       }
     }
-    this.Reset();
+    this.Reset(true);
   }
 
   // A summon that never flew: the car is on the ground (or still at the spawn's height, a
@@ -1084,9 +1120,14 @@ public class FlightSummonSystem extends ScriptableSystem {
     return this.pad >= 0 ? "pad " + FlightNavMap.GetHelipadId(this.pad) : "V";
   }
 
-  // Ownership only (the summon is gone or was never ours); the vehicle keeps whatever state it has
-  private func Reset() -> Void {
+  // Ownership only (the summon is gone or was never ours); the vehicle keeps whatever state it has. Every end of a
+  // summon goes through here, so the handlers hear of it from here, once this system is done with it.
+  private func Reset(opt landed: Bool) -> Void {
     let none: EntityID;
+    let ended = this.taken;
+    let record = this.takenRecord;
+    this.taken = false;
+    this.takenRecord = t"";
     this.summoning = false;
     this.engaged = false;
     this.vehicle = null;
@@ -1100,6 +1141,12 @@ public class FlightSummonSystem extends ScriptableSystem {
     this.tries = 0;
     this.flightTimer = 0.0;
     this.planningTimer = 0.0;
+    if ended {
+      let told = this.handlers;
+      for handler in told {
+        handler.OnSummonEnded(record, landed);
+      }
+    }
   }
 }
 
