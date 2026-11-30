@@ -43,6 +43,11 @@ struct FlightCarSummon : RED4ext::IScriptable {
   // (the player's Mod Settings, Flight::AutopilotPlayer). Asked before a spawn, since a vehicle spawned in the
   // air that the Autopilot will not land can only be dropped.
   static bool AutopilotLands();
+
+  // How many times script has asked the garage for a car (VehicleSystem's SpawnActivePlayerVehicle and
+  // SpawnPlayerVehicle), or -1 when the hooks that count them are not attached
+  // (Hooks/VehicleSystem_SpawnPlayerVehicle.cpp).
+  static int32_t GarageSpawnCalls();
   RTTI_IMPL_TYPEINFO(FlightCarSummon);
   RTTI_IMPL_ALLOCATOR();
 };
@@ -51,4 +56,5 @@ RTTI_DEFINE_CLASS(FlightCarSummon, {
   RTTI_METHOD(SpawnVehicleAt);
   RTTI_METHOD(LastSpawnEntity);
   RTTI_METHOD(AutopilotLands);
+  RTTI_METHOD(GarageSpawnCalls);
 });

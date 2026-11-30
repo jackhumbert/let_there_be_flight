@@ -5,8 +5,10 @@ from the pad, takes off and flies to the pad with the Autopilot, then lands on i
 vanilla's road summon. Away from pads vanilla's summon runs, and when it cannot bring the car to V
 the car flies the rest of the way and lands next to V (section 5).
 
-The feature is script-first (`src/redscript/Summon/FlightSummonSystem.reds`). The one native piece
-is the spawn itself (`FlightCarSummon`, `src/red4ext/Summon/FlightCarSummon.cpp`).
+The feature is script-first (`src/redscript/Summon/FlightSummonSystem.reds`). The native pieces are
+the spawn itself (`FlightCarSummon`, `src/red4ext/Summon/FlightCarSummon.cpp`) and the count of the
+game's own spawn calls (`src/red4ext/Hooks/VehicleSystem_SpawnPlayerVehicle.cpp`, section 5).
+Another mod can keep LTBF out of its summons (section 6).
 
 ## 1. Vanilla summon, in short
 
@@ -63,7 +65,7 @@ the player's summon calls:
   summon closed (`Arrived` and a `SummonFinishedEvent` to the vehicle, so its handler plays
   vanilla's arrival effects) unless the game has already done so.
 - **A vanilla summon near a pad** that this system did not spawn (`OnForeignCandidate`, on
-  `EnRoute`): the same engagement, one tick later.
+  `EnRoute`, once the car is in the world): the same engagement, one tick later.
 
 ## 3. The spawn
 
@@ -105,7 +107,7 @@ On the system, category `UI-Settings-Landing-Pads`:
   while a summon flight is under way is dropped.
 
 A second summon of a car this system spawned (at a pad or in the fallback's case 1) is answered by
-`ResummonOwnCar`, ahead of everything else in both wraps: the garage never learns of a car spawned
+`ResummonOwnCar`, ahead of everything else in both wraps but another mod's claim (section 6): the garage never learns of a car spawned
 through `RequestNewVehicle`, so vanilla's summon would bring a second one, and the pad and no-spawn
 paths would spawn another. The car is left where it is when it is next to V or on V's pad, else
 flown in again from where it is; a press during a flight is dropped. The spawn paths also refuse
@@ -126,7 +128,14 @@ flies to the pad instead. The four cases, each from what the game does:
 1. **Nothing at all.** Where the garage finds no road-side spot (a high roof), the summon key does
    nothing: no state, no car, no message, and the native never returns its result to script. So
    the summon wraps snapshot the blackboard before vanilla's call (only for a press vanilla acts
-   on, after its own cooldown check) and note the press. When the state, the car's id and the
+   on, after its own cooldown check) and note the press. The press is noted only when vanilla's
+   call reached the garage: `FlightCarSummon.GarageSpawnCalls()` counts the script calls of
+   `SpawnActivePlayerVehicle` and `SpawnPlayerVehicle`, and the wraps compare it before and after
+   `wrappedMethod`. On the roof the game makes the call and gets nothing. When another mod's wrap
+   holds the summon back, to make it later or never, there is no call, and a car flown in would be
+   a second one once that mod's own arrives. Cases 2 to 4 do not watch such a summon either: its
+   later call is like any other mod's. With the hooks not attached the count is -1, and case 1 is
+   off (the log says so). When the state, the car's id and the
    car's place are all unchanged `noSpawnTime` (4 s) later, the record (`GetActivePlayerVehicle`,
    or the record summon's own) is spawned out from V as at a pad (`FlySummonToGround`, the same
    spawn) and flown in. After such a refusal later vanilla summons in the same launch do nothing
@@ -163,3 +172,43 @@ A vanilla drive (`DriveSummoning`) ends, and the game writes `Arrived`, when its
 it is blocked, it reaches its target, it is within 10 m of V, within 20 m with V standing and the
 car on screen for 5 s, or past V along the path. It has no timeout, which is why case 3 watches
 progress.
+
+## 6. Summons other mods handle
+
+A mod that makes its own summons (a timer, a block, placeholder vehicles it replaces) can tell LTBF
+to leave them alone. The call count in section 5 already keeps the fallback off a press that was
+held back, with nothing needed from that mod. What it cannot stop is LTBF taking the press first:
+the pad summon, Always Fly and `ResummonOwnCar` all do, before another mod's wrap inside LTBF's
+sees it.
+
+```swift
+@if(ModuleExists("LetThereBeFlight.SummonAPI"))
+public class MySummonHandler extends FlightSummonHandler {
+  public func IsSummonHandledElsewhere(record: TweakDBID) -> Bool {
+    return MySummons.IsMine(record);
+  }
+}
+
+// in a function under the same @if, once the player is attached; keep the handler to unregister it
+FlightSummonSystem.GetInstance(game).RegisterSummonHandler(handler);
+```
+
+- **The test** is for `LetThereBeFlight.SummonAPI` (`src/redscript_modules/summon_api.reds`, shipped
+  as `summon_api.reds`). `LetThereBeFlight` is also there in versions without the classes, where the
+  code would not compile. No import is needed, as for `FlightGuidance` (`guidance.md`).
+- **The answer** is only an answer, with no side effects: it is asked more than once for a summon. It
+  is true only for the mod's own summons, and stays true until the summon is over. One true answer
+  from any handler is enough.
+- **At the press**, first in both wraps (`LeaveSummonToOthers`): with a true answer only
+  `wrappedMethod` runs. The watch of an earlier press ends, so its case 1 cannot fly a car in over
+  the claimed one. A summon flight under way goes on.
+- **At the car**, by its record: `OnForeignCandidate` does not take over a claimed car that goes
+  `EnRoute` near a pad, and a spawn of LTBF's own does not take the summon blackboard's car for its
+  own when it is claimed.
+- **`UnregisterSummonHandler`** removes a handler. Handlers are not saved: register again after each
+  load.
+
+Handlers are registered rather than methods wrapped because the redscript compiler finds no method
+to wrap on a class another script declares (`UNRESOLVED_METHOD`, in either file order), and a method
+added to a game class can only be wrapped by scripts compiled after it. Extending a class and
+calling its functions work in any order.

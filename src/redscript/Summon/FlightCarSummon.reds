@@ -9,4 +9,7 @@ public native class FlightCarSummon extends IScriptable {
   // The Autopilot's mode and Land at Destination both on in Mod Settings: it can take a summoned vehicle and
   // put it down. Asked before a spawn.
   public native static func AutopilotLands() -> Bool;
+  // The script calls so far that asked the garage for a car, -1 when they cannot be counted. Unchanged over
+  // vanilla's summon: another mod's wrap kept it from running.
+  public native static func GarageSpawnCalls() -> Int32;
 }

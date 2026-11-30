@@ -24,8 +24,9 @@
 // The fallback (docs/design/vehicle-summon.md section 5): anywhere else, vanilla's summon runs and
 // the tick watches it. When it cannot bring the car to V, the car flies the rest of the way and
 // lands next to V on the ground (the Autopilot's own landing spot search, kept clear of V):
-//   1. no car at all: the summon was pressed (not on cooldown) and nothing came of it - the
-//      garage found no place to spawn it (a high roof); spawned here as at a pad, out from V
+//   1. no car at all: the summon was pressed (not on cooldown), the garage was asked for the car
+//      and nothing came of it - it found no place to spawn it (a high roof); spawned here as at a
+//      pad, out from V. A press another mod held back never reaches the garage: not a failure
 //   2. PathfindingFailed: the garage spawned the car but found no traffic lane to drive it on
 //   3. EnRoute, but the car has not got closer to V for stallTime
 //   4. Arrived, but far from V: the drive's target is the road nearest V, a level below V on a roof
@@ -33,6 +34,18 @@
 // Always fly (the alwaysFlySummon setting, off by default): every summon away from a pad flies in
 // and lands next to V without waiting for vanilla to fail. The car already out is taken over where
 // it is; with none out the record is spawned out from V as in case 1.
+
+// Another mod's say in LTBF's summons (docs/design/vehicle-summon.md section 6): extend this, and register an
+// instance with FlightSummonSystem.RegisterSummonHandler once the player is attached. Guard all of it with
+// @if(ModuleExists("LetThereBeFlight.SummonAPI")), which older versions of LTBF do not have.
+public abstract class FlightSummonHandler extends IScriptable {
+  // True while the summon of this record is this mod's own: LTBF leaves the press and the car alone. Only an
+  // answer, with no side effects: LTBF asks at the press and again when the car shows up, so it stays true
+  // until that summon is over.
+  public func IsSummonHandledElsewhere(record: TweakDBID) -> Bool {
+    return false;
+  }
+}
 
 public class FlightSummonTickCallback extends DelayCallback {
   public let system: wref<FlightSummonSystem>;
@@ -110,6 +123,7 @@ public class FlightSummonSystem extends ScriptableSystem {
   private let pressPending: Bool;             // a summon press whose outcome is not known yet
   private let pressAge: Float;
   private let pressRecord: TweakDBID;
+  private let pressCounted: Bool;             // the garage is known to have been asked for the car (case 1 needs it)
   private let pressState: Int32;
   private let pressID: EntityID;
   private let pressPos: Vector4;
@@ -120,6 +134,7 @@ public class FlightSummonSystem extends ScriptableSystem {
   private let watchBest: Float;               // its closest yet to V, m
   private let watchStall: Float;              // s since it last got stallProgress closer
   private let lastState: Int32;
+  private let handlers: array<ref<FlightSummonHandler>>;
 
   public static func GetInstance(game: GameInstance) -> ref<FlightSummonSystem> {
     return GameInstance.GetScriptableSystemsContainer(game).Get(n"FlightSummonSystem") as FlightSummonSystem;
@@ -202,6 +217,41 @@ public class FlightSummonSystem extends ScriptableSystem {
       return -1;
     }
     return pad;
+  }
+
+  // --- other mods' summons ---------------------------------------------------------------------------
+
+  public func RegisterSummonHandler(handler: ref<FlightSummonHandler>) -> Void {
+    if IsDefined(handler) && !ArrayContains(this.handlers, handler) {
+      ArrayPush(this.handlers, handler);
+    }
+  }
+
+  public func UnregisterSummonHandler(handler: ref<FlightSummonHandler>) -> Void {
+    ArrayRemove(this.handlers, handler);
+  }
+
+  // Whether another mod says the summon of this record is its own.
+  public func IsSummonHandledElsewhere(record: TweakDBID) -> Bool {
+    for handler in this.handlers {
+      if handler.IsSummonHandledElsewhere(record) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // The summon wraps' first check: true when another mod claims the press. The watch of V's press before it ends
+  // too, so it cannot fly a car in over the claimed one; a flight under way goes on.
+  public func LeaveSummonToOthers(record: TweakDBID) -> Bool {
+    if !this.IsSummonHandledElsewhere(record) {
+      return false;
+    }
+    this.pressPending = false;
+    this.pressed = false;
+    this.ClearWatch();
+    FlightLog.Info("[Summon] another mod handles this summon: left to it");
+    return true;
   }
 
   // --- the player's summon: the wrapped flow -----------------------------------------------------
@@ -360,19 +410,30 @@ public class FlightSummonSystem extends ScriptableSystem {
   // --- the fallback: watching vanilla's summon ------------------------------------------------------
 
   // The summon wraps, after vanilla's own call: what the summon looked like before it, so the tick
-  // can tell whether the garage did anything (case 1). Only for a press vanilla acted on (not on
-  // cooldown: the wraps make vanilla's own check).
-  public func NoteSummonPressed(record: TweakDBID, state: Int32, id: EntityID) -> Void {
+  // can tell whether the garage did anything (case 1). Only for a press vanilla acted on: not on
+  // cooldown (the wraps make vanilla's own check), and the garage asked for the car since spawnCalls
+  // was read. Another mod's wrap may have kept vanilla from running, to summon the car later or never.
+  public func NoteSummonPressed(record: TweakDBID, state: Int32, id: EntityID, spawnCalls: Int32) -> Void {
     if !this.summonFallbackEnabled || this.summoning {
       return;
     }
+    if spawnCalls < 0 {
+      // not known whether the garage was asked: case 1 stays off, the others need a car of the garage's anyway
+      FlightLog.Warn("[Summon] the garage's spawn calls cannot be counted: no car is flown in when none comes");
+    } else {
+      if FlightCarSummon.GarageSpawnCalls() == spawnCalls {
+        FlightLog.Info("[Summon] the garage was not asked for the car (another mod took the summon): not watching it");
+        return;
+      }
+    }
     this.pressPending = true;
     this.pressed = true;
-    let none: EntityID;
-    this.pressedID = none;
+    let noCar: EntityID;
+    this.pressedID = noCar;
     this.pressedAge = 0.0;
     this.pressAge = 0.0;
     this.pressRecord = record;
+    this.pressCounted = spawnCalls >= 0;
     this.pressState = state;
     this.pressID = id;
     let car = GameInstance.FindEntityByID(this.GetGameInstance(), id) as VehicleObject;
@@ -411,7 +472,7 @@ public class FlightSummonSystem extends ScriptableSystem {
         this.pressPending = false;
         this.pressed = false;
         let none: TweakDBID;
-        if this.NearPad(v) < 0 && NotEquals(this.pressRecord, none) {
+        if this.pressCounted && this.NearPad(v) < 0 && NotEquals(this.pressRecord, none) {
           FlightLog.Info("[Summon] nothing from the garage " + FloatToStringPrec(this.pressAge, 0) + " s after the summon: flying the car in");
           this.FlySummonToGround(game, this.pressRecord, "no spawn");
         }
@@ -574,6 +635,11 @@ public class FlightSummonSystem extends ScriptableSystem {
     if pad < 0 {
       return false;
     }
+    // whose summon it is takes the car's record: not before the car is there
+    let car = GameInstance.FindEntityByID(this.GetGameInstance(), this.SummonedID()) as VehicleObject;
+    if !IsDefined(car) || this.IsSummonHandledElsewhere(car.GetRecordID()) {
+      return false;
+    }
     this.summoning = true;
     this.engaged = false;
     this.vehicleID = this.SummonedID();
@@ -689,7 +755,7 @@ public class FlightSummonSystem extends ScriptableSystem {
     let id = this.SummonedID();
     if EntityID.IsDefined(id) {
       let found = GameInstance.FindEntityByID(game, id) as VehicleObject;
-      if IsDefined(found) && this.IsFlyableVehicle(found) {
+      if IsDefined(found) && this.IsFlyableVehicle(found) && !this.IsSummonHandledElsewhere(found.GetRecordID()) {
         return found;
       }
     }
@@ -1058,6 +1124,10 @@ public func SummonActiveVehicle(force: Bool) -> Void {
   let game = this.m_Player.GetGame();
   let system = FlightSummonSystem.GetInstance(game);
   let current = GameInstance.GetVehicleSystem(game).GetActivePlayerVehicle(this.GetActiveVehicleType());
+  if IsDefined(system) && system.LeaveSummonToOthers(current.recordID) {
+    wrappedMethod(force);
+    return;
+  }
   if IsDefined(system) && system.ResummonOwnCar(game, current.recordID) {
     this.LTBF_SummonPerformed();
     return;
@@ -1086,10 +1156,11 @@ public func SummonActiveVehicle(force: Bool) -> Void {
     state = system.State();
     id = system.SummonedID();
   }
+  let spawnCalls = FlightCarSummon.GarageSpawnCalls();
   wrappedMethod(force);
   if IsDefined(system) && summons {
     let active = GameInstance.GetVehicleSystem(game).GetActivePlayerVehicle(this.GetActiveVehicleType());
-    system.NoteSummonPressed(active.recordID, state, id);
+    system.NoteSummonPressed(active.recordID, state, id, spawnCalls);
   }
 }
 
@@ -1101,6 +1172,10 @@ public func SummonActiveVehicle(force: Bool) -> Void {
 public func SummonVehicle(force: Bool, type: gamedataVehicleType, vehicle: TweakDBID, spawnOnlyOnValidRoad: Bool) -> Void {
   let game = this.m_Player.GetGame();
   let system = FlightSummonSystem.GetInstance(game);
+  if IsDefined(system) && system.LeaveSummonToOthers(vehicle) {
+    wrappedMethod(force, type, vehicle, spawnOnlyOnValidRoad);
+    return;
+  }
   if IsDefined(system) && TDBID.IsValid(vehicle) && system.ResummonOwnCar(game, vehicle) {
     this.LTBF_SummonPerformed();
     return;
@@ -1122,8 +1197,9 @@ public func SummonVehicle(force: Bool, type: gamedataVehicleType, vehicle: Tweak
     state = system.State();
     id = system.SummonedID();
   }
+  let spawnCalls = FlightCarSummon.GarageSpawnCalls();
   wrappedMethod(force, type, vehicle, spawnOnlyOnValidRoad);
   if IsDefined(system) && summons {
-    system.NoteSummonPressed(vehicle, state, id);
+    system.NoteSummonPressed(vehicle, state, id, spawnCalls);
   }
 }
