@@ -108,6 +108,8 @@ public class FlightSummonSystem extends ScriptableSystem {
   public let arrivedLevel: Float = 6.0;       // m of height between V and an arrived car: another level (case 4)
   public let pressWatchTime: Float = 60.0;    // s the car of V's press is watched once the press has an answer (not counting EnRoute)
   public let arrivedFar: Float = 80.0;        // m (2D) from V an arrived car is too far (vanilla stops 40 m off on a street)
+  public let lostDepth: Float = 250.0;        // m under z 0, a car below fell through the map (its lowest place is -200 m)
+  public let fallSpeed: Float = 10.0;         // m/s down, a car is falling (a drop of 5 m)
   public let groundKeepClear: Float = 4.0;    // m (2D) from V a landing car's centre stays (a car is 2.5 m half-long)
 
   // the flight this system owns (empty between summons); public for tests (ltbf_bridge.reds)
@@ -136,6 +138,8 @@ public class FlightSummonSystem extends ScriptableSystem {
   private let pressState: Int32;
   private let pressID: EntityID;
   private let pressPos: Vector4;
+  private let pressFalling: Bool;             // the summoned car was falling when pressPos was read
+  private let pressSpeed: Float;              // and its speed then, m/s
   private let pressed: Bool;                  // V's own press is being watched: cases 2 to 4 are for it only
   private let pressedID: EntityID;            // the car the garage answered that press with
   private let pressedAge: Float;              // s since that answer, not counting EnRoute
@@ -382,13 +386,13 @@ public class FlightSummonSystem extends ScriptableSystem {
     return true;
   }
 
-  // This system's last spawn of the record, when it is still in the world and not wrecked.
+  // This system's last spawn of the record, when it is still in the world, not wrecked and not lost under it.
   private func OwnCarOut(game: GameInstance, aRecord: TweakDBID) -> ref<VehicleObject> {
     if !EntityID.IsDefined(this.lastSpawnID) {
       return null;
     }
     let car = GameInstance.FindEntityByID(game, this.lastSpawnID) as VehicleObject;
-    if !IsDefined(car) || car.GetRecordID() != aRecord || car.IsDestroyed() {
+    if !IsDefined(car) || car.GetRecordID() != aRecord || car.IsDestroyed() || this.IsLost(car) {
       return null;
     }
     return car;
@@ -412,7 +416,7 @@ public class FlightSummonSystem extends ScriptableSystem {
       return false;
     }
     let car = GameInstance.FindEntityByID(game, this.SummonedID()) as VehicleObject;
-    if IsDefined(car) && car.GetRecordID() == aRecord {
+    if IsDefined(car) && car.GetRecordID() == aRecord && !this.IsLost(car) {
       if !this.IsFlyableVehicle(car) || this.CloseEnough(car, player.GetWorldPosition()) {
         return false;
       }
@@ -470,6 +474,39 @@ public class FlightSummonSystem extends ScriptableSystem {
     this.pressID = id;
     let car = GameInstance.FindEntityByID(this.GetGameInstance(), id) as VehicleObject;
     this.pressPos = IsDefined(car) ? car.GetWorldPosition() : new Vector4(0.0, 0.0, 0.0, 0.0);
+    this.pressFalling = IsDefined(car) && this.IsFalling(car);
+    this.pressSpeed = IsDefined(car) ? Vector4.Length(car.GetLinearVelocity()) : 0.0;
+  }
+
+  // Whether the garage put the summoned car somewhere else since the press. A car falling by itself (one whose
+  // flight ended in the air, through the map where the ground has not streamed in) moves too: while it falls it
+  // is followed, and after that only a move too far for the fall counts.
+  private func GarageMovedCar(car: ref<VehicleObject>) -> Bool {
+    let p = car.GetWorldPosition();
+    let reach = 5.0;
+    if this.pressFalling {
+      reach += this.pressSpeed * this.tickInterval + 0.5 * 9.81 * this.tickInterval * this.tickInterval;
+    }
+    if Vector4.Distance(p, this.pressPos) > reach && (this.pressFalling || !this.IsFalling(car)) {
+      return true;
+    }
+    if this.pressFalling || this.IsFalling(car) {
+      this.pressPos = p;
+      this.pressFalling = this.IsFalling(car);
+      this.pressSpeed = Vector4.Length(car.GetLinearVelocity());
+    }
+    return false;
+  }
+
+  private func IsFalling(car: ref<VehicleObject>) -> Bool {
+    let v = car.GetLinearVelocity();
+    return v.Z < -this.fallSpeed;
+  }
+
+  // Fallen through the map: it never comes back, and nothing can fly it out.
+  private func IsLost(car: ref<VehicleObject>) -> Bool {
+    let p = car.GetWorldPosition();
+    return p.Z < -this.lostDepth;
   }
 
   // The summon blackboard and the summoned car against V, every tick between flights.
@@ -493,7 +530,7 @@ public class FlightSummonSystem extends ScriptableSystem {
 
     if this.pressPending {
       this.pressAge += this.tickInterval;
-      let moved = IsDefined(car) && Vector4.Distance(car.GetWorldPosition(), this.pressPos) > 5.0;
+      let moved = IsDefined(car) && this.GarageMovedCar(car);
       if state != this.pressState || NotEquals(id, this.pressID) || moved {
         // the garage answered: a new car, a new state, or the same car put somewhere else
         this.pressPending = false;
@@ -832,7 +869,7 @@ public class FlightSummonSystem extends ScriptableSystem {
   }
 
   private func IsFlyableVehicle(v: wref<VehicleObject>) -> Bool {
-    return !v.IsDestroyed() && IsDefined(v.GetFlightComponent()) && !v.GetFlightComponent().active
+    return !v.IsDestroyed() && !this.IsLost(v) && IsDefined(v.GetFlightComponent()) && !v.GetFlightComponent().active
       && v.GetFlightComponent().GetAutopilotModeIndex() >= 0;
   }
 

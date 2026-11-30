@@ -111,7 +111,8 @@ A second summon of a car this system spawned (at a pad or in the fallback's case
 through `RequestNewVehicle`, so vanilla's summon would bring a second one, and the pad and no-spawn
 paths would spawn another. The car is left where it is when it is next to V or on V's pad, else
 flown in again from where it is; a press during a flight is dropped. The spawn paths also refuse
-to spawn while that car is out.
+to spawn while that car is out. A car that fell through the map (`lostDepth`, under -250 m: the nav
+map ends at -200 m) is not out: the next summon brings a new one.
 
 The keys are in `let_there_be_flight.en-us.json.json` (en-us only). The summon reuses vanilla's
 notification widget, which reads the same blackboard state.
@@ -135,7 +136,9 @@ flies to the pad instead. The four cases, each from what the game does:
    holds the summon back, to make it later or never, there is no call, and a car flown in would be
    a second one once that mod's own arrives. Cases 2 to 4 do not watch such a summon either: its
    later call is like any other mod's. With the hooks not attached the count is -1, and case 1 is
-   off (the log says so). When the state, the car's id and the
+   off (the log says so). A car's place only counts as changed when the garage changed it
+   (`GarageMovedCar`): a summoned car that is falling, its flight ended in the air, is followed
+   instead, and after that only a move farther than the fall could take it counts. When the state, the car's id and the
    car's place are all unchanged `noSpawnTime` (4 s) later, the record (`GetActivePlayerVehicle`,
    or the record summon's own) is spawned out from V as at a pad (`FlySummonToGround`, the same
    spawn) and flown in. After such a refusal later vanilla summons in the same launch do nothing
