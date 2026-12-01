@@ -1,10 +1,10 @@
 """Fail when something other mods' scripts use is gone or changed: one missing name stops every script from compiling,
 in every mod. Run by ctest (CMakeLists.txt), so by CI too.
 
-  python tools/maintenance/check_api.py            # the declarations, and the example; needs nothing of the game's
+  python tools/maintenance/check_api.py            # the declarations, the example and the guide; needs nothing of the game's
   python tools/maintenance/check_api.py --list     # print the [api] lines as the source has them now
   python tools/maintenance/check_api.py --compile --cli <redscript-cli> --bundle <game>/r6/cache/final.redscripts
-                                                   # also compile the example, with LTBF and without
+                                                   # also compile the example and the recipes, with LTBF and without
 
 script_api.txt, beside this script, has the declarations:
 
@@ -13,7 +13,9 @@ script_api.txt, beside this script, has the declarations:
   [used]  other names published mods use, though they are not in the API
 
 Names, parameters (their names too), results and enum values are compared, not what a function does.
-examples/flight_api_example.reds has to use every FlightAPI function and every call of the classes mods extend, with all of it under @if.
+examples/flight_api_example.reds has to use every function and every call of the API, and docs/modding.md, the guide, has
+to name all of it in its reference. All of the example's code, and of the guide's swift blocks (its recipes), has to be
+under @if.
 """
 import argparse
 import pathlib
@@ -24,10 +26,12 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 EXAMPLE = "examples/flight_api_example.reds"
+GUIDE = "docs/modding.md"
 GUARD = '@if(ModuleExists("LetThereBeFlight.API"))'
+GUARDS = (GUARD, GUARD.replace("(Mod", "(!Mod"))   # the second for what a mod has in its place without LTBF
 EXTENDED = ("FlightListener", "FlightPermission", "FlightSummonHandler")
 # the classes that are API as a whole; only some of VehicleFlightDef's fields are, so those are just listed
-API = ("FlightAPI", "FlightEndReason", "FlightGuidance") + EXTENDED
+API = ("FlightAPI", "FlightEndReason") + EXTENDED
 MODULES = {"src/redscript/Module.reds.in": "LetThereBeFlight", "src/redscript_modules/api.reds": "LetThereBeFlight.API"}
 
 
@@ -125,6 +129,21 @@ def read_list(path):
     return lists
 
 
+def recipes(guide):
+    """(line, code) of each swift block in the guide."""
+    return [(guide.count("\n", 0, m.start()) + 2, m.group(1)) for m in re.finditer(r"^```swift\n(.*?)^```$", guide, re.M | re.S)]
+
+
+def unguarded(text, name, first=1):
+    errors, previous = [], ""
+    for n, line in enumerate(text.splitlines(), first):
+        if re.match(r"(?:public|private|protected|abstract|final|native|static|class|enum|func)\b|@(?!if\b)", line) and previous not in GUARDS:
+            errors.append(f"{name}:{n}: not under {GUARD}")
+        if line.strip():
+            previous = line.strip()
+    return errors
+
+
 def check_example(text, source):
     """What the example leaves out, and code of it that is under no @if."""
     errors, code = [], clean(text)
@@ -138,31 +157,51 @@ def check_example(text, source):
             m = re.match(rf"{name}\.(\w+)\(", line)
             if m and not (body and re.search(rf"\bfunc {m.group(1)}\(", body.group())):
                 errors.append(f"{EXAMPLE} has no {name} with {m.group(1)}")
-    previous = ""
-    for n, line in enumerate(text.splitlines(), 1):
-        if re.match(r"(?:public|private|protected|abstract|final|native|static|class|enum|func)\b|@(?!if\b)", line) and previous != GUARD:
-            errors.append(f"{EXAMPLE}:{n}: not under {GUARD}")
-        if line.strip():
-            previous = line.strip()
+    return errors + unguarded(text, EXAMPLE)
+
+
+def check_guide(guide, api):
+    """What of the API the guide's reference does not name, and code of its recipes that is under no @if."""
+    errors = []
+    reference = re.search(r"^## Reference$(.*?)^## ", guide, re.M | re.S)
+    sections = re.split(r"^### ", reference.group(1), flags=re.M) if reference else []
+    for line in api:
+        m = re.match(r"(\w+)\.(?:static |let )?(\w+)", line)
+        # in a section that names its class too
+        if m and m.group(1) != "AllBlackboardDefinitions":
+            owner = "VehicleFlight" if m.group(1) == "VehicleFlightDef" else m.group(1)
+            if not any(re.search(rf"\b{owner}\b", s) and re.search(rf"\b{m.group(2)}\b", s) for s in sections):
+                errors.append(f"{GUIDE}: its reference does not have {m.group(1)}.{m.group(2)}")
+    blocks = recipes(guide)
+    if not blocks:
+        errors.append(f"{GUIDE} has no recipes")
+    for first, code in blocks:
+        errors += unguarded(code, GUIDE, first)
     return errors
 
 
-def compile_example(root, cli, bundle):
-    """The example with LTBF and without it. A wrong call has to fail with LTBF, or the @if was never true."""
+def compile_all(root, cli, bundle, blocks):
+    """The example and the recipes together, with LTBF and without, and each recipe alone with LTBF. A wrong call has to
+    fail with LTBF, or the @if was never true."""
     errors = []
     with tempfile.TemporaryDirectory() as tmp:
-        good, bad = pathlib.Path(tmp, "good"), pathlib.Path(tmp, "bad")
+        def folder(name, files):
+            path = pathlib.Path(tmp, name)
+            path.mkdir()
+            for file, body in files.items():
+                (path / file).write_text(body, encoding="utf-8")
+            return path
+
         text = (root / EXAMPLE).read_text(encoding="utf-8")
-        for folder, body in ((good, text), (bad, text.replace("FlightAPI.IsLocked(", "FlightAPI.NotThere("))):
-            folder.mkdir()
-            (folder / "example.reds").write_text(body, encoding="utf-8")
-        module = pathlib.Path(tmp, "module")
-        module.mkdir()
-        (module / "module.reds").write_text("module LetThereBeFlight\n", encoding="utf-8")
+        code = {f"modding_md_line_{first}.reds": body for first, body in blocks}
+        good = folder("good", {"example.reds": text, **code})
+        bad = folder("bad", {"example.reds": text.replace("FlightAPI.IsLocked(", "FlightAPI.NotThere(")})
+        module = folder("module", {"module.reds": "module LetThereBeFlight\n"})
         ltbf = [root / "src/redscript", root / "src/redscript_modules", module]
-        for name, sources, compiles in (("without LTBF", [good], True), ("with LTBF", [good] + ltbf, True),
-                                        ("with LTBF, a wrong call", [bad] + ltbf, False),
-                                        ("without LTBF, a wrong call", [bad], True)):
+        cases = [("all without LTBF", [good], True), ("all with LTBF", [good] + ltbf, True),
+                 ("a wrong call with LTBF", [bad] + ltbf, False), ("a wrong call without LTBF", [bad], True)]
+        cases += [(f"{name} alone with LTBF", [folder(name[:-5], {name: body})] + ltbf, True) for name, body in code.items()]
+        for name, sources, compiles in cases:
             args = [str(cli), "lint", "-b", str(bundle)]
             for s in sources:
                 args += ["-s", str(s)]
@@ -172,7 +211,7 @@ def compile_example(root, cli, bundle):
             ok = "Lint successful" in said and "ERROR" not in said
             print(f"compiled {name}: {'yes' if ok else 'no'}{'' if ok == compiles else ' (WRONG)'}")
             if ok != compiles:
-                errors.append(f"the example {name} {'compiles' if ok else 'does not compile'}:\n"
+                errors.append(f"{name}: {'compiles' if ok else 'does not compile'}:\n"
                               + "\n".join(line for line in said.splitlines() if "WARN" not in line)[-1500:])
     return errors
 
@@ -207,10 +246,12 @@ def main():
     listed = set(lists["api"])
     errors += [f"not in script_api.txt's [api]: {line}" for line in api if line not in listed]
     errors += check_example((root / EXAMPLE).read_text(encoding="utf-8"), source)
+    guide = (root / GUIDE).read_text(encoding="utf-8")
+    errors += check_guide(guide, lists["api"])
     if args.compile:
-        if not (args.cli and args.cli.exists() and args.bundle and args.bundle.exists()):
+        if not (args.cli and args.cli.is_file() and args.bundle and args.bundle.is_file()):
             raise SystemExit("--compile needs --cli and --bundle, and both files")
-        errors += compile_example(root, args.cli, args.bundle)
+        errors += compile_all(root, args.cli, args.bundle, recipes(guide))
 
     for e in errors:
         print(e)

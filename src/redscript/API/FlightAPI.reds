@@ -1,4 +1,4 @@
-// The script API for other mods (docs/design/mod-api.md). Guard all use of it with
+// The script API for other mods (docs/modding.md). Guard all use of it with
 // @if(ModuleExists("LetThereBeFlight.API")). What has been released stays as it is. An addition says which LTBF
 // version it came with ("since").
 public abstract class FlightAPI {
@@ -112,5 +112,34 @@ public abstract class FlightAPI {
     if IsDefined(system) {
       system.UnregisterSummonHandler(handler);
     }
+  }
+
+  // The flight route to what is tracked, while V's vehicle flies, for a mod that draws it: the Autopilot's own while
+  // it is engaged, else one planned for flying by hand.
+
+  // There is one: flying, something tracked, and a route planned to it.
+  public static func HasRoute() -> Bool {
+    return FlightGuidance.HasRoute();
+  }
+
+  // It is the Autopilot's own (it is engaged); false when planned for flying by hand, or none.
+  public static func IsAutopilotRoute() -> Bool {
+    return FlightGuidance.IsAutopilotRoute();
+  }
+
+  // Its world points (W 1), about 5 m apart, from the one on the line nearest the vehicle to the destination; empty
+  // when HasRoute is false.
+  public static func GetRoute() -> array<Vector4> {
+    return FlightGuidance.GetRoute();
+  }
+
+  // Changes whenever the route is replaced, not as the vehicle moves along it.
+  public static func GetRouteRevision() -> Int32 {
+    return FlightGuidance.GetRouteRevision();
+  }
+
+  // m from the vehicle to the route; 0 without one.
+  public static func GetDistanceToRoute() -> Float {
+    return FlightGuidance.GetDistanceToRoute();
   }
 }

@@ -1,4 +1,4 @@
-// Other mods told of flights (docs/design/mod-api.md): FlightAPI.RegisterListener.
+// Other mods told of flights (docs/modding.md): FlightAPI.RegisterListener.
 
 // Why a flight ended. Summon: the summon's own end, landed or given up (FlightSummonHandler says which).
 enum FlightEndReason {

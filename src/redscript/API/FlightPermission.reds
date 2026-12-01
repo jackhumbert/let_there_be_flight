@@ -1,4 +1,4 @@
-// Other mods' say in which cars may start a flight (docs/design/mod-api.md): FlightAPI.RegisterPermission.
+// Other mods' say in which cars may start a flight (docs/modding.md): FlightAPI.RegisterPermission.
 // Extend this, and register an instance once the player is attached (again after each load). It can only refuse:
 // true never allows a car that Flight Availability, a flight flag or its configuration refuses.
 public abstract class FlightPermission extends IScriptable {

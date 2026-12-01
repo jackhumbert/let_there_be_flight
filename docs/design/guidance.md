@@ -40,22 +40,10 @@ within its free gap, so not always on the ground.
 
 ## The API
 
-`FlightGuidance`, static, safe from any thread (a snapshot made once a frame by `FlightSystem` after
-the components update, behind a mutex):
-
-| Function | Returns |
-|---|---|
-| `IsFlying()` | the player's vehicle is in flight (not only mounted) |
-| `HasRoute()` | flying, something tracked, and a route to it |
-| `IsAutopilotRoute()` | the route is the engaged Autopilot's |
-| `GetRoute()` | `array<Vector4>`, world metres, W 1, car end first; empty without a route |
-| `GetRouteRevision()` | changes when the route is replaced, not as the car moves along it |
-| `GetDistanceToRoute()` | metres from the car to the route |
-
-Another mod tests for LTBF in redscript with `@if(ModuleExists("LetThereBeFlight"))` on the code that
-calls `FlightGuidance`, so it still compiles without LTBF. No import is needed: `FlightGuidance` is in
-`packed.reds`, outside any module; `module.reds` declares the `LetThereBeFlight` module the test looks for. A RED4ext plugin looks for the class with `CRTTISystem::GetClass("FlightGuidance")` and calls
-its static functions through RTTI.
+Other mods' scripts get the route from `FlightAPI` (`docs/modding.md`), whose route functions call `FlightGuidance`.
+In-World Navigation, a RED4ext plugin, finds `FlightGuidance` with `CRTTISystem::GetClass("FlightGuidance")` and calls
+its static functions, so they stay as they are (`mod-api.md`). They are safe from any thread: they answer from a
+snapshot made once a frame by `FlightSystem` after the components update, behind a mutex.
 
 The tracked destination is read four times a second (a script call into vanilla's autodrive system);
 the route is copied for script every frame.

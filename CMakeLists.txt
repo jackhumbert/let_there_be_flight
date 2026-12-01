@@ -417,7 +417,8 @@ add_test(NAME ltbf_tests COMMAND ltbf_tests)
 # every vanilla car and bike's rig has the bones and wheel slots its thrusters need (tools/flightsim/thruster_slots.py)
 find_package(Python3 COMPONENTS Interpreter)
 add_test(NAME thruster_slots COMMAND ${Python3_EXECUTABLE} -I "${CMAKE_CURRENT_SOURCE_DIR}/tools/flightsim/thruster_slots.py")
-# What other mods' scripts use is still there. The example is also compiled where the game's scripts are (not in CI).
+# What other mods' scripts use is still there. The example and the guide's recipes are also compiled where the game's
+# scripts are (not in CI).
 set(_CHECK_API "${CMAKE_CURRENT_SOURCE_DIR}/tools/maintenance/check_api.py")
 if(REDSCRIPT_CLI_EXE AND EXISTS "${CYBERPUNK_2077_REDSCRIPT_BACKUP}")
   add_test(NAME script_api COMMAND ${Python3_EXECUTABLE} "${_CHECK_API}" --compile --cli "${REDSCRIPT_CLI_EXE}" --bundle "${CYBERPUNK_2077_REDSCRIPT_BACKUP}")

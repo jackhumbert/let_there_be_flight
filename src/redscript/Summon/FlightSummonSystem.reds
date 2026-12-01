@@ -35,7 +35,7 @@
 // and lands next to V without waiting for vanilla to fail. The car already out is taken over where
 // it is; with none out the record is spawned out from V as in case 1.
 
-// Another mod's say in LTBF's summons (docs/design/vehicle-summon.md section 6): extend this, and register an
+// Another mod's say in LTBF's summons (docs/modding.md): extend this, and register an
 // instance with FlightAPI.RegisterSummonHandler once the player is attached. Guard all of it with
 // @if(ModuleExists("LetThereBeFlight.API")), which older versions of LTBF do not have.
 public abstract class FlightSummonHandler extends IScriptable {

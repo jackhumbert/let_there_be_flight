@@ -194,47 +194,18 @@ held back, with nothing needed from that mod. What it cannot stop is LTBF taking
 the pad summon, Always Fly and `ResummonOwnCar` all do, before another mod's wrap inside LTBF's
 sees it.
 
-```swift
-@if(ModuleExists("LetThereBeFlight.API"))
-public class MySummonHandler extends FlightSummonHandler {
-  public func IsSummonHandledElsewhere(record: TweakDBID) -> Bool {
-    return MySummons.IsMine(record);
-  }
-}
+It registers a `FlightSummonHandler`. `docs/modding.md` has its calls and their rules; this is what LTBF does with it:
 
-// in a function under the same @if, once the player is attached; keep the handler to unregister it
-FlightAPI.RegisterSummonHandler(handler);
-```
-
-- **The test** is for `LetThereBeFlight.API`, part of LTBF's script API (`mod-api.md`).
-- **The answer** is only an answer, with no side effects: it is asked more than once for a summon. It
-  is true only for the mod's own summons, and stays true until the summon is over. One true answer
-  from any handler is enough.
 - **At the press**, first in both wraps (`LeaveSummonToOthers`): with a true answer only
   `wrappedMethod` runs. The watch of an earlier press ends, so its case 1 cannot fly a car in over
   the claimed one. A summon flight under way goes on.
 - **At the car**, by its record: `OnForeignCandidate` does not take over a claimed car that goes
   `EnRoute` near a pad. A spawn of LTBF's own never takes the summon blackboard's car, claimed or
   not: until the new car is in the world, that is the one summoned before (`FindSpawnedVehicle`).
-- **Updates**, for a mod that shows or times a summon. All do nothing by default, so a handler has only the
-  ones it needs:
-  - `OnSummonTaken(record, toPad)`: LTBF flies this summon, to a landing pad or (`toPad` false) next to V.
-    For the pad summon, Always Fly and a re-summon it comes during the press, also when the press never
-    reaches the other mod's wrap. For the fallback and a car taken over near a pad it comes when they start.
-  - `OnSummonFlying(vehicle, toPad)`: the Autopilot is on in the car.
-  - `OnSummonEnded(record, landed)`: it is over. `landed` is true only for a landing that completed, and
-    false when no car came, there was no room or no route, flight was switched off, the car was destroyed or
-    it was left hovering. It can come without `OnSummonFlying`. This system has let go of the summon by
-    then: all ends go through `Reset`.
+- **Updates:** `OnSummonTaken` comes during the press for the pad summon, Always Fly and a re-summon, also when the
+  press never reaches the other mod's wrap. For the fallback and a car taken over near a pad it comes when they
+  start. By `OnSummonEnded` this system has let go of the summon: all ends go through `Reset`. They say what
+  LTBF does, not what it would do: a prediction would have to know the cooldown, the room to spawn and the
+  fallback's later cases.
 
-  Each comes once for a summon, in that order. A summon left to vanilla or to another mod has none, nor
-  does a press answered by a car that is already next to V or flying in. A session that ends mid-flight
-  has no end. Do not summon from an update. They say what LTBF does, not what it would do: a prediction
-  would have to know the cooldown, the room to spawn and the fallback's later cases.
-- **`FlightAPI.UnregisterSummonHandler`** removes a handler. Handlers are not saved: register again after each
-  load.
-
-Handlers are registered rather than methods wrapped because the redscript compiler finds no method
-to wrap on a class another script declares (`UNRESOLVED_METHOD`, in either file order), and a method
-added to a game class can only be wrapped by scripts compiled after it. Extending a class and
-calling its functions work in any order.
+`mod-api.md` has why handlers are registered and not wrapped.

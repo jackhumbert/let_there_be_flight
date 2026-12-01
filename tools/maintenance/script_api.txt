@@ -18,6 +18,11 @@ FlightAPI.static RemoveLock(id: CName) -> Void
 FlightAPI.static IsLocked() -> Bool
 FlightAPI.static RegisterSummonHandler(handler: ref<FlightSummonHandler>) -> Void
 FlightAPI.static UnregisterSummonHandler(handler: ref<FlightSummonHandler>) -> Void
+FlightAPI.static HasRoute() -> Bool
+FlightAPI.static IsAutopilotRoute() -> Bool
+FlightAPI.static GetRoute() -> array<Vector4>
+FlightAPI.static GetRouteRevision() -> Int32
+FlightAPI.static GetDistanceToRoute() -> Float
 enum FlightEndReason
 FlightEndReason.Other = 0
 FlightEndReason.Player = 1
@@ -32,13 +37,6 @@ FlightListener.OnFlightEnded(vehicle: wref<VehicleObject>, reason: FlightEndReas
 FlightListener.OnFlightModeChanged(vehicle: wref<VehicleObject>, mode: String) -> Void
 class FlightPermission extends IScriptable
 FlightPermission.CanFly(record: TweakDBID, vehicle: wref<VehicleObject>) -> Bool
-class FlightGuidance extends IScriptable
-FlightGuidance.static IsFlying() -> Bool
-FlightGuidance.static HasRoute() -> Bool
-FlightGuidance.static IsAutopilotRoute() -> Bool
-FlightGuidance.static GetRoute() -> array<Vector4>
-FlightGuidance.static GetRouteRevision() -> Int32
-FlightGuidance.static GetDistanceToRoute() -> Float
 class FlightSummonHandler extends IScriptable
 FlightSummonHandler.IsSummonHandledElsewhere(record: TweakDBID) -> Bool
 FlightSummonHandler.OnSummonTaken(record: TweakDBID, toPad: Bool) -> Void
@@ -53,6 +51,15 @@ VehicleFlightDef.let Roll: BlackboardID_Float
 
 [used]
 # Read from the mods' own scripts (Nexus ids). A name stays listed while a published mod may still use it.
+
+# In-World Navigation (4583), by the class's name from its plugin, and public since 0.4.6: the flight route
+class FlightGuidance extends IScriptable
+FlightGuidance.static IsFlying() -> Bool
+FlightGuidance.static HasRoute() -> Bool
+FlightGuidance.static IsAutopilotRoute() -> Bool
+FlightGuidance.static GetRoute() -> array<Vector4>
+FlightGuidance.static GetRouteRevision() -> Int32
+FlightGuidance.static GetDistanceToRoute() -> Float
 
 # Drive an Aerial Vehicle (13842): whether flight is on, and the thrusters to hide
 global.fs() -> ref<FlightSystem>

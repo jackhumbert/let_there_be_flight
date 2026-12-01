@@ -1,7 +1,8 @@
-// The flight route shown to the player, for other mods to draw (src/red4ext/Navigation/FlightGuidance.hpp,
+// The flight route shown to the player, behind FlightAPI's route functions (src/red4ext/Navigation/FlightGuidance.hpp,
 // docs/design/guidance.md). While the player's vehicle flies with something tracked: the Autopilot's own
-// route while it is engaged, else a route planned for flying by hand. Another mod can test for LTBF with
-// @if(ModuleExists("LetThereBeFlight")) around the code that calls this.
+// route while it is engaged, else a route planned for flying by hand. Scripts get it through
+// FlightAPI (docs/modding.md). Released in 0.4.6, and In-World Navigation finds this class by its name, so its
+// functions stay.
 public native class FlightGuidance extends IScriptable {
   // the player's vehicle is flying (flight on, not only mounted)
   public native static func IsFlying() -> Bool;

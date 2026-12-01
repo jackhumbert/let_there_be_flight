@@ -95,11 +95,26 @@ Known interactions with other mods, checked against the mod sources where they a
 - Blade Runner Spinner (Nexus Mods 7916): LTBF ships its flight configuration (flames under the hull's thrusters, no thruster meshes added), picked by the vehicle's appearance name. Other vehicles can get the same through a `FlightConfiguration_<appearance name>` class extending `IFlightConfiguration`; see `src/redscript/Flight/Configuration/BladeRunnerSpinnerFlightConfiguration.reds`.
 - Project E3 HUD: reported layout overlap with the flight HUD. Not verified; turn off the flight UI in Mod Settings if the two collide.
 - Night City Alive, Night City Allies, Car Modification Shop, Vehicle Navigation System, Enhanced Vehicle System, Need More Smoke FX: no public source to check and no specific conflicting function named in reports. Not verified either way.
-- For modders: LTBF has a script API. Other mods can read a car's flight, be told when one starts or ends and why, refuse or lock flight, and handle their own summons. See `docs/design/mod-api.md` and the example mod, `examples/flight_api_example.reds`.
-- Navigation mods: LTBF publishes the route to the tracked destination while you fly, so a mod that draws the GPS path (on the minimap or in the world) can draw the flight route instead. The script API is `FlightGuidance` (`IsFlying`, `HasRoute`, `GetRoute`, `GetRouteRevision`); see `docs/design/guidance.md`. Guard the calls with `@if(ModuleExists("LetThereBeFlight"))` so the mod still works without LTBF.
-- Mods that delay or block vehicle summons: LTBF does not fly a car in for a summon another mod held back before the game asked for the car. A mod that handles its own summons can also keep LTBF's landing pad, Always Fly and repeat summons off them by registering a `FlightSummonHandler` (`FlightAPI.RegisterSummonHandler`), which is also told when LTBF takes a summon, flies it and is done with it (`docs/design/mod-api.md` and `docs/design/vehicle-summon.md`, section 6; test for it with `@if(ModuleExists("LetThereBeFlight.API"))`).
+- Navigation mods: LTBF publishes the route to the tracked destination while you fly, so a mod that draws the GPS path (on the minimap or in the world) can draw the flight route instead. See [For mod authors](#for-mod-authors).
+- Mods that delay or block vehicle summons: LTBF does not fly a car in for a summon another mod held back before the game asked for the car. A mod that handles its own summons can also keep LTBF's landing pad, Always Fly and repeat summons off them. See [For mod authors](#for-mod-authors).
 
 LTBF replaces these base game methods, so any other mod that also replaces one of them will fail to compile: `VehicleComponent.OnVehicleWaterEvent`, `VehicleObject.SendQuickhackCommands`, and `OnVehicleStateChanged` on `VehicleCombatContextDecisions`, `VehicleDriverCombatContextDecisions` and `VehicleDriverContextDecisions`.
+
+## For mod authors
+
+LTBF has a script API for other mods (not in a release yet). With it, your mod can:
+
+- react when a flight starts, ends (and why) or changes mode
+- keep some vehicles from flying, or lock flight for a while
+- read a vehicle's flight mode, speed and heading
+- make its own summons without LTBF taking them, or follow the ones LTBF flies
+- draw the flight route on the minimap or in the world
+
+Your mod still works without LTBF, and what has been released in the API stays as it is in later versions.
+
+- **[The guide](https://github.com/jackhumbert/let_there_be_flight/blob/main/docs/modding.md)**: a quick start to copy, short recipes, and every function and call.
+- **[An example mod](https://github.com/jackhumbert/let_there_be_flight/blob/main/examples/flight_api_example.reds)** that uses all of it.
+- To change how a vehicle flies, see [Per-vehicle configuration classes](#per-vehicle-configuration-classes).
 
 ## Troubleshooting
 
