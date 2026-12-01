@@ -356,7 +356,7 @@ public native class FlightComponent extends GameComponent {
     // FindGround runs four synchronous raycasts; only pay for them when auto activation
     // (off by default) can actually use the result. IsFlightAvailable() keeps auto
     // activation on the same Flight Availability gate as the toggle and the input hint.
-    if FlightSettings.GetInstance().autoActivationEnabled && evt.character.IsPlayer() && evt.isMounting && IsDefined(wheeled) && this.GetVehicle().IsFlightAvailable() {
+    if FlightSettings.GetInstance().autoActivationEnabled && evt.character.IsPlayer() && evt.isMounting && IsDefined(wheeled) && this.GetVehicle().IsFlightAvailable() && !FlightAPI.IsLocked() {
       if !this.FindGround(normal) || this.distance > FlightSettings.GetInstance().autoActivationHeight {
         this.Activate(true);
       }

@@ -55,6 +55,9 @@ public class FlightAPISystem extends ScriptableSystem {
   private let notices: array<ref<FlightNotice>>;   // not delivered yet, in order
   private let delivering: Bool;
   private let scheduled: Bool;                     // DeliverWaiting is on its way
+  private let permissions: array<ref<FlightPermission>>;
+  private let asking: Bool;                        // a permission is answering
+  private let locks: array<CName>;
 
   public static func GetInstance(game: GameInstance) -> ref<FlightAPISystem> {
     return GameInstance.GetScriptableSystemsContainer(game).Get(n"FlightAPISystem") as FlightAPISystem;
@@ -68,6 +71,66 @@ public class FlightAPISystem extends ScriptableSystem {
 
   public func UnregisterListener(listener: ref<FlightListener>) -> Void {
     ArrayRemove(this.listeners, listener);
+  }
+
+  public func RegisterPermission(permission: ref<FlightPermission>) -> Void {
+    if IsDefined(permission) && !ArrayContains(this.permissions, permission) {
+      ArrayPush(this.permissions, permission);
+    }
+  }
+
+  public func UnregisterPermission(permission: ref<FlightPermission>) -> Void {
+    ArrayRemove(this.permissions, permission);
+  }
+
+  // Whether every permission lets this car start a flight; vehicle is null before a summoned car is spawned. A
+  // permission that asks this again, through IsFlightAvailable say, would never return: it gets true.
+  public func CanFly(record: TweakDBID, vehicle: wref<VehicleObject>) -> Bool {
+    if this.asking || ArraySize(this.permissions) == 0 {
+      return true;
+    }
+    this.asking = true;
+    let asked = this.permissions;
+    let allowed = true;
+    for permission in asked {
+      if allowed && !permission.CanFly(record, vehicle) {
+        allowed = false;
+      }
+    }
+    this.asking = false;
+    return allowed;
+  }
+
+  public func AddLock(id: CName) -> Void {
+    if IsNameValid(id) && !ArrayContains(this.locks, id) {
+      ArrayPush(this.locks, id);
+      this.RefreshHintsSoon();
+    }
+  }
+
+  public func RemoveLock(id: CName) -> Void {
+    if ArrayContains(this.locks, id) {
+      ArrayRemove(this.locks, id);
+      this.RefreshHintsSoon();
+    }
+  }
+
+  public func IsLocked() -> Bool {
+    return ArraySize(this.locks) > 0;
+  }
+
+  private func RefreshHintsSoon() -> Void {
+    let callback = new FlightHintsCallback();
+    callback.system = this;
+    GameInstance.GetDelaySystem(this.GetGameInstance()).DelayCallback(callback, 0.01, false);
+  }
+
+  public func RefreshHints() -> Void {
+    let player = GetPlayer(this.GetGameInstance());
+    if IsDefined(player) && IsDefined(fs().playerComponent) {
+      fc().SetupActions();
+      PlayerGameplayRestrictions.PushForceRefreshInputHintsEventToPSM(player);
+    }
   }
 
   public func TellStarted(vehicle: wref<VehicleObject>) -> Void {

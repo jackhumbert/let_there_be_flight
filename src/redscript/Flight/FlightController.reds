@@ -307,6 +307,13 @@ public native class FlightController extends IScriptable {
     }
   }
 
+  private func MayEnable() -> Bool {
+    let component = this.sys.playerComponent;
+    return IsDefined(component) && IsDefined(component.configuration) && component.configuration.CanActivate()
+      && component.GetVehicle().IsFlightAvailable() && !FlightAPI.IsLocked()
+      && !StatusEffectSystem.ObjectHasStatusEffectWithTag(this.player, n"VehicleBlockFlight");
+  }
+
   private func SetupActions() -> Void {
     this.usingKB = this.player.PlayerLastUsedKBM();
     let evt = new UpdateInputHintMultipleEvent();
@@ -355,7 +362,8 @@ public native class FlightController extends IScriptable {
     // reordering such pairs crashed the game on flight activation.
     // no Enable Flight while vanilla autodrive drives the car (its cinematic camera included):
     // flight cannot be switched on then (ShowVehicleDriverInputHints hides vanilla's hint the same way)
-    let canEnable = this.enabled && !this.active && !IsAutodriveActive(this.gameInstance);
+    // nor when V may not start one (the checks of IsPlayerAllowedToEnterFlight)
+    let canEnable = this.enabled && !this.active && !IsAutodriveActive(this.gameInstance) && this.MayEnable();
     // Minimal Input Hints: the flight keys below are hidden, the toggle, Autopilot and camera stay
     let controls = this.FlightControlsShown() && !FlightSettings.GetInstance().minimalInputHints;
     evt.AddInputHint(FlightController.CreateInputHint(this.FlightToggleHintLabel(), n"Flight_Toggle"),      canEnable || (this.active && !this.showOptions));

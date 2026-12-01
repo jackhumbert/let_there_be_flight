@@ -59,5 +59,23 @@ Since the first release with the API (not out yet):
   - Each start and end is told once, in the order they happened, the same for every listener. They come at once,
     except those a listener causes in its own call (by switching flight, say): they wait until after it, so
     `IsFlying` and `GetMode` can already say something newer, and a car a listener despawns can be gone.
+- `FlightAPI.RegisterPermission` / `UnregisterPermission`: a `FlightPermission`, a say in which cars may start a
+  flight. Extend it with `CanFly(record, vehicle)`; false refuses.
+  - It can only refuse, and one refusal is enough. True never allows a car that Flight Availability, a flight flag
+    or its configuration's `CanActivate` refuses.
+  - It counts for V's toggle and its hint, auto activation, the flight quickhacks, and flying summons. Never for ending
+    a flight: one under way goes on, V can switch it off (in a car V gets into while it flies too), and the
+    Flight Disable quickhack stays.
+  - `vehicle` is null when LTBF asks before it spawns a summoned car: go by the record where you can. A refusal then
+    leaves the summon to the game. A car LTBF flew in is not asked about again when it is summoned again.
+  - Only an answer: no side effects, and quick, as it can be asked every frame. If it asks LTBF in turn
+    (`IsFlightAvailable`), that answer leaves permissions out. A hint on screen can be behind a changed answer until
+    the game next refreshes it.
+  - Register once the player is attached, and again after each load.
+- `FlightAPI.AddLock(id)` / `RemoveLock(id)` / `IsLocked()`: keeps V from starting a flight in any car (the toggle, its
+  hint and auto activation) until every mod's lock is removed. Use an id of your mod's own: adding it twice is one
+  lock, and `RemoveLock` removes only that one. A flight under way goes on, and V can switch it off. Quickhacks
+  and summons go on. Locks are not saved, so a load starts with none. The `VehicleBlockFlight` status effect still
+  works, apart from these: mods share it, so one mod removing it removes it for all. Use a lock.
 - `FlightAPI.RegisterSummonHandler` / `UnregisterSummonHandler`: a say in LTBF's summons, and what it
   does with them (`FlightSummonHandler`, `vehicle-summon.md` section 6).

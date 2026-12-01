@@ -885,9 +885,13 @@ public class FlightSummonSystem extends ScriptableSystem {
   // Flight Availability and the record's flight flags, before LTBF spawns or takes over a summoned car. It is
   // V's own, so Owned Vehicles and Player Vehicle Only let it fly: not IsFlightAvailable, as LTBF's spawn is
   // marked V's only once it is found. A car LTBF flew in is not asked again (ResummonOwnCar): refused, vanilla
-  // would bring a second one.
-  private func CanFlyRecord(record: TweakDBID) -> Bool {
-    return FlightCarSummon.RecordCanFly(record, Equals(FlightSettings.GetInstance().flightAvailability, FlightAvailability.WhitelistOnly));
+  // would bring a second one. Other mods' permissions are asked last, with the car if there is one.
+  private func CanFlyRecord(record: TweakDBID, opt car: wref<VehicleObject>) -> Bool {
+    if !FlightCarSummon.RecordCanFly(record, Equals(FlightSettings.GetInstance().flightAvailability, FlightAvailability.WhitelistOnly)) {
+      return false;
+    }
+    let api = FlightAPISystem.GetInstance(this.GetGameInstance());
+    return !IsDefined(api) || api.CanFly(record, car);
   }
 
   // The same for a car already in the world, and its configuration's CanActivate, which needs the car: a car
@@ -897,7 +901,7 @@ public class FlightSummonSystem extends ScriptableSystem {
     if IsDefined(component) && IsDefined(component.configuration) && !component.configuration.CanActivate() {
       return false;
     }
-    return this.CanFlyRecord(car.GetRecordID());
+    return this.CanFlyRecord(car.GetRecordID(), car);
   }
 
   // --- the flight ---------------------------------------------------------------------------------

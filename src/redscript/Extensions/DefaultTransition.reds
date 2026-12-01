@@ -32,6 +32,11 @@ public func IsVehicleFlightBlockedByStatusEffect(const scriptInterface: ref<Stat
   return StatusEffectSystem.ObjectHasStatusEffectWithTag(scriptInterface.executionOwner, n"VehicleBlockFlight");
 }
 
+// V cannot start a flight: the status effect, or another mod's lock (FlightAPI.AddLock).
+public func IsVehicleFlightBlocked(const scriptInterface: ref<StateGameScriptInterface>) -> Bool {
+  return IsVehicleFlightBlockedByStatusEffect(scriptInterface) || FlightAPI.IsLocked();
+}
+
 // Vanilla autodrive shares L3 with Flight_Toggle: a 0.5 s hold turns autodrive on or off and,
 // while it drives, a tap switches between free roam and the destination. Without this gate
 // that tap also toggled flight, so flight cannot be activated while autodrive is driving.
@@ -52,7 +57,7 @@ protected final func IsPlayerAllowedToEnterFlight(const scriptInterface: ref<Sta
     return false;
   }
 
-  let blockFlight = IsVehicleFlightBlockedByStatusEffect(scriptInterface) || IsAutodriveActive(vehicle.GetGame());
+  let blockFlight = IsVehicleFlightBlocked(scriptInterface) || IsAutodriveActive(vehicle.GetGame());
 
   return canActivate && !blockFlight;
 }

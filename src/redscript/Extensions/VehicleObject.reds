@@ -73,9 +73,19 @@ public func CanEnterFlight() -> Bool {
 // the record instead (FlightSummonSystem.CanFlyRecord).
 //
 // The mode is read from Mod Settings on every call and nothing is cached, so changing it in
-// the menu takes effect immediately.
+// the menu takes effect immediately. Other mods' permissions (FlightPermission) are asked last:
+// they can only refuse.
 @addMethod(VehicleObject)
 public func IsFlightAvailable() -> Bool {
+  if !this.IsFlightAvailableInSettings() {
+    return false;
+  }
+  let api = FlightAPISystem.GetInstance(this.GetGame());
+  return !IsDefined(api) || api.CanFly(this.GetRecordID(), this);
+}
+
+@addMethod(VehicleObject)
+private func IsFlightAvailableInSettings() -> Bool {
   if !this.CanEnterFlight() {
     return false;
   }

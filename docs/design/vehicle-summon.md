@@ -119,7 +119,8 @@ spawns). The answer comes from the record, read in C++ (`FlightCarSummon.RecordC
 `flightDisabled`, `canEnterFlight`, `player.vehicle.canEnterFlight`, and with Flight Availability on
 Whitelist Only `canEnterFlight` set to true. A summoned car is V's own, so Owned Vehicles and Player
 Vehicle Only let it fly. Every takeover of a car already in the world asks the same, and its
-configuration's `CanActivate` (`CanFlyCar`). `CanActivate` needs the car, so a car only it refuses is
+configuration's `CanActivate` (`CanFlyCar`). Other mods' permissions (`mod-api.md`) are asked last in both, with no
+car before a spawn. `CanActivate` needs the car, so a car only it refuses is
 still flown in when LTBF spawns it. `ResummonOwnCar` does not ask: refused, vanilla would bring a
 second car.
 
