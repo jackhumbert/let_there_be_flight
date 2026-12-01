@@ -6,6 +6,7 @@ public class VehicleFlightActivationEvent extends vehicleFlightEvent {
 
 public class VehicleFlightDeactivationEvent extends vehicleFlightEvent {
   let silent: Bool;
+  let reason: FlightEndReason;
 }
 
 public class VehicleFlightModeChangeEvent extends vehicleFlightEvent {

@@ -15,6 +15,9 @@ public class VehicleFlightDeactivatingEvents extends VehicleFlightEventsTransiti
       
       let evt = new VehicleFlightDeactivationEvent();
       evt.silent = false;
+      // the Autopilot's request is cleared once the event switches flight off
+      let ctlr = FlightController.GetInstance();
+      evt.reason = IsDefined(ctlr) && ctlr.autopilotRequestsFlightOff ? FlightEndReason.AutopilotLanded : FlightEndReason.Player;
       vehicle.QueueEvent(evt);
   }
 }

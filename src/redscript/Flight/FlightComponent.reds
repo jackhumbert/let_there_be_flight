@@ -241,7 +241,7 @@ public native class FlightComponent extends GameComponent {
     // the alarm of a wreck whose flight is already off: Deactivate below is not reached for it
     this.StopDestroyedAlarm();
     if this.active {
-      this.Deactivate(true);
+      this.Deactivate(true, FlightEndReason.Despawned);
     }
     this.hasUpdate = false;
     for mode in this.modes {
@@ -387,6 +387,7 @@ public native class FlightComponent extends GameComponent {
         if this.mode != this.ModeInList(this.sys.ctlr.mode) {
           this.mode = this.ModeInList(this.sys.ctlr.mode);
           this.modes[this.mode].Activate();
+          this.TellModeChanged();
         }
       }
       if this.sys.playerComponent == this {
@@ -405,6 +406,21 @@ public native class FlightComponent extends GameComponent {
     this.modes[this.ModeInList(this.mode)].Deactivate();
     this.mode = this.ModeInList(evt.mode);
     this.modes[this.mode].Activate();
+    this.TellModeChanged();
+  }
+
+  private let toldMode: Int32;   // the mode the API's listeners last heard of in this flight, its start's included
+
+  // After every change of mode a flight can have (a summon picks its mode before it starts one).
+  private final func TellModeChanged() -> Void {
+    if !this.active || this.mode == this.toldMode {
+      return;
+    }
+    this.toldMode = this.mode;
+    let api = FlightAPISystem.GetInstance(this.GetVehicle().GetGame());
+    if IsDefined(api) {
+      api.TellModeChanged(this.GetVehicle(), this.modes[this.mode].GetDescription());
+    }
   }
 
   protected cb func OnDeath(evt: ref<gameDeathEvent>) -> Bool {
@@ -416,7 +432,7 @@ public native class FlightComponent extends GameComponent {
       if this.active {
         this.isDestroyed = true;
         this.hasExploded = true;
-        this.Deactivate(true);
+        this.Deactivate(true, FlightEndReason.Destroyed);
       }
       this.hasUpdate = false;
     }
@@ -475,6 +491,12 @@ public native class FlightComponent extends GameComponent {
       this.hasUpdate = true;
 
       this.configuration.OnActivationCore();
+
+      this.toldMode = this.mode;
+      let api = FlightAPISystem.GetInstance(this.GetVehicle().GetGame());
+      if IsDefined(api) {
+        api.TellStarted(this.GetVehicle());
+      }
     }
   }
 
@@ -522,7 +544,7 @@ public native class FlightComponent extends GameComponent {
         this.hasExploded = true;
       }
       if this.hasExploded {
-        this.Deactivate(true);
+        this.Deactivate(true, FlightEndReason.Destroyed);
         return;
       }
     }
@@ -671,7 +693,7 @@ public native class FlightComponent extends GameComponent {
 
   protected cb func OnVehicleFlightDeactivationEvent(evt: ref<VehicleFlightDeactivationEvent>) -> Bool {
     FlightLog.Info("[FlightComponent] OnVehicleFlightDeactivationEvent: " + this.GetVehicle().GetDisplayName());
-    this.Deactivate(evt.silent);
+    this.Deactivate(evt.silent, evt.reason);
   }
 
   protected cb func OnFlightFxCleanedUp(evt: ref<FlightFxCleanedUpEvent>) -> Bool {
@@ -687,7 +709,8 @@ public native class FlightComponent extends GameComponent {
     }
   }
 
-  public func Deactivate(silent: Bool) -> Void {
+  // The reason is for the API's listeners (FlightListener).
+  public func Deactivate(silent: Bool, opt reason: FlightEndReason) -> Void {
     // the destroyed-vehicle alarm can be playing on a component that is not
     // active, so it has to be stopped before the early return below
     this.StopDestroyedAlarm();
@@ -718,6 +741,11 @@ public native class FlightComponent extends GameComponent {
     }
 
     this.configuration.OnDeactivationCore();
+
+    let api = FlightAPISystem.GetInstance(this.GetVehicle().GetGame());
+    if IsDefined(api) {
+      api.TellEnded(this.GetVehicle(), reason);
+    }
   }
 
   protected cb func OnGridDestruction(evt: ref<VehicleGridDestructionEvent>) -> Bool {
@@ -756,7 +784,7 @@ public native class FlightComponent extends GameComponent {
     this.hasUpdate = false;
     this.StopDestroyedAlarm();
     if this.active {
-      this.Deactivate(true);
+      this.Deactivate(true, FlightEndReason.Destroyed);
     }
   }
 

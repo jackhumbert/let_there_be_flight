@@ -31,6 +31,25 @@ public abstract class FlightAPI {
   public static func GetSpeed(vehicle: wref<VehicleObject>) -> Float {
     return IsDefined(vehicle) ? Vector4.Length(vehicle.GetLinearVelocity()) : 0.0;
   }
+  // Told of flights as they start, end and change mode (FlightListener). Register once the player is attached,
+  // again after each load: listeners are not saved. Registered twice, a listener is still told once.
+  public static func RegisterListener(listener: ref<FlightListener>) -> Void {
+    let system = FlightAPISystem.GetInstance(GetGameInstance());
+    if IsDefined(system) {
+      system.RegisterListener(listener);
+    } else {
+      FlightLog.Warn("[FlightAPI] no API system yet: the listener is not registered");
+    }
+  }
+
+  // Not called again after this, even for what is being told when it is called.
+  public static func UnregisterListener(listener: ref<FlightListener>) -> Void {
+    let system = FlightAPISystem.GetInstance(GetGameInstance());
+    if IsDefined(system) {
+      system.UnregisterListener(listener);
+    }
+  }
+
   // A say in LTBF's summons, and what it does with them (FlightSummonHandler). Register once the player is
   // attached, again after each load: handlers are not saved. Registered twice, a handler is still told once.
   public static func RegisterSummonHandler(handler: ref<FlightSummonHandler>) -> Void {

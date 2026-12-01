@@ -1109,7 +1109,7 @@ public class FlightSummonSystem extends ScriptableSystem {
     this.ClearSummonFields(mode);
     if IsDefined(component) && component.active {
       mode.Deactivate();
-      component.Deactivate(false);
+      component.Deactivate(false, FlightEndReason.Summon);
     }
     if this.State() != EnumInt<vehicleSummonState>(vehicleSummonState.Arrived) {
       this.SetState(vehicleSummonState.Arrived);
@@ -1146,7 +1146,7 @@ public class FlightSummonSystem extends ScriptableSystem {
       if IsDefined(mode) {
         mode.Deactivate();
       }
-      component.Deactivate(false);
+      component.Deactivate(false, FlightEndReason.Summon);
     }
   }
 

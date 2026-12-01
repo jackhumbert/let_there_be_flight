@@ -43,7 +43,7 @@ public class FlightDisable extends FlightAction {
     if this.m_owner.m_flightComponent.active {
       this.m_owner.ForceEnablePhysics();
       this.m_owner.EndActions();
-      this.m_owner.m_flightComponent.Deactivate(true);
+      this.m_owner.m_flightComponent.Deactivate(true, FlightEndReason.Quickhack);
     }
   }
 }

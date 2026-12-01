@@ -23,7 +23,7 @@ public class FlightMalfunctionEffector extends Effector {
   protected func ActionOff(owner: ref<GameObject>) -> Void {
     FlightLog.Info("[FlightMalfunctionEffector] ActionOff");
     if IsDefined(this.m_owner) && this.m_owner.CanEnterFlight() {
-      this.m_owner.m_flightComponent.Deactivate(true);
+      this.m_owner.m_flightComponent.Deactivate(true, FlightEndReason.Quickhack);
     }
   }
 

@@ -45,5 +45,19 @@ Since the first release with the API (not out yet):
     west, -90 east, and a left turn makes it larger. A compass heading is `-Yaw`, plus 360 when that is below 0.
   - `Speed`: `GetSpeed`, m/s.
   - `Pitch` (nose above the horizon) and `Roll`, degrees.
+- `FlightAPI.RegisterListener` / `UnregisterListener`: a `FlightListener` is told of every car's flights, with V in
+  it or not. Extend it with the calls wanted:
+  - `OnFlightStarted(vehicle)`. The mode it starts in is no change of mode: read it with `GetMode`.
+  - `OnFlightEnded(vehicle, reason)`. V getting out of a car that stays up is no end. The `FlightEndReason`:
+    `Player` (V switched it off), `AutopilotLanded` (V's Autopilot flight landed), `Quickhack`, `Destroyed`,
+    `Despawned` (the car can be gone after the call: use it in the call), `Summon` (LTBF's summon ended it, landed
+    or given up; `FlightSummonHandler` says which) and `Other` (another mod, for one). A landing by hand is not
+    detected.
+  - `OnFlightModeChanged(vehicle, mode)`, while flying: the mode's English name, as `GetMode` has it.
+  - Register once the player is attached, and again after each load. A listener registered during a flight can
+    hear its end and not its start, and a load ends flights without a call.
+  - Each start and end is told once, in the order they happened, the same for every listener. They come at once,
+    except those a listener causes in its own call (by switching flight, say): they wait until after it, so
+    `IsFlying` and `GetMode` can already say something newer, and a car a listener despawns can be gone.
 - `FlightAPI.RegisterSummonHandler` / `UnregisterSummonHandler`: a say in LTBF's summons, and what it
   does with them (`FlightSummonHandler`, `vehicle-summon.md` section 6).
