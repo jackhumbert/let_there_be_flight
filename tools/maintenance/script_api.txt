@@ -1,0 +1,111 @@
+# What other mods' scripts use of LTBF's. Checked by check_api.py, beside this file, whose top says what the
+# sections are. A removed or changed line breaks published mods: every script of every mod stops compiling.
+
+[api]
+module LetThereBeFlight
+module LetThereBeFlight.API
+class FlightAPI
+FlightAPI.static IsFlying(vehicle: wref<VehicleObject>) -> Bool
+FlightAPI.static IsAutopilot(vehicle: wref<VehicleObject>) -> Bool
+FlightAPI.static GetMode(vehicle: wref<VehicleObject>) -> String
+FlightAPI.static GetSpeed(vehicle: wref<VehicleObject>) -> Float
+FlightAPI.static RegisterListener(listener: ref<FlightListener>) -> Void
+FlightAPI.static UnregisterListener(listener: ref<FlightListener>) -> Void
+FlightAPI.static RegisterPermission(permission: ref<FlightPermission>) -> Void
+FlightAPI.static UnregisterPermission(permission: ref<FlightPermission>) -> Void
+FlightAPI.static AddLock(id: CName) -> Void
+FlightAPI.static RemoveLock(id: CName) -> Void
+FlightAPI.static IsLocked() -> Bool
+FlightAPI.static RegisterSummonHandler(handler: ref<FlightSummonHandler>) -> Void
+FlightAPI.static UnregisterSummonHandler(handler: ref<FlightSummonHandler>) -> Void
+enum FlightEndReason
+FlightEndReason.Other = 0
+FlightEndReason.Player = 1
+FlightEndReason.AutopilotLanded = 2
+FlightEndReason.Quickhack = 3
+FlightEndReason.Destroyed = 4
+FlightEndReason.Despawned = 5
+FlightEndReason.Summon = 6
+class FlightListener extends IScriptable
+FlightListener.OnFlightStarted(vehicle: wref<VehicleObject>) -> Void
+FlightListener.OnFlightEnded(vehicle: wref<VehicleObject>, reason: FlightEndReason) -> Void
+FlightListener.OnFlightModeChanged(vehicle: wref<VehicleObject>, mode: String) -> Void
+class FlightPermission extends IScriptable
+FlightPermission.CanFly(record: TweakDBID, vehicle: wref<VehicleObject>) -> Bool
+class FlightGuidance extends IScriptable
+FlightGuidance.static IsFlying() -> Bool
+FlightGuidance.static HasRoute() -> Bool
+FlightGuidance.static IsAutopilotRoute() -> Bool
+FlightGuidance.static GetRoute() -> array<Vector4>
+FlightGuidance.static GetRouteRevision() -> Int32
+FlightGuidance.static GetDistanceToRoute() -> Float
+class FlightSummonHandler extends IScriptable
+FlightSummonHandler.IsSummonHandledElsewhere(record: TweakDBID) -> Bool
+FlightSummonHandler.OnSummonTaken(record: TweakDBID, toPad: Bool) -> Void
+FlightSummonHandler.OnSummonFlying(vehicle: wref<VehicleObject>, toPad: Bool) -> Void
+FlightSummonHandler.OnSummonEnded(record: TweakDBID, landed: Bool) -> Void
+class VehicleFlightDef extends BlackboardDefinition
+AllBlackboardDefinitions.let VehicleFlight: ref<VehicleFlightDef>
+VehicleFlightDef.let Yaw: BlackboardID_Float
+VehicleFlightDef.let Speed: BlackboardID_Float
+VehicleFlightDef.let Pitch: BlackboardID_Float
+VehicleFlightDef.let Roll: BlackboardID_Float
+
+[used]
+# Read from the mods' own scripts (Nexus ids). A name stays listed while a published mod may still use it.
+
+# Drive an Aerial Vehicle (13842): whether flight is on, and the thrusters to hide
+global.fs() -> ref<FlightSystem>
+class FlightSystem extends IGameSystem
+FlightSystem.static GetInstance() -> ref<FlightSystem>
+FlightSystem.let ctlr: ref<FlightController>
+FlightSystem.let playerComponent: wref<FlightComponent>
+FlightComponent.let configuration: ref<IFlightConfiguration>
+IFlightConfiguration.let thrusters: array<ref<IFlightThruster>>
+class IFlightThruster extends IScriptable
+IFlightThruster.Stop() -> Void
+
+# Wheel Flight Bridge (29993): the controls, set each frame
+class FlightController extends IScriptable
+FlightController.static GetInstance() -> ref<FlightController>
+private FlightController.let active: Bool
+private FlightController.CycleMode(direction: Int32) -> Void
+private FlightController.SetupActions() -> Void
+FlightController.let lift: ref<InputPID>
+FlightController.let linearBrake: ref<InputPID>
+FlightController.let angularBrake: ref<InputPID>
+FlightController.let pitch: ref<InputPID>
+FlightController.let roll: ref<InputPID>
+FlightController.let yaw: ref<InputPID>
+FlightController.let surge: ref<InputPID>
+class InputPID extends PID
+PID.SetInput(input: Float) -> Void
+
+# Taxi Work (15624), DeLorean Reborn (34199): whether a car flies
+VehicleObject.GetFlightComponent() -> ref<FlightComponent>
+class FlightComponent extends GameComponent
+FlightComponent.let active: Bool
+
+# ShaderDrift (16279): flight on, flight blocked, and its burnout check
+FlightController.GetBlackboard() -> ref<IBlackboard>
+VehicleFlightDef.let IsActive: BlackboardID_Bool
+record GameplayRestriction.VehicleBlockFlight
+VehicleObject.let acceleration: Float
+VehicleObject.let isOnGround: Bool
+
+# One Death Punch (37088), VehicleSecurityRework (5092): physics on traffic cars, and LTBF's hacks
+VehicleObject.ForceEnablePhysics() -> Void
+VehicleObject.EndActions() -> Void
+VehicleObject.ToggleFlightComponent(state: Bool) -> Void
+VehicleObject.EnableGravity(enabled: Bool) -> Void
+
+# Limited HUD (2592) calls this from its own OnInitialize, so that only one of the two mods adds that
+InputHintManagerGameController.LTBF_ResizeHudEntry() -> Void
+
+# Per-vehicle configurations, as the readme describes them for vehicle authors
+class IFlightConfiguration extends IScriptable
+class CarFlightConfiguration extends IFlightConfiguration
+class SixWheelCarFlightConfiguration extends CarFlightConfiguration
+class BikeFlightConfiguration extends IFlightConfiguration
+IFlightConfiguration.CanActivate() -> Bool
+IFlightConfiguration.OnSetup(vehicle: ref<VehicleObject>) -> Void

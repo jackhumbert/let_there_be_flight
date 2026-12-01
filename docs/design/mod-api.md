@@ -16,6 +16,17 @@ What other mods can call, and can rely on staying as it is. `FlightAPI`
 - No import is needed. The classes are in `packed.reds`, outside any module; the module is in a file of its
   own (`src/redscript_modules/api.reds`, shipped as `api.reds`), since a file is one module. It can be empty.
 
+`examples/flight_api_example.reds` is an example mod that uses all of it.
+
+## What keeps it so
+
+`ctest` runs `tools/maintenance/check_api.py` (the test `script_api`), in CI too. It reads the source, and fails when a
+declaration in `tools/maintenance/script_api.txt` is gone or changed: the API's, and the other names published mods
+use (`fs()`, `GetFlightComponent().active`, `LTBF_ResizeHudEntry` and more). An API declaration not in the list
+fails too, so add one there in the same change. It compares names, parameters, results and enum values, not what
+a function does. The example has to use every function and call. Where the game's `final.redscripts` is, the test also
+compiles the example with LTBF and without: CI does not have that file.
+
 ## How it grows
 
 - **What has been released stays:** nothing in it is renamed or removed, and what it does stays the same. A mod

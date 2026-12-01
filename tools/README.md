@@ -16,4 +16,5 @@ Offline tools never touch the game.
 | `telemetry/` | `autopilot.py` (the Autopilot's per-frame CSV), `aerobatics.py` (`[AutopilotA]` log lines), `surge.py` (how much a flight held the surge, run against run), `fit_surge.py` (the car's surge share and drag from full-surge frames) | telemetry; summaries, plots |
 | `physx/` | `pxscene_vtable.py` (PxScene's vtable slots in the game's PhysX3_x64.dll: raycast, sweep, overlap) | the game's PhysX DLL |
 | `packaging/` | `pack_archive.py` (run by the build), `hud_flight.py` (the player's HUD entries from the game's, after a patch), `icons/` (map pin and AUTOPILOT logo), `physx_cook/` (the C++ PhysX cooker) | archive source; the .archive |
+| `maintenance/` | `check_api.py`, `script_api.txt` | what other mods' scripts use of LTBF's is still there (`docs/design/mod-api.md`; run by ctest) |
 | `maintenance/` | `minidump_addrs.py` | |
