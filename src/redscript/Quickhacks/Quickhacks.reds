@@ -73,13 +73,18 @@ protected func SendQuickhackCommands(shouldOpen: Bool) {
     context = this.GetVehiclePS().GenerateContext(gamedeviceRequestType.Remote, Device.GetInteractionClearance(), GameInstance.GetPlayerSystem(this.GetGame()).GetLocalPlayerControlledGameObject(), this.GetEntityID());
     this.GetVehiclePS().GetRemoteActions(actions, context);
     
-    if this.IsFlightAvailable() && this.m_flightComponent.isQuickHackable {
-      ArrayPush(ltbf_actions, ActionFlightEnable(this));
-      ArrayPush(ltbf_actions, ActionFlightDisable(this));
-      ArrayPush(ltbf_actions, ActionFlightMalfunction(this));
-      ArrayPush(ltbf_actions, ActionDisableGravity(this));
-      ArrayPush(ltbf_actions, ActionEnableGravity(this));
-      ArrayPush(ltbf_actions, ActionFunhouse(this));
+    if IsDefined(this.m_flightComponent) && this.m_flightComponent.isQuickHackable {
+      if this.IsFlightAvailable() {
+        ArrayPush(ltbf_actions, ActionFlightEnable(this));
+        ArrayPush(ltbf_actions, ActionFlightDisable(this));
+        ArrayPush(ltbf_actions, ActionFlightMalfunction(this));
+        ArrayPush(ltbf_actions, ActionDisableGravity(this));
+        ArrayPush(ltbf_actions, ActionEnableGravity(this));
+        ArrayPush(ltbf_actions, ActionFunhouse(this));
+      } else if this.m_flightComponent.active {
+        // no longer allowed while it flies: the flight can still be ended
+        ArrayPush(ltbf_actions, ActionFlightDisable(this));
+      }
     }
 
     if this.m_isQhackUploadInProgress && !this.IsActionQueueEnabled() || this.IsActionQueueFull() {

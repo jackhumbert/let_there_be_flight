@@ -4,7 +4,7 @@ public static func GetFlightSettings() -> ref<FlightSettings> {
 
 // Which vehicles the player is allowed to fly. Read live by VehicleObject.IsFlightAvailable(),
 // which is the single gate for activation, input hints, auto activation and the flight
-// quickhacks. It never changes which vehicles get a FlightComponent, so NPC and traffic
+// quickhacks (but not Flight Disable on a flying vehicle). It never changes which vehicles get a FlightComponent, so NPC and traffic
 // vehicles keep theirs in every mode.
 enum FlightAvailability {
   AllVehicles = 0,

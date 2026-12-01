@@ -66,10 +66,11 @@ public func CanEnterFlight() -> Bool {
   return (allVehiclesEnabled || this.IsFlightWhitelistedByTweak()) && !thisVehicleDisabled;
 }
 
-// The single gate for every player-facing flight decision: the VehicleFlight state machine
-// transition (DefaultTransition), the "activate flight" input hint
-// (InputContextTransitionEvents), auto activation on mount (FlightComponent) and the flight
-// quickhacks all go through here, so there is exactly one place that decides.
+// The single gate for starting a flight: the VehicleFlight state machine transition
+// (DefaultTransition), the "activate flight" input hint (InputContextTransitionEvents), auto
+// activation on mount (FlightComponent) and the flight quickhacks all go through here. Ending
+// one does not: the Flight Disable quickhack stays offered for a flying vehicle. Summons ask
+// the record instead (FlightSummonSystem.CanFlyRecord).
 //
 // The mode is read from Mod Settings on every call and nothing is cached, so changing it in
 // the menu takes effect immediately.

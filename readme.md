@@ -48,7 +48,7 @@ Settings and key bindings are in **Mod Settings > Let There Be Flight** ([the se
 | Player Vehicle Only | Only the vehicle the game marks as yours, i.e. the one you summon. |
 | Whitelist Only | Only the vehicle records you list yourself, see below. |
 
-The setting applies live, and it only gates what you can fly: every vehicle still gets its flight component, so nothing about how other vehicles look or drive changes. In a restricted mode the flight toggle does nothing on a vehicle that is not allowed, its input hint is not shown, and the flight quickhacks are not offered for it. A summoned vehicle that is not allowed is not flown in either: its summon is the game's own, which may not reach a landing pad. (A configuration class's `CanActivate`, below, cannot stop a vehicle the mod itself spawns for a summon.)
+The setting applies live, and it only gates what you can fly: every vehicle still gets its flight component, so nothing about how other vehicles look or drive changes. In a restricted mode the flight toggle does nothing on a vehicle that is not allowed, its input hint is not shown, and the flight quickhacks are not offered for it (except the one that turns flight off, while it is flying). A summoned vehicle that is not allowed is not flown in either: its summon is the game's own, which may not reach a landing pad. (A configuration class's `CanActivate`, below, cannot stop a vehicle the mod itself spawns for a summon.)
 
 For **Whitelist Only**, create a file called `r6/tweaks/my_flight_whitelist.yaml` (any name works, it just has to be in `r6/tweaks` and end in `.yaml`) and list one record per vehicle:
 
