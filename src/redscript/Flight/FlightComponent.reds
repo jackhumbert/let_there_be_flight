@@ -609,6 +609,8 @@ public native class FlightComponent extends GameComponent {
     if this.isPlayerMounted {
       this.sys.ctlr.GetBlackboard().SetFloat(GetAllBlackboardDefs().VehicleFlight.Pitch, this.stats.d_pitchDeg);
       this.sys.ctlr.GetBlackboard().SetFloat(GetAllBlackboardDefs().VehicleFlight.Roll, this.stats.d_rollDeg, false);
+      this.sys.ctlr.GetBlackboard().SetFloat(GetAllBlackboardDefs().VehicleFlight.Yaw, this.GetVehicle().GetWorldYaw());
+      this.sys.ctlr.GetBlackboard().SetFloat(GetAllBlackboardDefs().VehicleFlight.Speed, FlightAPI.GetSpeed(this.GetVehicle()));
     }
 
     this.NativeForceTail(force, torque, timeDelta);

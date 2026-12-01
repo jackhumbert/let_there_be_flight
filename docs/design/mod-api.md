@@ -32,5 +32,18 @@ What other mods can call, and can rely on staying as it is. `FlightAPI`
 
 Since the first release with the API (not out yet):
 
+- The state of any car, with V in it or not. With a null car, or one LTBF is not on, the first three answer as
+  for a car that is not flying; the speed of a null car is 0.
+  - `FlightAPI.IsFlying(vehicle)`: flight is on.
+  - `FlightAPI.IsAutopilot(vehicle)`: flying with the Autopilot, V's or a summoned car's on its way.
+  - `FlightAPI.GetMode(vehicle)`: the flight mode's English name, the same in every language ("Standard",
+    "Autopilot"), or "" when not flying. Another mod's mode has its own name.
+  - `FlightAPI.GetSpeed(vehicle)`: m/s in any direction, up and down too, flying or not.
+- The `VehicleFlight` blackboard, for V's car, written each frame it flies. After a flight the last values
+  stay, so check `IsFlying` too.
+  - `Yaw`: degrees, -180 to 180, the game's `GetWorldYaw`. 0 is north (+Y) and it grows counterclockwise: 90 is
+    west, -90 east, and a left turn makes it larger. A compass heading is `-Yaw`, plus 360 when that is below 0.
+  - `Speed`: `GetSpeed`, m/s.
+  - `Pitch` (nose above the horizon) and `Roll`, degrees.
 - `FlightAPI.RegisterSummonHandler` / `UnregisterSummonHandler`: a say in LTBF's summons, and what it
   does with them (`FlightSummonHandler`, `vehicle-summon.md` section 6).

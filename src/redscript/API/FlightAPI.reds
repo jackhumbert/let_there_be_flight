@@ -2,6 +2,35 @@
 // @if(ModuleExists("LetThereBeFlight.API")). What has been released stays as it is. An addition says which LTBF
 // version it came with ("since").
 public abstract class FlightAPI {
+  // The state of any car, with V in it or not. Each is safe to call for a car that is null or that LTBF is not on.
+
+  // Flight is on in the car.
+  public static func IsFlying(vehicle: wref<VehicleObject>) -> Bool {
+    if !IsDefined(vehicle) {
+      return false;
+    }
+    let component = vehicle.GetFlightComponent();
+    return IsDefined(component) && component.active;
+  }
+
+  // Flying, with the Autopilot: V's, or a summoned car's on its way.
+  public static func IsAutopilot(vehicle: wref<VehicleObject>) -> Bool {
+    return FlightAPI.IsFlying(vehicle) && IsDefined(vehicle.GetFlightComponent().GetFlightMode() as FlightModeAutopilot);
+  }
+
+  // The flight mode's English name ("Standard", "Autopilot"), the same in every language; "" when not flying.
+  public static func GetMode(vehicle: wref<VehicleObject>) -> String {
+    if !FlightAPI.IsFlying(vehicle) {
+      return "";
+    }
+    let mode = vehicle.GetFlightComponent().GetFlightMode();
+    return IsDefined(mode) ? mode.GetDescription() : "";
+  }
+
+  // The car's speed in any direction, up and down too, in m/s; flying or not.
+  public static func GetSpeed(vehicle: wref<VehicleObject>) -> Float {
+    return IsDefined(vehicle) ? Vector4.Length(vehicle.GetLinearVelocity()) : 0.0;
+  }
   // A say in LTBF's summons, and what it does with them (FlightSummonHandler). Register once the player is
   // attached, again after each load: handlers are not saved. Registered twice, a handler is still told once.
   public static func RegisterSummonHandler(handler: ref<FlightSummonHandler>) -> Void {
