@@ -36,8 +36,8 @@
 // it is; with none out the record is spawned out from V as in case 1.
 
 // Another mod's say in LTBF's summons (docs/design/vehicle-summon.md section 6): extend this, and register an
-// instance with FlightSummonSystem.RegisterSummonHandler once the player is attached. Guard all of it with
-// @if(ModuleExists("LetThereBeFlight.SummonAPI")), which older versions of LTBF do not have.
+// instance with FlightAPI.RegisterSummonHandler once the player is attached. Guard all of it with
+// @if(ModuleExists("LetThereBeFlight.API")), which older versions of LTBF do not have.
 public abstract class FlightSummonHandler extends IScriptable {
   // True while the summon of this record is this mod's own: LTBF leaves the press and the car alone. Only an
   // answer, with no side effects: LTBF asks at the press and again when the car shows up, so it stays true
@@ -236,6 +236,7 @@ public class FlightSummonSystem extends ScriptableSystem {
 
   // --- other mods' summons ---------------------------------------------------------------------------
 
+  // Other mods call these through FlightAPI.
   public func RegisterSummonHandler(handler: ref<FlightSummonHandler>) -> Void {
     if IsDefined(handler) && !ArrayContains(this.handlers, handler) {
       ArrayPush(this.handlers, handler);

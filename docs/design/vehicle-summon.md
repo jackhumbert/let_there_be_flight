@@ -194,7 +194,7 @@ the pad summon, Always Fly and `ResummonOwnCar` all do, before another mod's wra
 sees it.
 
 ```swift
-@if(ModuleExists("LetThereBeFlight.SummonAPI"))
+@if(ModuleExists("LetThereBeFlight.API"))
 public class MySummonHandler extends FlightSummonHandler {
   public func IsSummonHandledElsewhere(record: TweakDBID) -> Bool {
     return MySummons.IsMine(record);
@@ -202,12 +202,10 @@ public class MySummonHandler extends FlightSummonHandler {
 }
 
 // in a function under the same @if, once the player is attached; keep the handler to unregister it
-FlightSummonSystem.GetInstance(game).RegisterSummonHandler(handler);
+FlightAPI.RegisterSummonHandler(handler);
 ```
 
-- **The test** is for `LetThereBeFlight.SummonAPI` (`src/redscript_modules/summon_api.reds`, shipped
-  as `summon_api.reds`). `LetThereBeFlight` is also there in versions without the classes, where the
-  code would not compile. No import is needed, as for `FlightGuidance` (`guidance.md`).
+- **The test** is for `LetThereBeFlight.API`, part of LTBF's script API (`mod-api.md`).
 - **The answer** is only an answer, with no side effects: it is asked more than once for a summon. It
   is true only for the mod's own summons, and stays true until the summon is over. One true answer
   from any handler is enough.
@@ -232,7 +230,7 @@ FlightSummonSystem.GetInstance(game).RegisterSummonHandler(handler);
   does a press answered by a car that is already next to V or flying in. A session that ends mid-flight
   has no end. Do not summon from an update. They say what LTBF does, not what it would do: a prediction
   would have to know the cooldown, the room to spawn and the fallback's later cases.
-- **`UnregisterSummonHandler`** removes a handler. Handlers are not saved: register again after each
+- **`FlightAPI.UnregisterSummonHandler`** removes a handler. Handlers are not saved: register again after each
   load.
 
 Handlers are registered rather than methods wrapped because the redscript compiler finds no method

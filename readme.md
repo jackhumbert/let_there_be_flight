@@ -96,7 +96,7 @@ Known interactions with other mods, checked against the mod sources where they a
 - Project E3 HUD: reported layout overlap with the flight HUD. Not verified; turn off the flight UI in Mod Settings if the two collide.
 - Night City Alive, Night City Allies, Car Modification Shop, Vehicle Navigation System, Enhanced Vehicle System, Need More Smoke FX: no public source to check and no specific conflicting function named in reports. Not verified either way.
 - Navigation mods: LTBF publishes the route to the tracked destination while you fly, so a mod that draws the GPS path (on the minimap or in the world) can draw the flight route instead. The script API is `FlightGuidance` (`IsFlying`, `HasRoute`, `GetRoute`, `GetRouteRevision`); see `docs/design/guidance.md`. Guard the calls with `@if(ModuleExists("LetThereBeFlight"))` so the mod still works without LTBF.
-- Mods that delay or block vehicle summons: LTBF does not fly a car in for a summon another mod held back before the game asked for the car. A mod that handles its own summons can also keep LTBF's landing pad, Always Fly and repeat summons off them by registering a `FlightSummonHandler`, which is also told when LTBF takes a summon, flies it and is done with it (`docs/design/vehicle-summon.md`, section 6; test for it with `@if(ModuleExists("LetThereBeFlight.SummonAPI"))`).
+- Mods that delay or block vehicle summons: LTBF does not fly a car in for a summon another mod held back before the game asked for the car. A mod that handles its own summons can also keep LTBF's landing pad, Always Fly and repeat summons off them by registering a `FlightSummonHandler` (`FlightAPI.RegisterSummonHandler`), which is also told when LTBF takes a summon, flies it and is done with it (`docs/design/mod-api.md` and `docs/design/vehicle-summon.md`, section 6; test for it with `@if(ModuleExists("LetThereBeFlight.API"))`).
 
 LTBF replaces these base game methods, so any other mod that also replaces one of them will fail to compile: `VehicleComponent.OnVehicleWaterEvent`, `VehicleObject.SendQuickhackCommands`, and `OnVehicleStateChanged` on `VehicleCombatContextDecisions`, `VehicleDriverCombatContextDecisions` and `VehicleDriverContextDecisions`.
 
@@ -147,7 +147,7 @@ red4ext/plugins/let_there_be_flight/            (the whole folder)
     let_there_be_flight.yaml
     packed.reds
     module.reds
-    summon_api.reds
+    api.reds
     inputs.xml
     helipads.tsv
     gates.tsv

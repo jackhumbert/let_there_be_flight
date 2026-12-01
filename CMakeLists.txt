@@ -421,7 +421,7 @@ add_test(NAME thruster_slots COMMAND ${Python3_EXECUTABLE} -I "${CMAKE_CURRENT_S
 # configure_inputs(src/input_loader/let_there_be_flight.xml)
 configure_mod_file(src/input_loader/${MOD_SLUG}.xml red4ext/plugins/${MOD_SLUG}/inputs.xml)
 configure_redscript(src/redscript)
-configure_mod_file(src/redscript_modules/summon_api.reds red4ext/plugins/${MOD_SLUG}/summon_api.reds)
+configure_mod_file(src/redscript_modules/api.reds red4ext/plugins/${MOD_SLUG}/api.reds)
 
 target_link_libraries(${MOD_SLUG}.packed.reds PUBLIC mod_settings.packed.reds)
 
