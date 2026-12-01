@@ -44,6 +44,11 @@ struct FlightCarSummon : RED4ext::IScriptable {
   // air that the Autopilot will not land can only be dropped.
   static bool AutopilotLands();
 
+  // Whether the flight flags let V fly this vehicle record: what VehicleObject.CanEnterFlight answers for a car,
+  // and with aWhitelistOnly (Flight Availability) its canEnterFlight set to true too. Asked before a spawn, when
+  // there is no car to ask.
+  static bool RecordCanFly(RED4ext::TweakDBID aRecord, bool aWhitelistOnly);
+
   // How many times script has asked the garage for a car (VehicleSystem's SpawnActivePlayerVehicle and
   // SpawnPlayerVehicle), or -1 when the hooks that count them are not attached
   // (Hooks/VehicleSystem_SpawnPlayerVehicle.cpp).
@@ -56,5 +61,6 @@ RTTI_DEFINE_CLASS(FlightCarSummon, {
   RTTI_METHOD(SpawnVehicleAt);
   RTTI_METHOD(LastSpawnEntity);
   RTTI_METHOD(AutopilotLands);
+  RTTI_METHOD(RecordCanFly);
   RTTI_METHOD(GarageSpawnCalls);
 });

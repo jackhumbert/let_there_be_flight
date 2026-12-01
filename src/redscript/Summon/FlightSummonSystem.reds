@@ -318,6 +318,10 @@ public class FlightSummonSystem extends ScriptableSystem {
       FlightLog.Info("[Summon] the Autopilot or Land at Destination is off: leaving the summon to vanilla");
       return false;
     }
+    if !this.CanFlyRecord(aRecord) {
+      FlightLog.Info("[Summon] V may not fly this vehicle: leaving the summon to vanilla");
+      return false;
+    }
     // the record goes straight to the spawn (the VehicleSystem's RequestNewVehicle takes the
     // TweakDBID; the C++ side refuses one that is not in TweakDB). No TDBID natives in this
     // flow - their runtime wrappers can be unbound in a modded launch and the script call
@@ -417,7 +421,7 @@ public class FlightSummonSystem extends ScriptableSystem {
     }
     let car = GameInstance.FindEntityByID(game, this.SummonedID()) as VehicleObject;
     if IsDefined(car) && car.GetRecordID() == aRecord && !this.IsLost(car) {
-      if !this.IsFlyableVehicle(car) || this.CloseEnough(car, player.GetWorldPosition()) {
+      if !this.IsFlyableVehicle(car) || !this.CanFlyCar(car) || this.CloseEnough(car, player.GetWorldPosition()) {
         return false;
       }
       this.TakeOver(car, "always fly");
@@ -564,7 +568,7 @@ public class FlightSummonSystem extends ScriptableSystem {
       this.ClearWatch();
       return;
     }
-    if !IsDefined(car) || !this.IsFlyableVehicle(car) {
+    if !IsDefined(car) || !this.IsFlyableVehicle(car) || !this.CanFlyCar(car) {
       this.ClearWatch();
       if !this.pressPending {
         this.pressed = false;
@@ -656,6 +660,10 @@ public class FlightSummonSystem extends ScriptableSystem {
       FlightLog.Info("[Summon] the Autopilot or Land at Destination is off: no flying summon");
       return false;
     }
+    if !this.CanFlyRecord(aRecord) {
+      FlightLog.Info("[Summon] V may not fly this vehicle: no flying summon");
+      return false;
+    }
     if IsDefined(this.OwnCarOut(game, aRecord)) {
       return false;
     }
@@ -708,7 +716,7 @@ public class FlightSummonSystem extends ScriptableSystem {
     }
     // whose summon it is takes the car's record: not before the car is there
     let car = GameInstance.FindEntityByID(this.GetGameInstance(), this.SummonedID()) as VehicleObject;
-    if !IsDefined(car) || this.IsSummonHandledElsewhere(car.GetRecordID()) {
+    if !IsDefined(car) || this.IsSummonHandledElsewhere(car.GetRecordID()) || !this.CanFlyCar(car) {
       return false;
     }
     this.summoning = true;
@@ -871,6 +879,24 @@ public class FlightSummonSystem extends ScriptableSystem {
   private func IsFlyableVehicle(v: wref<VehicleObject>) -> Bool {
     return !v.IsDestroyed() && !this.IsLost(v) && IsDefined(v.GetFlightComponent()) && !v.GetFlightComponent().active
       && v.GetFlightComponent().GetAutopilotModeIndex() >= 0;
+  }
+
+  // Flight Availability and the record's flight flags, before LTBF spawns or takes over a summoned car. It is
+  // V's own, so Owned Vehicles and Player Vehicle Only let it fly: not IsFlightAvailable, as LTBF's spawn is
+  // marked V's only once it is found. A car LTBF flew in is not asked again (ResummonOwnCar): refused, vanilla
+  // would bring a second one.
+  private func CanFlyRecord(record: TweakDBID) -> Bool {
+    return FlightCarSummon.RecordCanFly(record, Equals(FlightSettings.GetInstance().flightAvailability, FlightAvailability.WhitelistOnly));
+  }
+
+  // The same for a car already in the world, and its configuration's CanActivate, which needs the car: a car
+  // LTBF spawns is not asked, since refused it would be left in the air.
+  private func CanFlyCar(car: ref<VehicleObject>) -> Bool {
+    let component = car.GetFlightComponent();
+    if IsDefined(component) && IsDefined(component.configuration) && !component.configuration.CanActivate() {
+      return false;
+    }
+    return this.CanFlyRecord(car.GetRecordID());
   }
 
   // --- the flight ---------------------------------------------------------------------------------

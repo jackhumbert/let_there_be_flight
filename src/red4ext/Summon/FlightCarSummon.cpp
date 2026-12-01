@@ -12,6 +12,9 @@
 #include <RED4ext/Scripting/Natives/Transform.hpp>
 #include <RED4ext/TweakDB.hpp>
 
+#include <optional>
+#include <shared_mutex>
+
 // game::VehicleSystem::RequestNewVehicle(WorldTransform const&, TweakDBID,
 // red::FixedSizeFunction<void(EntityStub*),64,8> const&), a virtual bool on 2.5 (the vtable's
 // entry there; its neighbours hold RestoreVehicle, then DespawnVehicle). This binary's offset
@@ -48,7 +51,37 @@ void* g_spawnDispatcher[8] = {
     SpawnDispatchInvoke, SpawnDispatchCopy, SpawnDispatchNothing, SpawnDispatchNothing,
     SpawnDispatchNothing, SpawnDispatchNothing, SpawnDispatchNothing, SpawnDispatchNothing,
 };
+
+// A Bool flat; none when it is not set, or is of another type (TryGetValue does not check).
+std::optional<bool> BoolFlat(RED4ext::TweakDBID aFlat) {
+  auto* tweaks = RED4ext::TweakDB::Get();
+  auto* boolType = RED4ext::CRTTISystem::Get()->GetType("Bool");
+  if (!tweaks || !boolType) {
+    return std::nullopt;
+  }
+  std::shared_lock<RED4ext::SharedSpinLock> lock(tweaks->mutex00);
+  auto* flat = tweaks->GetFlatValue(aFlat);
+  if (!flat) {
+    return std::nullopt;
+  }
+  const RED4ext::CStackType value = flat->GetValue();
+  if (value.type != boolType || !value.value) {
+    return std::nullopt;
+  }
+  return *static_cast<bool*>(value.value);
+}
 } // namespace
+
+bool FlightCarSummon::RecordCanFly(RED4ext::TweakDBID aRecord, bool aWhitelistOnly) {
+  if (BoolFlat(RED4ext::TweakDBID(aRecord, ".flightDisabled")).value_or(false)) {
+    return false;
+  }
+  const auto listed = BoolFlat(RED4ext::TweakDBID(aRecord, ".canEnterFlight"));
+  if (listed.has_value()) {
+    return *listed;
+  }
+  return !aWhitelistOnly && BoolFlat(RED4ext::TweakDBID("player.vehicle.canEnterFlight")).value_or(true);
+}
 
 bool FlightCarSummon::SpawnVehicleAt(RED4ext::TweakDBID aRecord, float aX, float aY, float aZ,
                                      float aYaw) {

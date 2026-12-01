@@ -9,6 +9,9 @@ public native class FlightCarSummon extends IScriptable {
   // The Autopilot's mode and Land at Destination both on in Mod Settings: it can take a summoned vehicle and
   // put it down. Asked before a spawn.
   public native static func AutopilotLands() -> Bool;
+  // Whether the flight flags let V fly this vehicle record (VehicleObject.CanEnterFlight without the car); with
+  // whitelistOnly its canEnterFlight has to be true too. In C++ since script's TweakDB natives can crash in a summon.
+  public native static func RecordCanFly(record: TweakDBID, whitelistOnly: Bool) -> Bool;
   // The script calls so far that asked the garage for a car, -1 when they cannot be counted. Unchanged over
   // vanilla's summon: another mod's wrap kept it from running.
   public native static func GarageSpawnCalls() -> Int32;

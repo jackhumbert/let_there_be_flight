@@ -114,6 +114,15 @@ flown in again from where it is; a press during a flight is dropped. The spawn p
 to spawn while that car is out. A car that fell through the map (`lostDepth`, under -250 m: the nav
 map ends at -200 m) is not out: the next summon brings a new one.
 
+**Which cars.** A car V may not fly is not flown in: its summon is vanilla's (`CanFlyRecord`, before both
+spawns). The answer comes from the record, read in C++ (`FlightCarSummon.RecordCanFly`, section 3):
+`flightDisabled`, `canEnterFlight`, `player.vehicle.canEnterFlight`, and with Flight Availability on
+Whitelist Only `canEnterFlight` set to true. A summoned car is V's own, so Owned Vehicles and Player
+Vehicle Only let it fly. Every takeover of a car already in the world asks the same, and its
+configuration's `CanActivate` (`CanFlyCar`). `CanActivate` needs the car, so a car only it refuses is
+still flown in when LTBF spawns it. `ResummonOwnCar` does not ask: refused, vanilla would bring a
+second car.
+
 The keys are in `let_there_be_flight.en-us.json.json` (en-us only). The summon reuses vanilla's
 notification widget, which reads the same blackboard state.
 
