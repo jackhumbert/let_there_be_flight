@@ -72,6 +72,10 @@ std::optional<bool> BoolFlat(RED4ext::TweakDBID aFlat) {
 }
 } // namespace
 
+bool FlightCarSummon::IsServiceVehicle(RED4ext::TweakDBID aRecord) {
+  return !BoolFlat(RED4ext::TweakDBID(aRecord, ".canBeActiveVehicle")).value_or(true);
+}
+
 bool FlightCarSummon::RecordCanFly(RED4ext::TweakDBID aRecord, bool aWhitelistOnly) {
   if (BoolFlat(RED4ext::TweakDBID(aRecord, ".flightDisabled")).value_or(false)) {
     return false;

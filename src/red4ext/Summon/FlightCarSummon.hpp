@@ -48,6 +48,9 @@ struct FlightCarSummon : RED4ext::IScriptable {
   // and with aWhitelistOnly (Flight Availability) its canEnterFlight set to true too. Asked before a spawn, when
   // there is no car to ask.
   static bool RecordCanFly(RED4ext::TweakDBID aRecord, bool aWhitelistOnly);
+  // A vehicle that cannot be V's active one (canBeActiveVehicle false): a service the game runs, the Delamain taxi
+  // of the vehicle menu. Read in C++, as RecordCanFly is, since script's TweakDB natives can crash in summon flows.
+  static bool IsServiceVehicle(RED4ext::TweakDBID aRecord);
 
   // How many times script has asked the garage for a car (VehicleSystem's SpawnActivePlayerVehicle and
   // SpawnPlayerVehicle), or -1 when the hooks that count them are not attached
@@ -62,5 +65,6 @@ RTTI_DEFINE_CLASS(FlightCarSummon, {
   RTTI_METHOD(LastSpawnEntity);
   RTTI_METHOD(AutopilotLands);
   RTTI_METHOD(RecordCanFly);
+  RTTI_METHOD(IsServiceVehicle);
   RTTI_METHOD(GarageSpawnCalls);
 });

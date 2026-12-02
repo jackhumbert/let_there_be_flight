@@ -1123,7 +1123,23 @@ public class FlightSummonSystem extends ScriptableSystem {
         this.vehicle.QueueEvent(evt);
       }
     }
+    if IsDefined(this.vehicle) && FlightCarSummon.IsServiceVehicle(this.vehicle.GetRecordID()) {
+      this.HandBackService(this.vehicle);
+    }
     this.Reset(true);
+  }
+
+  // The Delamain taxi, landed: what the game's own arrival would have done. Its DelamainTaxiComponent goes from Spawned
+  // to Parked on a VehicleParkedEvent, which vanilla's SummonFinishedEvent handler only sends to bikes (for a car it
+  // comes from the drive), and opens its back doors when Parked and slow, on a change of speed that a landed car may
+  // not have. Without both it stayed Spawned with its doors shut, and V could not get in.
+  private func HandBackService(vehicle: ref<VehicleObject>) -> Void {
+    FlightLog.Info("[Summon] a service vehicle landed: parked and its back doors opened, for the game to run");
+    let parked = new VehicleParkedEvent();
+    parked.park = true;
+    vehicle.QueueEvent(parked);
+    VehicleComponent.OpenDoor(vehicle, VehicleComponent.GetBackLeftPassengerSlotID());
+    VehicleComponent.OpenDoor(vehicle, VehicleComponent.GetBackRightPassengerSlotID());
   }
 
   // A summon that never flew: the car is on the ground (or still at the spawn's height, a

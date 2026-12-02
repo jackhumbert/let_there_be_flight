@@ -124,6 +124,14 @@ car before a spawn. `CanActivate` needs the car, so a car only it refuses is
 still flown in when LTBF spawns it. `ResummonOwnCar` does not ask: refused, vanilla would bring a
 second car.
 
+**The Delamain taxi** (`Vehicle.v_delamain_taxi`, the purple entry of the vehicle menu) is flown in like
+any car, and handed back to the game when it lands (`HandBackService`, for a record with
+`canBeActiveVehicle` false, `FlightCarSummon.IsServiceVehicle`). Its `DelamainTaxiComponent` goes from
+`Spawned` to `Parked` on a `VehicleParkedEvent`, which vanilla's `SummonFinishedEvent` handler only sends
+to bikes (a car's comes from its drive), and opens its back doors when `Parked` and slow. Flown in without
+them, it stayed `Spawned` with its doors shut and V could not get in. The ride itself is the game's
+autodrive, which follows road lanes.
+
 The keys are in `let_there_be_flight.en-us.json.json` (en-us only). The summon reuses vanilla's
 notification widget, which reads the same blackboard state.
 

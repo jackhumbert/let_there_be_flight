@@ -12,6 +12,8 @@ public native class FlightCarSummon extends IScriptable {
   // Whether the flight flags let V fly this vehicle record (VehicleObject.CanEnterFlight without the car); with
   // whitelistOnly its canEnterFlight has to be true too. In C++ since script's TweakDB natives can crash in a summon.
   public native static func RecordCanFly(record: TweakDBID, whitelistOnly: Bool) -> Bool;
+  // A record that cannot be V's active vehicle: a service the game runs (the Delamain taxi), handed back on landing.
+  public native static func IsServiceVehicle(record: TweakDBID) -> Bool;
   // The script calls so far that asked the garage for a car, -1 when they cannot be counted. Unchanged over
   // vanilla's summon: another mod's wrap kept it from running.
   public native static func GarageSpawnCalls() -> Int32;
