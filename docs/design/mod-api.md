@@ -24,7 +24,7 @@ This is how the API is kept.
   ask for that version. An addition worth guarding against that can get a module of its own.
 - `ModuleExists` is answered when the scripts compile, before any function can run, so a version function cannot guard
   code.
-- **At the API's first release:** put its version in the guide, in place of "not in a release yet".
+- **First released in 0.4.17.**
 
 ## What checks it
 

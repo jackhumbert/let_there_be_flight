@@ -12,7 +12,7 @@ LTBF has a script API. With it, a redscript mod can:
 [`examples/flight_api_example.reds`](https://github.com/jackhumbert/let_there_be_flight/blob/main/examples/flight_api_example.reds)
 is one mod that uses all of it. To change how a vehicle flies, see [Vehicle authors](#vehicle-authors).
 
-**Version:** the API is not in a release yet.
+**Version:** the API is in LTBF 0.4.17 and later.
 
 ## Quick start
 

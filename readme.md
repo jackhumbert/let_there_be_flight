@@ -102,7 +102,7 @@ LTBF replaces these base game methods, so any other mod that also replaces one o
 
 ## For mod authors
 
-LTBF has a script API for other mods (not in a release yet). With it, your mod can:
+LTBF has a script API for other mods (since 0.4.17). With it, your mod can:
 
 - react when a flight starts, ends (and why) or changes mode
 - keep some vehicles from flying, or lock flight for a while
