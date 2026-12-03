@@ -65,16 +65,17 @@ REGISTER_FLIGHT_HOOK_HASH(uintptr_t, 4125170300, TPPCameraComponent_SetVehicleDa
     CameraField<bool>(camera, kElasticBoomAcceleration) = false;
 
     auto rtti = CRTTISystem::Get();
-    auto fcc = rtti->GetClass("FlightSystem");
     auto fs = FlightSystem::FlightSystem::GetInstance();
-    auto pcp = fcc->GetProperty("playerComponent");
-    auto fcomp = pcp->GetValue<Handle<IScriptable>>(fs);
+    // a weak handle, which can be empty while the controller is still active (an exit, a load): no mode then
+    auto fcomp = fs->playerComponent.Lock();
     auto fcompc = rtti->GetClass("FlightComponent");
     Handle<IScriptable> mode;
     auto flightModeCls = rtti->GetClass("FlightMode");
-    auto result = CStackType(flightModeCls, &mode);
-    auto stack = CStack(fcomp, nullptr, 0, &result);
-    fcompc->GetFunction("GetFlightMode")->Execute(&stack);
+    if (fcomp) {
+      auto result = CStackType(flightModeCls, &mode);
+      auto stack = CStack(fcomp, nullptr, 0, &result);
+      fcompc->GetFunction("GetFlightMode")->Execute(&stack);
+    }
 
     // in case a mode is removed
     if (mode) {

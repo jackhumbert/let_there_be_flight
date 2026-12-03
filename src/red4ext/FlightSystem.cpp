@@ -302,6 +302,9 @@ void FlightSystem::OnBeforeWorldDetach(world::RuntimeScene *runtimeScene) {
 void FlightSystem::OnWorldDetached(world::RuntimeScene *runtimeScene) {
 	spdlog::info("[FlightSystem] OnWorldDetached!");
   FlightGuidance::Reset();
+  // the system outlives a load: a roof camera left on would make the next camera press in flight leave a camera
+  // that is not there, and lock the first person camera's turning
+  this->cameraIndex = 0;
 }
 
 void FlightSystem::OnAfterWorldDetach() {

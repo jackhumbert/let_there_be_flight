@@ -22,20 +22,21 @@ REGISTER_FLIGHT_HOOK_HASH(char __fastcall, 2531201123, FPPCameraComponent_Rotate
   bool lockCamera = false;
   if (fc->active) {
     auto rtti = RED4ext::CRTTISystem::Get();
-    auto fcc = rtti->GetClass("FlightSystem");
     auto fs = FlightSystem::FlightSystem::GetInstance();
     lockCamera |= fs->cameraIndex == 1;
-    auto pcp = fcc->GetProperty("playerComponent");
-    auto fcomp = pcp->GetValue<RED4ext::Handle<RED4ext::IScriptable>>(fs);
-    auto fcompc = rtti->GetClass("FlightComponent");
-    RED4ext::Handle<RED4ext::IScriptable> mode;
-    auto flightModeCls = rtti->GetClass("FlightMode");
-    auto result = RED4ext::CStackType(flightModeCls, &mode);
-    auto stack = RED4ext::CStack(fcomp, nullptr, 0, &result);
-    fcompc->GetFunction("GetFlightMode")->Execute(&stack);
-    
-    if (mode) {
-      lockCamera |= flightModeCls->GetProperty("usesRightStickInput")->GetValue<bool>(mode);
+    // a weak handle: during an exit or a load the controller can still be active after the car's component is
+    // gone, and calling GetFlightMode on nothing crashes
+    if (auto fcomp = fs->playerComponent.Lock()) {
+      auto fcompc = rtti->GetClass("FlightComponent");
+      RED4ext::Handle<RED4ext::IScriptable> mode;
+      auto flightModeCls = rtti->GetClass("FlightMode");
+      auto result = RED4ext::CStackType(flightModeCls, &mode);
+      auto stack = RED4ext::CStack(fcomp, nullptr, 0, &result);
+      fcompc->GetFunction("GetFlightMode")->Execute(&stack);
+
+      if (mode) {
+        lockCamera |= flightModeCls->GetProperty("usesRightStickInput")->GetValue<bool>(mode);
+      }
     }
   }
   // once we find it

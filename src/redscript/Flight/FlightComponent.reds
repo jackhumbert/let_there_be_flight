@@ -376,6 +376,16 @@ public native class FlightComponent extends GameComponent {
       mountChild.QueueEvent(vehicleFlight);
 
       this.UnregisterVehicleTPPBBListener();
+      // the roof camera moves V's own first person camera (VehicleFlightEventsTransition.EnterCustomCamera): put it
+      // back, or V walks off with the view where the car's roof was
+      if this.sys.cameraIndex == 1 {
+        this.sys.cameraIndex = 0;
+        let camera = (mountChild as PlayerPuppet).GetFPPCameraComponent();
+        if IsDefined(camera) {
+          camera.SetLocalPosition(new Vector4(0.0, 0.0, 0.0, 0.0));
+          camera.SetLocalOrientation(EulerAngles.ToQuat(MakeEulerAngles(0.0, 0.0, 0.0)));
+        }
+      }
       // the controller first, while it can still reach this car's modes: leaving an Autopilot flight
       // takes its mode down (vanilla's autodrive facts and panel) through playerComponent. Only when
       // the controller is still this car's (a direct seat swap mounts the next vehicle before this
