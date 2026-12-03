@@ -15,6 +15,8 @@
 #include "Flight/ChassisShape.hpp"
 #include "Flight/FlightStats.hpp"
 #include "Flight/WheelRest.hpp"
+#include <string_view>
+#include <unordered_map>
 
 using namespace RED4ext;
 
@@ -121,7 +123,30 @@ CClass* IFlightConfiguration::GetConfigurationClass(ent::Entity* entity) {
   return configurationCls;
 }
 
+namespace {
+// the roof camera's offset for the vanilla appearances whose view the car blocks from the default
+// (tools/flightsim/camera_clearance.py place writes the table, its check keeps it right)
+const std::unordered_map<std::string_view, Vector3> &CameraPlacements() {
+  static const std::unordered_map<std::string_view, Vector3> placements = {
+#define LTBF_CAMERA_PLACEMENT(appearance, x, y, z) {appearance, Vector3(x, y, z)},
+#include "FlightCameraPlacements.inc"
+#undef LTBF_CAMERA_PLACEMENT
+  };
+  return placements;
+}
+} // namespace
+
 void IFlightConfiguration::Setup(vehicle::BaseObject * vehicle) {
+
+  // before OnSetup, so a configuration class that places its camera itself still wins
+  if (vehicle) {
+    if (auto appearance = vehicle->currentAppearance.ToString()) {
+      auto &placements = CameraPlacements();
+      if (auto it = placements.find(appearance); it != placements.end()) {
+        this->flightCameraOffset = it->second;
+      }
+    }
+  }
 
   // do not rely on the C++ constructor running for script-derived configuration
   // classes: an unarmed -1 is what keeps RemoveColliders off the chassis shapes
