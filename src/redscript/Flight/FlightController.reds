@@ -428,10 +428,16 @@ public native class FlightController extends IScriptable {
     return this.active && this.mode != this.AutopilotModeIndex();
   }
 
-  // The hint list keeps one hint per key: on keyboard the autodrive hold shares G with Next Mode,
-  // so the two are one hint while Next Mode is still on G.
+  // The hint list keeps one hint per key: on keyboard the autodrive hold (vanilla's binding) and Next
+  // Mode (ours) are both G by default, so the two are one hint while they are on the same key. The
+  // autodrive key is the game's own setting, which a player can move off G.
   private func AutopilotHoldSharesNextMode() -> Bool {
-    return this.usingKB && EnumInt(this.vehicleFlightModeSwitchForward) == EnumInt(EInputKey.IK_G);
+    if !this.usingKB {
+      return false;
+    }
+    let autodrive = GameInstance.GetSettingsSystem(this.gameInstance).GetVar(n"/key_bindings/SettingsVehicle", n"vehicleAutodrive") as ConfigVarName;
+    let autodriveKey = IsDefined(autodrive) ? autodrive.GetValue() : n"IK_G";
+    return Equals(EnumValueToName(n"EInputKey", Cast<Int64>(EnumInt(this.vehicleFlightModeSwitchForward))), autodriveKey);
   }
 
   private func FlightToggleHintLabel() -> CName {
