@@ -71,6 +71,11 @@ public native class FlightComponent extends GameComponent {
   public let m_vehicleTPPCallbackID: ref<CallbackHandle>;
 
   public let isPlayerMounted: Bool;
+  // V drives this car with vanilla's remote control quickhack, from outside it
+  public let isPlayerRemote: Bool;
+  // set when remote control ends, so the player's VehicleFlight machine going away is not read as V
+  // getting out of a flying car (VehicleFlightActiveEvents.OnDetach)
+  public let endingRemoteControl: Bool;
 
   let hoverGroundPID: ref<PID>;
   let pitchPID: ref<PID>;
@@ -334,6 +339,7 @@ public native class FlightComponent extends GameComponent {
       this.sys.NotifyHudVehicleChanged(this.GetVehicle());
       this.sys.ctlr.ResetInputs();
       this.isPlayerMounted = true;
+      this.endingRemoteControl = false;
       this.SetupVehicleTPPBBListener();
       // timing marker for the mount hitch
       FlightLog.Info("[FlightComponent] OnMountingEvent done");
@@ -412,6 +418,65 @@ public native class FlightComponent extends GameComponent {
     }
   }
 
+  // V flies this car: from the driver's seat or by remote control. The controller's inputs, the mode it
+  // picks and its blackboard are for this car then.
+  public func IsPlayerDriven() -> Bool {
+    return this.isPlayerMounted || this.isPlayerRemote;
+  }
+
+  // Vanilla's remote control quickhack took or gave back the car (VehicleComponent.OnRemoteControlEvent).
+  // V is not mounted, so this does what mounting and unmounting do for the driver: the player's
+  // VehicleFlight machine (the flight toggle) runs on this car and the controller takes V's input.
+  public func OnPlayerRemoteControl(remoteControl: Bool) -> Void {
+    if Equals(remoteControl, this.isPlayerRemote) || this.isPlayerMounted {
+      return;
+    }
+    let player = GetPlayer(this.GetVehicle().GetGame());
+    if !IsDefined(player) {
+      return;
+    }
+    if remoteControl {
+      FlightLog.Info("[FlightComponent] Remote control start: " + this.GetVehicle().GetDisplayName());
+      this.thrusterTensor = this.configuration.GetThrusterTensor();
+      this.endingRemoteControl = false;
+      this.isPlayerRemote = true;
+      this.sys.SetPlayerComponent(this);
+      this.sys.ctlr.ResetInputs();
+      this.sys.ctlr.Enable();
+      if this.active {
+        this.mode = this.ModeInList(this.sys.ctlr.mode);
+        this.modes[this.mode].Activate();
+        this.TellModeChanged();
+        this.sys.ctlr.Activate(true);
+      }
+      let vehicleFlight = new PSMAddOnDemandStateMachine();
+      vehicleFlight.stateMachineName = n"VehicleFlight";
+      vehicleFlight.owner = this.GetVehicle();
+      player.QueueEvent(vehicleFlight);
+    } else {
+      FlightLog.Info("[FlightComponent] Remote control end: " + this.GetVehicle().GetDisplayName());
+      this.endingRemoteControl = true;
+      let vehicleFlight = new PSMRemoveOnDemandStateMachine();
+      vehicleFlight.stateMachineIdentifier.definitionName = n"VehicleFlight";
+      player.QueueEvent(vehicleFlight);
+      // as for getting out: the car stays up in the mode the controller falls back to
+      if this.active && this.sys.playerComponent == this {
+        this.sys.ctlr.Deactivate(true);
+        if this.mode != this.ModeInList(this.sys.ctlr.mode) {
+          this.mode = this.ModeInList(this.sys.ctlr.mode);
+          this.modes[this.mode].Activate();
+          this.TellModeChanged();
+        }
+      }
+      if this.sys.playerComponent == this {
+        this.sys.playerComponent = null;
+      }
+      this.isPlayerRemote = false;
+      this.sys.ctlr.ResetInputs();
+      this.sys.ctlr.Disable();
+    }
+  }
+
   protected cb func OnVehicleFlightModeChangeEvent(evt: ref<VehicleFlightModeChangeEvent>) -> Bool {
     this.modes[this.ModeInList(this.mode)].Deactivate();
     this.mode = this.ModeInList(evt.mode);
@@ -487,13 +552,13 @@ public native class FlightComponent extends GameComponent {
 
       // the player's mode comes from the controller: pick it before activating, or the mode the
       // component last flew in (the Autopilot, after a landing) is the one activated
-      if this.isPlayerMounted {
+      if this.IsPlayerDriven() {
         this.mode = this.sys.ctlr.mode;
       }
       this.mode = this.ModeInList(this.mode);
       this.modes[this.mode].Activate();
 
-      if this.isPlayerMounted {
+      if this.IsPlayerDriven() {
         this.sys.ctlr.Activate(silent);
         FlightAudio.Get().PlayOneShot("vehicle3_on", this.GetVehicle());
       }
@@ -576,7 +641,7 @@ public native class FlightComponent extends GameComponent {
       return;
     }
     if this.active {
-      if this.isPlayerMounted {
+      if this.IsPlayerDriven() {
         this.GetVehicle().ResetQuestEnforceTransform();
         this.sys.ctlr.OnUpdate(timeDelta);
         // the controller's smoothed and normalised inputs (FlightController.StepInputs, in C++)
@@ -638,7 +703,7 @@ public native class FlightComponent extends GameComponent {
       thruster.Update(force, torque);
     }
 
-    if this.isPlayerMounted {
+    if this.IsPlayerDriven() {
       this.sys.ctlr.GetBlackboard().SetFloat(GetAllBlackboardDefs().VehicleFlight.Pitch, this.stats.d_pitchDeg);
       this.sys.ctlr.GetBlackboard().SetFloat(GetAllBlackboardDefs().VehicleFlight.Roll, this.stats.d_rollDeg, false);
       this.sys.ctlr.GetBlackboard().SetFloat(GetAllBlackboardDefs().VehicleFlight.Yaw, this.GetVehicle().GetWorldYaw());
@@ -743,7 +808,7 @@ public native class FlightComponent extends GameComponent {
       GameInstance.GetDelaySystem(this.GetVehicle().GetGame()).DelayEvent(this.GetVehicle(), evt, evt.delay);
     }
 
-    if this.isPlayerMounted {
+    if this.IsPlayerDriven() {
       this.sys.ctlr.Deactivate(silent);
       if !silent {
         FlightAudio.Get().PlayOneShot("vehicle3_off", this.GetVehicle());

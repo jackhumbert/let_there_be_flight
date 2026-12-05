@@ -403,7 +403,8 @@ public native class FlightController extends IScriptable {
     this.GetBlackboard().SetInt(GetAllBlackboardDefs().VehicleFlight.Mode, this.mode);
     let evt = new VehicleFlightModeChangeEvent();
     evt.mode = this.mode;
-    GetMountedVehicle(this.player).QueueEvent(evt);
+    // the car V flies, from its seat or by remote control
+    this.sys.playerComponent.GetVehicle().QueueEvent(evt);
     let newMode = this.sys.playerComponent.modes[this.mode];
     this.ShowSimpleMessage(StringToName(newMode.GetDisplayName() + " " + GetLocalizedTextByKey(n"Simple-Message-Suffix-Enabled")));
     GameInstance.GetAudioSystem(this.gameInstance).Play(n"ui_menu_onpress");
@@ -677,7 +678,10 @@ public native class FlightController extends IScriptable {
   }
 
   public func SetupPositionProviders() -> Void {
-    this.sys.audio.SetWindowSlots(GetMountedVehicle(this.player), FlightAudio.SlotPosition(GetMountedVehicle(this.player), n"window_front_left_a"), FlightAudio.SlotPosition(GetMountedVehicle(this.player), n"window_front_right_a"));
+    let vehicle = this.sys.playerComponent.GetVehicle();
+    if IsDefined(vehicle) {
+      this.sys.audio.SetWindowSlots(vehicle, FlightAudio.SlotPosition(vehicle, n"window_front_left_a"), FlightAudio.SlotPosition(vehicle, n"window_front_right_a"));
+    }
   }
 
   public final func OnUpdate(timeDelta: Float) -> Void {

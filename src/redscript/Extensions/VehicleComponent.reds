@@ -25,3 +25,15 @@ private final func ExplodeVehicle(instigator: wref<GameObject>) -> Void {
   }
 }
 
+
+// Vanilla's remote control quickhack (and a quest's) takes the car or gives it back: V flies it from outside
+// while it is in flight (FlightComponent.OnPlayerRemoteControl).
+@wrapMethod(VehicleComponent)
+protected cb func OnRemoteControlEvent(evt: ref<VehicleRemoteControlEvent>) -> Bool {
+  let result = wrappedMethod(evt);
+  let flight = this.GetVehicle().GetFlightComponent();
+  if IsDefined(flight) {
+    flight.OnPlayerRemoteControl(evt.remoteControl);
+  }
+  return result;
+}

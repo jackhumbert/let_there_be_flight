@@ -73,6 +73,27 @@
 		<include name="VehicleAuxillary" />
 	</context>
 
+	<!-- VEHICLE REMOTE CONTROL - the remote control quickhack: the flight toggle on the ground, the flight
+	     controls in the air, with vanilla's remote control keys (VehicleRemoteControlDrive) -->
+
+	<context name="VehicleRemoteControlDrive" append="true">
+		<include name="VehicleFlightToggle" />
+	</context>
+
+	<context name="VehicleRemoteControlFlight">
+		<include name="BaseVehicleFlight" />
+
+		<include name="CameraMovement" />
+		<include name="VisionActions" />
+		<include name="UIExploration" />
+		<include name="PhotoMode" />
+		<include name="QuickLoadAndSave" />
+		<include name="VehicleAuxillary" />
+
+		<action name="IconicCyberware"		map="IconicCyberware_Button" />
+		<action name="VehicleHorn"			map="Vehicle_Horn" />
+	</context>
+
 	<context name="VehicleFlightCombat">
 		<include name="BaseVehicleFlight" />
 

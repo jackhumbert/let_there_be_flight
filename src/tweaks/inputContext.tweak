@@ -1,5 +1,5 @@
 playerStateMachineDefinitions.InputContext {
-  states += [ "vehicleFlightContext", "vehicleFlightCombatContext", "vehicleFlightDriverMountedWeaponsContext", "vehicleFlightDriverCombatContext", "vehicleFlightDriverCombatTPPContext", "vehicleFlightDriverCombatAimContext", "vehicleFlightDriverCombatMountedWeaponsContext" ];
+  states += [ "vehicleFlightContext", "vehicleFlightCombatContext", "vehicleFlightDriverMountedWeaponsContext", "vehicleFlightDriverCombatContext", "vehicleFlightDriverCombatTPPContext", "vehicleFlightDriverCombatAimContext", "vehicleFlightDriverCombatMountedWeaponsContext", "vehicleRemoteControlFlightContext" ];
 }
 
 // additional properties {
@@ -216,4 +216,56 @@ playerStateMachineInputContext.vehicleFlightDriverCombatMountedWeaponsContext
 
 
 	CName forceInputContext = "VehicleFlightDriverCombatMountedWeapons";
+}
+
+// Flying a car by vanilla's remote control quickhack (Flight/InputContext/VehicleRemoteControlFlightContext.reds).
+// Vanilla's vehicleRemoteControlDriverContext spelled out (inheriting it left the events off: no OnEnter or
+// OnUpdate ran), swapping to and from it as flight goes on and off.
+playerStateMachineInputContext.vehicleRemoteControlFlightContext
+{
+	string stateBodyClassName = "";
+	bool hasEnterCondition = true;
+	bool hasOnEnter = true;
+	bool hasExitCondition = false;
+	bool hasOnExit = true;
+	bool hasOnUpdate = true;
+	bool continueTransitioning_EXPERIMENTAL = true;
+	CName affinity = "None";
+	CName forceInputContext = "VehicleRemoteControlFlight";
+	bool forceInputContextDirectBlend = false;
+	bool[] transitionConditionOverridesEnterCondition = [];
+	bool[] transitionSkipInternalCondition = [];
+	string[] transitionTo = 
+	[
+		"vehicleRemoteControlDriverContext", "baseContext", "allForcedContexts", "allUIContexts"
+	];
+	string[] transitionCondition = 
+	[
+		"=", "=", "", ""
+	];
+}
+
+playerStateMachineInputContext.vehicleRemoteControlDriverContext
+{
+	string[] transitionTo = 
+	[
+		"vehicleRemoteControlFlightContext", "baseContext", "allForcedContexts", "allUIContexts"
+	];
+	string[] transitionCondition = 
+	[
+		"=", "=", "", ""
+	];
+}
+
+// vanilla's list with the flight state first, ahead of vanilla's remote driving
+playerStateMachineInputContext.baseContext
+{
+	string[] transitionTo = 
+	[
+		"vehicleRemoteControlFlightContext", "vehicleRemoteControlDriverContext", "allForcedContexts", "allUIContexts", "vehicleGameplayContext", "allGameplayContexts"
+	];
+	string[] transitionCondition = 
+	[
+		"=", "=", "", "", "", ""
+	];
 }

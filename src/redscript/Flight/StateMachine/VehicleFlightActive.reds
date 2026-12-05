@@ -18,7 +18,11 @@ public class VehicleFlightActiveEvents extends VehicleFlightEventsTransition {
 
   protected func OnDetach(const stateContext: ref<StateContext>, const scriptInterface: ref<StateGameScriptInterface>) -> Void {
     if this.IsInFlight() {
-      FlightController.GetInstance().GetBlackboard().SetBool(GetAllBlackboardDefs().VehicleFlight.ExitedWhileActive, true, true);
+      // V got out of a flying car, unless this is remote control ending: V is on foot all along then
+      let flight = (scriptInterface.owner as VehicleObject).GetFlightComponent();
+      if !IsDefined(flight) || !flight.endingRemoteControl {
+        FlightController.GetInstance().GetBlackboard().SetBool(GetAllBlackboardDefs().VehicleFlight.ExitedWhileActive, true, true);
+      }
       this.SetIsInFlight(false);
     }
   }
@@ -33,7 +37,9 @@ public class VehicleFlightActiveEvents extends VehicleFlightEventsTransition {
   }
   
   public final func OnUpdate(timeDelta: Float, stateContext: ref<StateContext>, scriptInterface: ref<StateGameScriptInterface>) -> Void {
-    if (!FlightController.GetInstance().showOptions) {
+    // by remote control the camera key is vanilla's remote camera (VehicleRemoteControlFlightContextEvents)
+    let vehicle = scriptInterface.owner as VehicleObject;
+    if !FlightController.GetInstance().showOptions && !(IsDefined(vehicle) && vehicle.IsVehicleRemoteControlled()) {
       this.HandleFlightCameraInput(scriptInterface);
     }
   }

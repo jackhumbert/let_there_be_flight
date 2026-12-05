@@ -50,3 +50,8 @@ protected func OnEnter(stateContext: ref<StateContext>, scriptInterface: ref<Sta
   FlightLog.Info("[InputContext] " + NameToString(this.GetStateName()) + " from " + NameToString(stateContext.GetStateMachineCurrentState(n"InputContext")));
   wrappedMethod(stateContext, scriptInterface);
 }
+@wrapMethod(VehicleRemoteControlDriverContextEvents)
+protected func OnEnter(stateContext: ref<StateContext>, scriptInterface: ref<StateGameScriptInterface>) -> Void {
+  FlightLog.Info("[InputContext] " + NameToString(this.GetStateName()) + " from " + NameToString(stateContext.GetStateMachineCurrentState(n"InputContext")));
+  wrappedMethod(stateContext, scriptInterface);
+}
