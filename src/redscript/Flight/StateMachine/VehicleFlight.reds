@@ -102,6 +102,13 @@ public class VehicleFlightEventsTransition extends VehicleFlightTransition {
     FlightSystem.GetInstance().cameraIndex = 1;
     let camera = (scriptInterface.executionOwner as PlayerPuppet).GetFPPCameraComponent();
     if IsDefined(camera) {
+      // The roof camera locks the look (FPPCameraComponent_Rotate) but would keep the one V had, so it should
+      // look straight along the car. The pitch resets; the yaw lives in V's head pose, out of reach, so the
+      // camera turns back by it instead, and the lock keeps it there.
+      camera.ResetPitch();
+      let vehicle = scriptInterface.owner as VehicleObject;
+      let look = Matrix.GetAxisY(camera.GetLocalToWorld());
+      let lookYaw = Rad2Deg(AtanF(Vector4.Dot(look, vehicle.GetWorldRight()), Vector4.Dot(look, vehicle.GetWorldForward())));
       let slotT: WorldTransform;
       let OccupantSlots = (scriptInterface.owner as VehicleObject).GetVehicleComponent().FindComponentByName(n"OccupantSlots") as SlotComponent;
       OccupantSlots.GetSlotTransform(n"seat_front_left", slotT);
@@ -111,8 +118,8 @@ public class VehicleFlightEventsTransition extends VehicleFlightTransition {
       let vwt = Matrix.GetInverted((scriptInterface.owner as VehicleObject).GetLocalToWorld());
       let v = (WorldPosition.ToVector4(WorldTransform.GetWorldPosition(roof)) * vwt) - (WorldPosition.ToVector4(WorldTransform.GetWorldPosition(slotT)) * vwt);
       camera.SetLocalPosition(v + Vector4.Vector3To4(FlightSettings.GetVector3("FPVCameraOffset")));
-      camera.SetLocalOrientation(EulerAngles.ToQuat(MakeEulerAngles(FlightSettings.GetInstance().fpvCameraPitchOffset, 0.0, 0.0)));
-    } 
+      camera.SetLocalOrientation(EulerAngles.ToQuat(MakeEulerAngles(FlightSettings.GetInstance().fpvCameraPitchOffset, lookYaw, 0.0)));
+    }
 
     // let workspotSystem: ref<WorkspotGameSystem> = scriptInterface.GetWorkspotSystem();
     // workspotSystem.SwitchSeatVehicle(scriptInterface.owner, scriptInterface.executionOwner, n"OccupantSlots", n"CustomFlightCamera");
