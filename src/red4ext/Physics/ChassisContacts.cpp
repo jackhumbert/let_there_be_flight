@@ -1,4 +1,5 @@
 #include "Utils/FlightModule.hpp"
+#include "RigidBodyStep.hpp"
 #include "Flight/Component.hpp"
 #include "Flight/DeveloperSettings.hpp"
 #include <RED4ext/Scripting/Natives/vehiclePhysicsData.hpp>
@@ -23,7 +24,7 @@
 //    plus a small bounce, so a contact can stop the vehicle but not launch it.
 // 2. The correction is also an impulse J applied at the contact point r: J = m * dv and
 //    I * dw = r x J, so r (perpendicular to J) = (J x I*dw) / |J|^2. That gives a smoothed
-//    support normal and contact offset. Every fixed step (RigidBody::IntegrateMotion), the
+//    support normal and contact offset. Every fixed step (RigidBody::IntegrateMotion, RigidBodyStep.hpp), the
 //    velocity into the surface is limited to a small creep, weighted down as the contact
 //    moves off the centre of mass (a corner touching down pivots and falls freely). Once
 //    PhysX stops reporting the contact (off a ledge) it lapses and the vehicle falls.
@@ -319,22 +320,64 @@ REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 547299556, PhysXSynchronizer_SyncFrom
   fc->framesSinceSupport = 0;
 }
 
-// void vehicle::RigidBody::IntegrateMotion(float)
-// 2.31: 0x1406F8F40, runs once per fixed step after gravity and the wheel contact solve
-REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 2021199885, RigidBody_IntegrateMotion, RED4ext::vehicle::PhysicsData *rb,
-                          float deltaTime) {
+// vehicle::RigidBody::IntegrateMotion(float) (2.5: hash 2021199885) runs once per fixed step after gravity and the
+// wheel contact solve. Patch 2.51 inlined it into vehicle::BaseObject::FixedUpdate; its hook is now the two halves
+// below (RigidBodyStep.hpp), started from the Recalculate hook (VehicleSpeedUnlimiter.cpp).
+namespace {
+// what BeginIntegrate held for the step's integration; FixedUpdate runs a vehicle's step on one thread
+struct HeldStep {
+  RED4ext::vehicle::PhysicsData *rigidBody = nullptr;
+  Vector3 velocity;
+  RED4ext::Quaternion spin;
+};
+thread_local HeldStep held;
+
+// the return address of FixedUpdate's call to Recalculate, found when the plugin loads
+uintptr_t fixedUpdateRecalculateReturn = 0;
+
+struct RigidBodyStepModule : FlightModule {
+  void Load(const RED4ext::Sdk *aSdk, RED4ext::PluginHandle aHandle) override {
+    // void vehicle::BaseObject::FixedUpdate(FixedUpdateContext const &, tick::Info const &)
+    auto fixedUpdate = reinterpret_cast<const uint8_t *>(RED4ext::UniversalRelocBase::Resolve(2899975327));
+    // void vehicle::RigidBody::Recalculate(void)
+    auto recalculate = RED4ext::UniversalRelocBase::Resolve(593628708);
+    // 2.51: the call is 0x46 bytes in
+    for (size_t i = 0; fixedUpdate && recalculate && i < 0x100; ++i) {
+      if (fixedUpdate[i] != 0xE8) {
+        continue;
+      }
+      auto next = reinterpret_cast<uintptr_t>(fixedUpdate + i + 5);
+      if (next + *reinterpret_cast<const int32_t *>(fixedUpdate + i + 1) == recalculate) {
+        fixedUpdateRecalculateReturn = next;
+        break;
+      }
+    }
+    if (fixedUpdateRecalculateReturn) {
+      spdlog::info("FixedUpdate calls Recalculate, returning to 0x{:X}", fixedUpdateRecalculateReturn);
+    } else {
+      spdlog::error("FixedUpdate's call to Recalculate not found: flying cars sink into what they rest on");
+    }
+  }
+};
+REGISTER_FLIGHT_MODULE(RigidBodyStepModule);
+} // namespace
+
+bool RigidBodyStep::IsFixedUpdateCall(void *aReturnAddress) {
+  return fixedUpdateRecalculateReturn && reinterpret_cast<uintptr_t>(aReturnAddress) == fixedUpdateRecalculateReturn;
+}
+
+bool RigidBodyStep::BeginIntegrate(RED4ext::vehicle::PhysicsData *rb) {
   auto fc = GetActiveFlightComponent(rb);
   if (fc && fc->physxOwned) {
-    // PhysX moves the vehicle; the pose comes back in SyncFromPhysX. The step's gravity and wheel solve have changed
-    // the RigidBody's velocity, which nothing moves with now (PushToPhysX writes from PhysX's own), but the scripts
-    // read it (GetLinearVelocity): put PhysX's back. Left in, the vertical speed read a step of gravity low, 0.16 m/s
-    // at 60 fps, and every mode's damping lifted the car against a sink that was not there (Hover & Fly hovered
-    // 0.14 m over its hover height)
-    if (fc->physxCopied) {
-      rb->velocity = fc->physxLinear;
-      rb->angularVelocity = fc->physxAngular;
-    }
-    return;
+    // PhysX moves the vehicle; the pose comes back in SyncFromPhysX. Recalculate is skipped, as IntegrateMotion
+    // was, and the velocity and spin term are held at zero so the inlined integration leaves the pose alone
+    // (EndIntegrate puts them back).
+    held.rigidBody = rb;
+    held.velocity = rb->velocity;
+    held.spin = rb->orientation;
+    rb->velocity = Vector3();
+    rb->orientation = RED4ext::Quaternion(0.0f, 0.0f, 0.0f, 0.0f);
+    return true;
   }
   if (fc && fc->framesSinceSupport <= kSupportFrames) {
     // Linear only, at the centre of mass. Applying the impulse at the estimated contact
@@ -351,7 +394,25 @@ REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 2021199885, RigidBody_IntegrateMotion
       rb->velocity = Sub(rb->velocity, Scale(n, (vn + kCreepSpeed) * weight));
     }
   }
-  RigidBody_IntegrateMotion_Original(rb, deltaTime);
+  return false;
+}
+
+void RigidBodyStep::EndIntegrate(RED4ext::vehicle::PhysicsData *rb) {
+  if (!rb || held.rigidBody != rb) {
+    return;
+  }
+  held.rigidBody = nullptr;
+  rb->velocity = held.velocity;
+  rb->orientation = held.spin;
+  // The step's gravity and wheel solve have changed the RigidBody's velocity, which nothing moves with now
+  // (PushToPhysX writes from PhysX's own), but the scripts read it (GetLinearVelocity): put PhysX's back. Left
+  // in, the vertical speed read a step of gravity low, 0.16 m/s at 60 fps, and every mode's damping lifted the
+  // car against a sink that was not there (Hover & Fly hovered 0.14 m over its hover height)
+  auto fc = GetActiveFlightComponent(rb);
+  if (fc && fc->physxCopied) {
+    rb->velocity = fc->physxLinear;
+    rb->angularVelocity = fc->physxAngular;
+  }
 }
 
 // bool vehicle::PhysXSynchronizer::PushToPhysX(ChassisComponent &, RigidBody const &, float, float, float)

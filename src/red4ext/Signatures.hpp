@@ -28,11 +28,11 @@
 // RED4ext::CRTTIHandleType **__fastcall CreateCRTTIHandleTypeFromClass(RED4ext::CRTTIHandleType **a1,
                                                                     //  RED4ext::CBaseRTTIType *a2);
 
-/// @hash 682896186
+/// @hash 682896186 (inlined in 2.51; RuntimeProperties.cpp builds the type itself)
 // RED4ext::CRTTIWeakHandleType **__fastcall CreateCRTTIWeakHandleTypeFromClass(RED4ext::CRTTIWeakHandleType **a1,
                                                                             //  RED4ext::CBaseRTTIType *a2);
 
-/// @hash 2481073725
+/// @hash 2481073725 (inlined in 2.51; RuntimeProperties.cpp builds the type itself)
 // RED4ext::CRTTIResourceAsyncReferenceType **__fastcall CreateCRTTIRaRefTypeFromClass(RED4ext::CRTTIResourceAsyncReferenceType **a1,
                                                                               //  RED4ext::CBaseRTTIType *a2);
 

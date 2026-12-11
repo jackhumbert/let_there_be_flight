@@ -16,9 +16,35 @@ RED4ext::CRTTIHandleType **__fastcall CreateCRTTIArrayTypeFromClass(RED4ext::CRT
   return call(a1, a2);
 }
 
-RED4ext::CRTTIWeakHandleType ** __fastcall CreateCRTTIWeakHandleTypeFromClass(RED4ext::CRTTIWeakHandleType **a1, RED4ext::CBaseRTTIType *a2) {
-RED4ext::UniversalRelocFunc<decltype(&CreateCRTTIWeakHandleTypeFromClass)> call(682896186);
-  return call(a1, a2);
+// rtti::CreateWeakHandleType and rtti::CreateResourceReferenceType (682896186, 2481073725) were inlined in 2.51, so
+// the type is built here the way they built it: a 0x28-byte type from the RTTI pool with the game's vftable, its
+// inner type, its name (`whandle:<inner>` / `raRef:<inner>`, from the game's formatter) and its computed name (the
+// game's FormatScriptedReferenceTypeName of that name).
+using FormatTypeName = RED4ext::CName *(*)(RED4ext::CName *, RED4ext::CName);
+
+template <typename T> static T *NewReferenceType(uint32_t aVtblHash, uint32_t aFormatHash, RED4ext::CBaseRTTIType *aInner) {
+  // rtti::FormatScriptedReferenceTypeName(CName)
+  static RED4ext::UniversalRelocFunc<FormatTypeName> computeName(1604391986);
+  RED4ext::UniversalRelocVtbl vtbl(aVtblHash);
+  RED4ext::UniversalRelocFunc<FormatTypeName> formatName(aFormatHash);
+
+  auto memory = RED4ext::Memory::RTTIAllocator::Get()->Alloc(sizeof(T)).memory;
+  if (!memory) {
+    return nullptr;
+  }
+  std::memset(memory, 0, sizeof(T));
+  auto type = static_cast<T *>(memory);
+  *reinterpret_cast<uintptr_t **>(type) = vtbl;
+  type->innerType = aInner;
+  formatName(&type->name, aInner->GetName());
+  computeName(&type->computedName, type->name);
+  return type;
+}
+
+RED4ext::CRTTIWeakHandleType **__fastcall CreateCRTTIWeakHandleTypeFromClass(RED4ext::CRTTIWeakHandleType **a1, RED4ext::CBaseRTTIType *a2) {
+  // rtti::WeakHandleType's vftable, rtti::FormatWeakHandleTypeName(CName)
+  *a1 = NewReferenceType<RED4ext::CRTTIWeakHandleType>(2392721862, 3313373497, a2);
+  return a1;
 }
 
 RED4ext::CRTTIHandleType **__fastcall CreateCRTTIHandleTypeFromClass(RED4ext::CRTTIHandleType **a1, RED4ext::CBaseRTTIType *a2) {
@@ -27,8 +53,9 @@ RED4ext::CRTTIHandleType **__fastcall CreateCRTTIHandleTypeFromClass(RED4ext::CR
 }
 
 RED4ext::CRTTIResourceAsyncReferenceType **__fastcall CreateCRTTIRaRefTypeFromClass(RED4ext::CRTTIResourceAsyncReferenceType **a1, RED4ext::CBaseRTTIType *a2) {
-  RED4ext::UniversalRelocFunc<decltype(&CreateCRTTIRaRefTypeFromClass)> call(2481073725);
-  return call(a1, a2);
+  // rtti::ResourceReferenceType's vftable, rtti::FormatResRefTypeName(CName)
+  *a1 = NewReferenceType<RED4ext::CRTTIResourceAsyncReferenceType>(850136775, 2087915436, a2);
+  return a1;
 }
 
 // The RTTI type `<wrapper>:<inner>` (whandle, handle, array, raRef) for a native property's

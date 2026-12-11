@@ -9,6 +9,7 @@
 #include "Flight/Component.hpp"
 
 #include "VehicleSpeedUnlimiter.hpp"
+#include "RigidBodyStep.hpp"
 #include "Audio/Acoustics/LiveRays.hpp"
 #include <queue>
 
@@ -29,26 +30,109 @@ REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 2526549425, WheelSuspensionBase_Apply
   WheelSuspensionBase_ApplyAllResistances_Original(self, deltaTime);
 }
 
-  // void vehicle::RigidBody::ApplyAngularImpulse(Vector3 const &, Vector3 const &)
-REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 3303544265, RigidBody_ApplyAngularImpulse,
-                     RED4ext::vehicle::PhysicsData *physicsData, RED4ext::Vector3 *offset, RED4ext::Vector3 *torque) {
-  auto fc = FlightComponent::Get(physicsData->vehicle);
-  if (fc && fc->active) {
+// vehicle::RigidBody::ApplyImpulse and ApplyAngularImpulse (2.5: hashes 611586815, 3303544265) add to the rigid
+// body's force and torque, which Recalculate folds into the velocity. Their hooks dropped every impulse while
+// flying. Patch 2.51 inlined them into their callers, so each caller is wrapped in an ImpulseGuard::Scope instead.
+// Not wrapped: vehicle::Solver::SolveContacts, whose linear push and scaled torque got past the old hooks too, and
+// the callers already skipped while flying (ApplyAntiSwaybarForce, DrivingForcesHelper::Apply below).
+namespace {
+thread_local ImpulseGuard::Scope *openScope = nullptr;
+}
+
+ImpulseGuard::Scope::Scope(RED4ext::vehicle::BaseObject *aVehicle) {
+  if (!aVehicle || !aVehicle->physicsData) {
     return;
-  } else {
-    RigidBody_ApplyAngularImpulse_Original(physicsData, offset, torque);
+  }
+  auto fc = FlightComponent::Get(aVehicle);
+  if (!fc || !fc->active) {
+    return;
+  }
+  rigidBody = aVehicle->physicsData;
+  force = rigidBody->force;
+  torque = rigidBody->torque;
+  outer = openScope;
+  openScope = this;
+}
+
+ImpulseGuard::Scope::~Scope() {
+  if (!rigidBody) {
+    return;
+  }
+  rigidBody->force = force;
+  rigidBody->torque = torque;
+  openScope = outer;
+}
+
+void ImpulseGuard::BeforeRecalculate(RED4ext::vehicle::PhysicsData *aRigidBody) {
+  bool dropped = false;
+  for (auto scope = openScope; scope; scope = scope->outer) {
+    if (scope->rigidBody != aRigidBody) {
+      continue;
+    }
+    if (!dropped) {
+      aRigidBody->force = scope->force;
+      aRigidBody->torque = scope->torque;
+      dropped = true;
+    }
+    // folded into the velocity now: nothing of it to put back when the scope closes
+    scope->force = RED4ext::Vector3();
+    scope->torque = RED4ext::Vector3();
   }
 }
 
-// void vehicle::RigidBody::ApplyImpulse(Vector3 const &, Vector3 const &)
-REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 611586815, RigidBody_ApplyImpulse,
-                     RED4ext::vehicle::PhysicsData *physicsData, RED4ext::Vector3 *offset, RED4ext::Vector3 *force) {
-  auto fc = FlightComponent::Get(physicsData->vehicle);
-  if (fc && fc->active) {
-    return;
-  } else {
-    RigidBody_ApplyImpulse_Original(physicsData, offset, force);
-  }
+// void vehicle::WheelSuspensionBase::ApplySpringForce(float, uint32_t, Wheel const &, WheelRuntimeData &, float)
+REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 842735857, WheelSuspensionBase_ApplySpringForce,
+                          RED4ext::vehicle::WheeledPhysics *self, float a2, uint32_t wheelIndex, void *wheel,
+                          void *runtimeData, float a6) {
+  ImpulseGuard::Scope guard(self->parent);
+  WheelSuspensionBase_ApplySpringForce_Original(self, a2, wheelIndex, wheel, runtimeData, a6);
+}
+
+// void vehicle::BaseObject::OnPhysicalImpulseEvent(ent::events::PhysicalImpulseEvent const &)
+REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 3222806751, BaseObject_OnPhysicalImpulseEvent,
+                          RED4ext::vehicle::BaseObject *self, void *event) {
+  ImpulseGuard::Scope guard(self);
+  BaseObject_OnPhysicalImpulseEvent_Original(self, event);
+}
+
+// void vehicle::WaterControl::Update(float), its vehicle first
+REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 376180158, WaterControl_Update, RED4ext::vehicle::BaseObject **self,
+                          float deltaTime) {
+  ImpulseGuard::Scope guard(*self);
+  WaterControl_Update_Original(self, deltaTime);
+}
+
+// void vehicle::AirControl::Update(float), its vehicle first. (AirControl::ApplyImpulse itself has callers that
+// keep registers across the call, which a hook would not.)
+REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 4131392727, AirControl_Update, RED4ext::vehicle::BaseObject **self,
+                          float deltaTime) {
+  ImpulseGuard::Scope guard(*self);
+  AirControl_Update_Original(self, deltaTime);
+}
+
+// void game::VehicleDestruction::Wheel::ProcessHit(Vector3 const &, Vector3 const &, vehicle::BaseObject *,
+//   uint32_t, WeakHandle<game::Object>, float)
+REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 1101212268, VehicleDestructionWheel_ProcessHit, void *self,
+                          RED4ext::Vector3 *a2, RED4ext::Vector3 *a3, RED4ext::vehicle::BaseObject *vehicle,
+                          uint32_t a5, void *instigator, float a7) {
+  ImpulseGuard::Scope guard(vehicle);
+  VehicleDestructionWheel_ProcessHit_Original(self, a2, a3, vehicle, a5, instigator, a7);
+}
+
+// void vehicle::TankSuspension::QuerySprings(float)
+REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 2778927400, TankSuspension_QuerySprings,
+                          RED4ext::vehicle::WheeledPhysics *self, float deltaTime) {
+  ImpulseGuard::Scope guard(self->parent);
+  TankSuspension_QuerySprings_Original(self, deltaTime);
+}
+
+// void vehicle::BaseObject::FixedUpdate(FixedUpdateContext const &, tick::Info const &)
+// IntegrateMotion was inlined here (RigidBodyStep.hpp). FixedUpdate_PostSolve below puts back what the step's
+// integration held; this is for vehicles whose physics has no FixedUpdate_PostSolve.
+REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 2899975327, BaseObject_FixedUpdate, RED4ext::vehicle::BaseObject *self,
+                          void *context, void *info) {
+  BaseObject_FixedUpdate_Original(self, context, info);
+  RigidBodyStep::EndIntegrate(self->physicsData);
 }
 
 // where driverHelpers are processed
@@ -59,6 +143,10 @@ REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 611586815, RigidBody_ApplyImpulse,
 
 // void vehicle::WheelSuspensionBase::FixedUpdate_PostSolve(float)
 REGISTER_FLIGHT_HOOK_HASH(uintptr_t __fastcall, 3281786499, WheelSuspensionBase_FixedUpdate_PostSolve, RED4ext::vehicle::WheeledPhysics *p, float deltaTime) {
+  // the next thing BaseObject::FixedUpdate does after the integration inlined there
+  if (p->parent) {
+    RigidBodyStep::EndIntegrate(p->parent->physicsData);
+  }
   auto fc = FlightComponent::Get(p->parent);
   if (fc) {
     auto size = p->driveHelpers.size;
