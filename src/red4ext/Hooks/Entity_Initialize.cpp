@@ -1,6 +1,5 @@
 
 #include "Flight/Component.hpp"
-#include "LoadResRef.hpp"
 #include "Utils/FlightModule.hpp"
 #include <RED4ext/Common.hpp>
 #include <RED4ext/Scripting/Natives/Generated/WidgetHudComponent.hpp>
@@ -228,11 +227,8 @@ REGISTER_FLIGHT_HOOK_HASH(void, 3490519617, Entity_Initialize, EntityExt *entity
       auto whc = rtti->GetClass("WidgetHudComponent")->CreateInstance<RED4ext::WidgetHudComponent *>(true);
       whc->name = "FlightHUD";
       whc->id = RED4ext::CRUID::Next();
-      // auto resource =
-      // RED4ext::Ref<RED4ext::ink::HudEntriesResource>("user\\jackhumbert\\widgets\\hud_flight.inkhud", true);
       whc->hudEntriesResource.path = FLIGHT_HUD_ENTRIES;
-      // whc->hudEntriesResource.token = resource.token;
-      LoadResRef<RED4ext::ink::HudEntriesResource>(&whc->hudEntriesResource.path, &whc->hudEntriesResource.token, false);
+      whc->hudEntriesResource.LoadAsync(); // res::ResourceLoader::IssueLoadingRequest, through the SDK
       entity->componentsStorage.components.EmplaceBack(RED4ext::Handle<RED4ext::WidgetHudComponent>(whc));
       LTBF_WARN_ONCE("[Entity_Initialize] FlightHUD component added per vehicle (HUD attached to player is off)");
     }

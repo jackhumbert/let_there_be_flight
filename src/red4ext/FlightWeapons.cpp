@@ -23,7 +23,6 @@
 #include <RED4ext/Scripting/Natives/Generated/ink/HudEntriesResource.hpp>
 #include <RED4ext/Scripting/Natives/Generated/game/CameraComponent.hpp>
 #include <RED4ext/Scripting/Natives/Generated/game/OccupantSlotComponent.hpp>
-#include "LoadResRef.hpp"
 #include <spdlog/spdlog.h>
 #include "Physics/VehiclePhysicsUpdate.hpp"
 #include "FlightWeapons.hpp"

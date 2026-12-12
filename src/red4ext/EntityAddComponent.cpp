@@ -2,7 +2,6 @@
 #include "Flight/Component.hpp"
 #include "FlightSystem.hpp"
 #include "FlightWeapons.hpp"
-#include "LoadResRef.hpp"
 #include "Physics/VehiclePhysicsUpdate.hpp"
 #include "Utils/FlightModule.hpp"
 #include <RED4ext/Common.hpp>
