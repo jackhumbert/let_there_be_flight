@@ -3,6 +3,8 @@
 #include "Flight/Component.hpp"
 #include "Flight/DeveloperSettings.hpp"
 #include <RED4ext/Scripting/Natives/vehiclePhysicsData.hpp>
+#include <RED4ext/Scripting/Natives/vehicleChassisComponent.hpp>
+#include <RED4ext/Scripting/Natives/physicsProxyHelper.hpp>
 #include <RED4ext/Scripting/Natives/Generated/WorldTransform.hpp>
 #include <RED4ext/Scripting/Natives/Generated/Quaternion.hpp>
 #include <cmath>
@@ -101,26 +103,49 @@ constexpr float kContactSpinDecay = 0.5f;
 // pushes about a tenth of gravity's step
 constexpr float kGroundPushThreshold = 0.015f;
 
-// alignment-safe scratch for the engine's 0x20-byte ConcurrentProxyWriter
-struct alignas(16) ProxyWriterStorage {
-  uint8_t data[0x40];
-};
+using RED4ext::physics::ProxyHelper;
 
+// vehicle::ChassisComponent::GetBodyIsKinematic, GetBodyLinearVelocity and GetBodyAngularVelocity (all inlined in
+// 2.51): body 0's value as the chassis proxy's pending state has it
 bool ChassisIsKinematic(void *chassis) {
-  // bool vehicle::ChassisComponent::GetBodyIsKinematic() const
-  return RED4ext::IHookable::StaticHook<bool, 856298520>(chassis);
+  bool out = false;
+  ProxyHelper::GetStateValue(static_cast<RED4ext::vehicle::ChassisComponent *>(chassis)->proxyID, 0, 0,
+                             ProxyHelper::kStateValue_IsKinematic, &out, sizeof(out));
+  return out;
+}
+RED4ext::Vector4 ChassisBodyVector(void *chassis, uint32_t aStateValue) {
+  Vector3 out;
+  ProxyHelper::GetStateValue(static_cast<RED4ext::vehicle::ChassisComponent *>(chassis)->proxyID, 0, 0, aStateValue,
+                             &out, 0xC);
+  return RED4ext::Vector4(out.X, out.Y, out.Z, 0.0f);
 }
 RED4ext::Vector4 ChassisLinearVelocity(void *chassis) {
-  alignas(16) RED4ext::Vector4 out;
-  // Vector4 vehicle::ChassisComponent::GetBodyLinearVelocity() const
-  RED4ext::IHookable::StaticHook<RED4ext::Vector4 *, 1665341632>(chassis, &out);
-  return out;
+  return ChassisBodyVector(chassis, ProxyHelper::kStateValue_LinearVelocity);
 }
 RED4ext::Vector4 ChassisAngularVelocity(void *chassis) {
-  alignas(16) RED4ext::Vector4 out;
-  // Vector4 vehicle::ChassisComponent::GetBodyAngularVelocity() const
-  RED4ext::IHookable::StaticHook<RED4ext::Vector4 *, 2145786159>(chassis, &out);
-  return out;
+  return ChassisBodyVector(chassis, ProxyHelper::kStateValue_AngularVelocity);
+}
+// vehicle::ChassisComponent::CreateWriter (inlined in 2.51): a writer on the chassis proxy, holding its lock
+struct ChassisWriter : ProxyHelper {
+  explicit ChassisWriter(void *chassis)
+      : ProxyHelper(static_cast<RED4ext::vehicle::ChassisComponent *>(chassis)->proxyID,
+                    &static_cast<RED4ext::vehicle::ChassisComponent *>(chassis)->sharedMutex) {
+    mutex->Lock();
+  }
+  ~ChassisWriter() {
+    UpdateProxyCache();
+    Unlock();
+  }
+};
+// vehicle::RigidBody::ApplyNewXform (inlined in 2.51): the pose, then the centre of mass and world inertia from it
+void ApplyNewXform(RED4ext::vehicle::PhysicsData *rb, const RED4ext::WorldTransform &aXform) {
+  auto body = reinterpret_cast<uint8_t *>(rb);
+  *reinterpret_cast<RED4ext::WorldPosition *>(body + 0x150) = aXform.Position;
+  *reinterpret_cast<RED4ext::Quaternion *>(body + 0x160) = aXform.Orientation;
+  // void vehicle::RigidBody::RecalculateCOMPosition()
+  RED4ext::UniversalRelocFunc<void (*)(void *)>(3738178120)(rb);
+  // void vehicle::RigidBody::RecalculateMomentOfInertiaWorld()
+  RED4ext::UniversalRelocFunc<void (*)(void *)>(2849248781)(rb);
 }
 void SetTracking(void *sync, const Vector3 &linear, const Vector3 &angular) {
   auto t = reinterpret_cast<uint8_t *>(sync);
@@ -191,8 +216,7 @@ REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 547299556, PhysXSynchronizer_SyncFrom
     alignas(16) RED4ext::WorldTransform xform;
     xform.Position = RED4ext::WorldPosition(pose.position);
     xform.Orientation = pose.orientation;
-    // void vehicle::RigidBody::ApplyNewXform(WorldTransform const &)
-    RED4ext::IHookable::StaticHook<void, 3129742900>(rb, &xform);
+    ApplyNewXform(rb, xform);
     if (Flight::Developer().currentInertia) {
       TurnInertia(rb, pose.orientation);
     }
@@ -207,13 +231,12 @@ REGISTER_FLIGHT_HOOK_HASH(void __fastcall, 547299556, PhysXSynchronizer_SyncFrom
       }
       lv = RED4ext::Vector4();
       av = RED4ext::Vector4();
-      Vector3 zero;
-      ProxyWriterStorage writer;
-      RED4ext::IHookable::StaticHook<void *, 3550813847>(chassis, &writer);
-      RED4ext::IHookable::StaticHook<void *, 1416501174>(&writer, &zero, 0u);
-      RED4ext::IHookable::StaticHook<void *, 1900746789>(&writer, &zero, 0u);
-      RED4ext::IHookable::StaticHook<void *, 200045>(&writer);
-      RED4ext::IHookable::StaticHook<char, 1189351231>(&writer);
+      {
+        Vector3 zero;
+        ChassisWriter writer(chassis);
+        writer.SetLinearVelocity(zero, 0);
+        writer.SetAngularVelocity(zero, 0);
+      }
       SetTracking(self, Vector3(), Vector3());
     }
 
@@ -459,17 +482,13 @@ REGISTER_FLIGHT_HOOK_HASH(char __fastcall, 3628605463, PhysXSynchronizer_PushToP
     return PhysXSynchronizer_PushToPhysX_Original(self, chassis, rb, a4, a5, a6);
   }
 
-  ProxyWriterStorage writer;
-  // ConcurrentProxyWriter vehicle::ChassisComponent::CreateWriter() (takes the proxy lock)
-  RED4ext::IHookable::StaticHook<void *, 3550813847>(chassis, &writer);
-  // ProxyWriter &physics::ProxyWriter::Set...(..., uint32_t actor)
-  RED4ext::IHookable::StaticHook<void *, 1416501174>(&writer, &linear, 0u);
-  RED4ext::IHookable::StaticHook<void *, 1900746789>(&writer, &angular, 0u);
-  RED4ext::IHookable::StaticHook<void *, 100078185>(&writer, false, 0u);
-  // void physics::ProxyWriter::Commit()
-  RED4ext::IHookable::StaticHook<void *, 200045>(&writer);
-  // physics::ConcurrentProxyWriter::~ConcurrentProxyWriter() (releases the lock)
-  RED4ext::IHookable::StaticHook<char, 1189351231>(&writer);
+  {
+    // committed and unlocked as it goes out of scope
+    ChassisWriter writer(chassis);
+    writer.SetLinearVelocity(linear, 0);
+    writer.SetAngularVelocity(angular, 0);
+    writer.SetIsSleeping(false, 0);
+  }
 
   rb->velocity = linear;
   rb->angularVelocity = angular;
