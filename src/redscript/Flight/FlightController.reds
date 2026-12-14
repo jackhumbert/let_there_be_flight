@@ -172,6 +172,8 @@ public native class FlightController extends IScriptable {
   private func Initialize() {
     FlightLog.Info("[FlightController] Initialize");
     this.sys = FlightSystem.GetInstance();
+    // keeps the key binding fields current, which the camera reset hook reads (UpdateVehicleCameraInput.cpp)
+    LTBF_RegisterListener(this);
     this.enabled = false;
     this.active = false;
     this.showOptions = false;
