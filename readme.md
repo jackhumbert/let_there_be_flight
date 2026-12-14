@@ -29,7 +29,7 @@ The settings are in Mod Settings; [docs/nexus/settings-guide.md](docs/nexus/sett
 * [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl) 1.29.0+ (optional on game 2.5+)
 * [Redscript](https://github.com/jac3km4/redscript) 0.5.32+
 * [Input Loader](https://github.com/jackhumbert/cyberpunk2077-input-loader) 0.2.4+
-* [Mod Settings](https://github.com/jackhumbert/mod_settings) 0.2.23+ (optional: the settings menu and key rebinding)
+* [Mod Settings](https://github.com/jackhumbert/mod_settings) 0.2.39+ (optional: the settings menu and key rebinding)
 
 ## Configuration
 

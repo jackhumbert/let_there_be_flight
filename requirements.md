@@ -4,4 +4,4 @@
 * ArchiveXL 1.29.0+ (optional on game 2.5+)
 * Redscript 0.5.32+
 * Input Loader 0.2.4+
-* Mod Settings 0.2.23+ (optional)
+* Mod Settings 0.2.39+ (optional)

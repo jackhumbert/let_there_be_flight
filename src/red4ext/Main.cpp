@@ -193,7 +193,8 @@ RED4EXT_C_EXPORT bool RED4EXT_CALL Main(RED4ext::PluginHandle aHandle, RED4ext::
     // the first ArchiveXL and TweakXL releases for game 2.51 (requirements.md, CMakeLists.txt)
     auto archiveXL_version = RED4EXT_SEMVER(1, 29, 0);
     auto tweakXL_version = RED4EXT_SEMVER(1, 13, 0);
-    auto modSettings_version = RED4EXT_SEMVER(0, 2, 23);
+    // Mod Settings before 0.2.39 closes game 2.51 before the main menu when a mod has key binding settings
+    auto modSettings_version = RED4EXT_SEMVER(0, 2, 39);
 
     auto has_inputLoader = HasDependency(L"input_loader", inputLoader_version) == FoundWithCorrectVersion;
     auto has_archiveXL = HasDependency(L"ArchiveXL", archiveXL_version) == FoundWithCorrectVersion;

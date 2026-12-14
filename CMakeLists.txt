@@ -439,7 +439,7 @@ configure_folder_file(readme.md)
 configure_folder_file(license.md)
 
 mod_require("Input Loader" 0.2.4)
-mod_require("Mod Settings" 0.2.23 OPTIONAL)
+mod_require("Mod Settings" 0.2.39 OPTIONAL)
 
 configure_uninstall()
 configure_release(${MOD_SLUG}_${MOD_VERSION_STR}.zip)
