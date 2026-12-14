@@ -157,9 +157,9 @@ find_package(PhysX3)
 find_package(ModSettings)
 find_package(InputLoader)
 find_package(ArchiveXL)
-# 1.28.3 fixed instanced mesh world node mutations (the proxy colliders' sector edits); the shared
-# FindArchiveXL asks for 1.28.0. Keep in step with archiveXL_version in Main.cpp.
-mod_require(ArchiveXL 1.28.3 NOTE "optional on game 2.5+")
+# 1.29.0 is the first release for game 2.51, as the shared FindArchiveXL asks; LTBF's note on it is added here.
+# Keep in step with archiveXL_version in Main.cpp.
+mod_require(ArchiveXL 1.29.0 NOTE "optional on game 2.5+")
 find_package(TweakXL)
 
 # Mod Settings' C++ API (its Variable struct; AddVariable is looked up at runtime: Flight/FlightSettingsLink.cpp)

@@ -24,9 +24,9 @@ The settings are in Mod Settings; [docs/nexus/settings-guide.md](docs/nexus/sett
 
 ## Dependencies
 
-* [RED4ext](https://github.com/WopsS/RED4ext) 1.31.0+
-* [TweakXL](https://github.com/psiberx/cp2077-tweak-xl) 1.12.0+
-* [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl) 1.28.3+ (optional on game 2.5+)
+* [RED4ext](https://github.com/WopsS/RED4ext) 1.32.0+
+* [TweakXL](https://github.com/psiberx/cp2077-tweak-xl) 1.13.0+
+* [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl) 1.29.0+ (optional on game 2.5+)
 * [Redscript](https://github.com/jac3km4/redscript) 0.5.32+
 * [Input Loader](https://github.com/jackhumbert/cyberpunk2077-input-loader) 0.2.4+
 * [Mod Settings](https://github.com/jackhumbert/mod_settings) 0.2.23+ (optional: the settings menu and key rebinding)
