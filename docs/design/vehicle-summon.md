@@ -75,8 +75,9 @@ the vehicle system's record spawn instead, `game::VehicleSystem::RequestNewVehic
 
 `RequestNewVehicle(WorldTransform const&, TweakDBID, red::FixedSizeFunction<void(game::EntityStub*),64,8> const&) -> bool`
 
-- It is not in the address database, so `FlightCarSummon` finds it by scanning the live vtable for
-  its image offset. No match returns false and the summon stays vanilla.
+- It resolves by its RED4ext address hash (1416967275), and `FlightCarSummon` checks that the live
+  VehicleSystem vtable holds it before calling. A missing hash or no match returns false and the
+  summon stays vanilla.
 - `WorldTransform` is three int32s, the fixed-point position (the float times 2^17), then the
   quaternion. It is not the 32-byte `Transform` of the quest nodes.
 - The callback must be real. When the stub materializes, the game calls the callback's dispatcher

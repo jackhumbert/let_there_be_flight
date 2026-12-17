@@ -20,9 +20,9 @@
 // materialization the machinery calls the dispatcher's [0] unconditionally (a zeroed callback
 // crashed that way) and [0] is where the spawned entity's id lands.
 //
-// The vtable entry is not in the shipped address DB, so the call scans the live vtable for the
-// 2.5 image offset of the function; no entry matches = false and the summon stays vanilla
-// (which refuses at a pad rather than crash).
+// The function resolves by its RED4ext address hash, and the call checks that the live VehicleSystem
+// vtable holds it before calling; a missing hash or no matching entry = false and the summon stays
+// vanilla (which refuses at a pad rather than crash).
 #include <RED4ext/Common.hpp>
 #include <RED4ext/NativeTypes.hpp>
 #include <RED4ext/Scripting/Natives/entEntityID.hpp>

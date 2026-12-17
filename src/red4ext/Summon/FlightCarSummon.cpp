@@ -1,6 +1,7 @@
 #include "Summon/FlightCarSummon.hpp"
 
 #include "Flight/Settings.hpp"
+#include "Utils/Resolve.hpp"
 
 #include <Windows.h>
 #include <spdlog/spdlog.h>
@@ -16,10 +17,10 @@
 #include <shared_mutex>
 
 // game::VehicleSystem::RequestNewVehicle(WorldTransform const&, TweakDBID,
-// red::FixedSizeFunction<void(EntityStub*),64,8> const&), a virtual bool on 2.5 (the vtable's
-// entry there; its neighbours hold RestoreVehicle, then DespawnVehicle). This binary's offset
-// only seeds the live vtable scan (see FlightCarSummon.hpp).
-constexpr uintptr_t kRequestNewVehicleOffset = 0x21AD480;
+// red::FixedSizeFunction<void(EntityStub*),64,8> const&), a virtual bool: its RED4ext address hash
+// (in the address database of 2.5 and 2.51). The call also checks that the VehicleSystem's vtable
+// holds it (see FlightCarSummon.hpp).
+constexpr uint32_t kRequestNewVehicleHash = 1416967275;
 
 namespace {
 // The red::FixedSizeFunction the spawn takes: 64 bytes of storage plus the erased dispatcher
@@ -121,7 +122,12 @@ bool FlightCarSummon::SpawnVehicleAt(RED4ext::TweakDBID aRecord, float aX, float
   if (!vtable) {
     return false;
   }
-  const auto expected = reinterpret_cast<uintptr_t>(GetModuleHandle(nullptr)) + kRequestNewVehicleOffset;
+  const auto expected = Utils::TryResolve(kRequestNewVehicleHash);
+  if (!expected) {
+    spdlog::warn("[FlightCarSummon] RequestNewVehicle is not in this game's address database - the pad summon "
+                 "yields to vanilla");
+    return false;
+  }
   for (uintptr_t i = 0; i < 256; ++i) {
     auto* entry = vtable[i];
     if (reinterpret_cast<uintptr_t>(entry) != expected) {
@@ -132,8 +138,8 @@ bool FlightCarSummon::SpawnVehicleAt(RED4ext::TweakDBID aRecord, float aX, float
     // value scaled by 2^17 (math::WorldTransform::_ToXForm multiplies by 2^-17), then the
     // quaternion; TweakDBID by value; our FixedSizeFunction const& - storage plus the
     // dispatcher at +64.) Verified against the 2.5 binary (the summon machine's own spawn, and
-    // a spawn that passed floats here landed 8 km up); a vtable that no longer holds the offset never
-    // gets here.
+    // a spawn that passed floats here landed 8 km up); a vtable that does not hold the resolved function
+    // never gets here.
     struct alignas(16) WorldTransform {
       int32_t x;
       int32_t y;
@@ -157,7 +163,7 @@ bool FlightCarSummon::SpawnVehicleAt(RED4ext::TweakDBID aRecord, float aX, float
     return reinterpret_cast<RequestFn>(entry)(system, &at, aRecord.value, &callback);
   }
   spdlog::warn(
-      "[FlightCarSummon] RequestNewVehicle is not where 2.5 had it - the pad summon yields to vanilla");
+      "[FlightCarSummon] RequestNewVehicle is not in the VehicleSystem's vtable - the pad summon yields to vanilla");
   return false;
 }
 
