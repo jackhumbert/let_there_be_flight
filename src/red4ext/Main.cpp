@@ -134,6 +134,12 @@ bool OnInitializationExit(RED4ext::CGameApplication *aApp) {
   auto depot = RED4ext::ResourceDepot::Get();
   auto mounted = depot && depot->ResourceExists("user\\jackhumbert\\localization\\let_there_be_flight.en-us.json");
   spdlog::info("Archive mounted: {} (via {})", mounted, builtInArchives ? "built-in mod loader" : "ArchiveXL");
+  // other mods' landing pads, now that their archives are mounted: the pads join the list, their decks the nav map
+  auto solids = Navigation::Helipads::Get().ActivateExtra(
+      [depot](const std::string &aResource) { return depot && depot->ResourceExists(aResource.c_str()); });
+  if (!solids.empty()) {
+    Navigation::NavMap::Get().SetSolids(std::move(solids));
+  }
 
   // One value per kind of entry the tweaks create: a new typed flat and a field on a cloned record
   // Read the flats directly: calling the static TweakDBInterface natives through ExecuteFunction crashes on 2.5
@@ -250,6 +256,7 @@ RED4EXT_C_EXPORT bool RED4EXT_CALL Main(RED4ext::PluginHandle aHandle, RED4ext::
       Navigation::NavMap::Get().Load(Utils::GetRootDir() / "red4ext" / "plugins" / "let_there_be_flight" / "navmap.bin");
     }
     Navigation::Helipads::Get().Load(Utils::GetRootDir() / "red4ext" / "plugins" / "let_there_be_flight" / "helipads.tsv");
+    Navigation::Helipads::Get().LoadExtra(Utils::GetRootDir() / "red4ext" / "plugins" / "let_there_be_flight" / "pads");
     Navigation::Gates::Get().Load(Utils::GetRootDir() / "red4ext" / "plugins" / "let_there_be_flight" / "gates.tsv");
     // the areas the game keeps the player out of, laid over the nav map once the player is attached
     // (FlightBoundariesSystem in src/redscript/Navigation/FlightBoundaries.reds)

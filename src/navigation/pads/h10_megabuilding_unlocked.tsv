@@ -1,0 +1,10 @@
+# Landing pads of H10 Megabuilding Unlocked (Nexus mod 12681, version 3.0.5): two pads on platforms of its own at
+# floor 30 of Megabuilding H10, in mod\sectors\av_lifts.streamingsector (docs/design/landing-pads.md, "Pads from other
+# mods"). The platforms are not in the nav map (it is baked from the game's own sectors), so each is laid over it as a
+# solid: the Autopilot comes down onto the deck from above, not up through it.
+# requires: a resource path; pad: helipads.tsv's fields; solid: x y yaw halfX halfY bottom top
+requires	mod\sectors\av_lifts.streamingsector
+pad	h10_megabuilding_unlocked/1	-1367.17	1271.76	231.66	85.0	6.0	inf		0
+pad	h10_megabuilding_unlocked/2	-1364.63	1300.60	231.66	85.0	6.0	inf		0
+solid	-1367.00	1271.85	0	7.7	9.15	231.46	231.66
+solid	-1364.75	1300.70	0	8.05	9.2	231.46	231.66

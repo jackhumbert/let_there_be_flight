@@ -100,6 +100,12 @@ configure_mod_file(src/navigation/boundaries.tsv red4ext/plugins/${MOD_SLUG}/bou
 # Without the file the hook in Hooks/StreamingSector_OnPostLoad.cpp does nothing (docs/design/city-collision.md).
 configure_mod_file(src/navigation/blockers.txt red4ext/plugins/${MOD_SLUG}/blockers.txt)
 configure_mod_file(src/navigation/hidden_nodes.txt red4ext/plugins/${MOD_SLUG}/hidden_nodes.txt)
+# Other mods' landing pads, each used only when its mod is installed (Navigation/Helipads.hpp, docs/design/landing-pads.md).
+file(GLOB LTBF_PAD_FILES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS src/navigation/pads/*.tsv)
+foreach(PAD_FILE ${LTBF_PAD_FILES})
+  get_filename_component(PAD_FILE_NAME ${PAD_FILE} NAME)
+  configure_mod_file(${PAD_FILE} red4ext/plugins/${MOD_SLUG}/pads/${PAD_FILE_NAME})
+endforeach()
 
 configure_red4ext(src/red4ext)
 if(_NAVMAP_EMBEDDED)

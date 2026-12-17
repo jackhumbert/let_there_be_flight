@@ -57,6 +57,15 @@ struct ColumnMask {
   size_t Count() const; // masked columns
 };
 
+// A solid the bake does not have, laid into the map at run time: what another mod builds (a landing pad's deck from a
+// pad file, Helipads::ActivateExtra). A box in the world, upright, turned about z.
+struct SolidBox {
+  float x = 0, y = 0;         // centre, metres
+  float yaw = 0;              // degrees, the box's local x and y axes turned counter-clockwise (the pads' convention)
+  float halfX = 0, halfY = 0; // metres, along the local axes
+  float bottom = 0, top = 0;  // metres
+};
+
 class NavMap {
 public:
   // the sea's surface, metres: the ocean's water patches (worldWaterPatchNode) are placed at z 0. Wherever the
@@ -112,6 +121,13 @@ public:
   // Thread safe: plans running meanwhile keep the mask their View took.
   void SetMask(const ColumnMask *aMask) { mask.store(aMask, std::memory_order_release); }
   const ColumnMask *Mask() const { return mask.load(std::memory_order_acquire); }
+
+  // Solids laid over the bake (SolidBox), grown by the car as the bake grows its own: a column whose centre is within
+  // the car's radius of a box loses the heights from its bottom less the car's half height to its top plus that. Read
+  // by every query from the next one on (the tiles are inflated again); plans running meanwhile keep the tiles they
+  // took. Load clears them.
+  void SetSolids(std::vector<SolidBox> aSolids);
+  size_t SolidCount() const;
   // the straight line (x0, y0) -> (x1, y1) passes a masked column (sampled every half cell)
   bool CrossesMask(float aX0, float aY0, float aX1, float aY1) const;
 
@@ -152,6 +168,8 @@ private:
   // the gaps of cell (cx, cy) as voxel pairs, through RecentTile; 0 outside the map or without data
   uint32_t ColumnAt(int32_t aCx, int32_t aCy, const uint16_t *&aGaps) const;
   std::shared_ptr<const Tile> Inflate(uint32_t aKey) const;
+  // cuts the solids out of a tile's gaps (under the lock, from Inflate)
+  void CutSolids(uint32_t aKey, Tile &aTile) const;
 
   bool loaded = false;
   std::vector<uint8_t> file;
@@ -165,6 +183,7 @@ private:
   mutable std::list<uint32_t> lru; // most recent first
   std::atomic<uint32_t> generation{0}; // bumped by every Load: RecentTile's caches drop what they hold
   std::atomic<const ColumnMask *> mask{nullptr};
+  std::vector<SolidBox> solids; // under the lock
 };
 
 } // namespace Navigation

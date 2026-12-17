@@ -64,6 +64,33 @@ material (an LED grid) and a 128 x 128 texture, `helipad_b_01.xbm`, with the 28 
 - After a rebake or new pads: `pads.py build --tsv ...` (or `pad_numbers.py number`), then
   `pad_numbers.py signs --work <pads.py work dir>`, `pad_sector.py`, `tools/packaging/pack_archive.py`.
 
+## Pads from other mods
+
+A mod that builds new pads (a platform on a megabuilding, a roof of its own) can have them listed without changing LTBF:
+a pad file, `red4ext/plugins/let_there_be_flight/pads/<name>.tsv`. LTBF ships the ones it supports in
+`src/navigation/pads/`; another mod can install its own there.
+
+- One tab-separated line each, the first field saying what it is (`Navigation/Helipads.hpp`):
+  - `requires <resource path>`: the file counts only when the game has this resource, the mod's own sector, so its
+    pads stay out when the mod is not installed.
+  - `pad <id> <x> <y> <z> <yaw> <radius> <clearance> <name> <number>`: a pad, as a `helipads.tsv` line. Give the id a
+    prefix of the mod's (`h10_megabuilding_unlocked/1`); a pad whose id is already listed is skipped. Number 0: no
+    number in its pin.
+  - `solid <x> <y> <yaw> <halfX> <halfY> <bottom> <top>`: a box the nav map lacks, the pad's deck. The nav map is
+    baked from the game's own sectors, so another mod's platform is free air there and the Autopilot planned up to
+    the pad from below, through it. `NavMap::SetSolids` grows each box by the car as the bake grows its own solids and
+    cuts it out of the columns it covers.
+- The files are read at plugin load and used at the end of the game's initialization, once the archives are mounted
+  (`Main.cpp`, `OnInitializationExit`, the resource depot's `ResourceExists`). The log says which were used.
+- A car parked right under such a deck still climbs through it on take-off, as under any deck: the planner does not
+  count the take-off's first leg out from under cover.
+- Not yet: number signs for these pads (ours are baked into our sector, which cannot depend on another mod), and hiding
+  the mod's own "28".
+
+H10 Megabuilding Unlocked (Nexus 12681, 3.0.5): two pads on platforms at floor 30 of H10,
+`mod\sectors\av_lifts.streamingsector` (`pads/h10_megabuilding_unlocked.tsv`). Each is the vanilla square border and
+"28" meshes on a 14 x 17 m metal platform with a box collider 0.2 m thick, railings around it; the tower is to the west.
+
 ## Visual-only pads
 
 Some pads are drawn but have no collision under the deck (`tools/pads/pad_collision.py` finds them).

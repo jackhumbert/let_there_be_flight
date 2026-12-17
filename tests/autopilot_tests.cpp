@@ -10,6 +10,7 @@
 #include <cmath>
 #include <cstring>
 #include <functional>
+#include <limits>
 #include <memory>
 
 using namespace Navigation;
@@ -84,6 +85,7 @@ struct Rig {
   int splices = 0, frames = 0;
   float time = 0.0f;
   float floorZ = 0.8f; // a resting car's centre, a little under the bake's floor
+  std::vector<SolidBox> decks; // solid the car rests on from above (axis aligned here), as floorZ: its top + 0.8
 
   Rig(const NavMap &aMap, Vec3 aStart, float aDelay = 0.3f, uint64_t aSeed = 1)
       : world(aMap, pads, gates), queue(aMap, false, aDelay), rng(aSeed), ap(world, queue, params, rng) {
@@ -141,9 +143,16 @@ struct Rig {
       accel = Flight::Mul(velocity, -1.0f);
     }
     velocity = Flight::Add(velocity, Flight::Mul(accel, kDt));
+    float floor = floorZ;
+    for (const auto &deck : decks) {
+      if (std::fabs(position.x - deck.x) < deck.halfX && std::fabs(position.y - deck.y) < deck.halfY &&
+          position.z >= deck.top + floorZ - 0.05f) {
+        floor = std::max(floor, deck.top + floorZ);
+      }
+    }
     position = Flight::Add(position, Flight::Mul(velocity, kDt));
-    if (position.z < floorZ) {
-      position.z = floorZ;
+    if (position.z < floor) {
+      position.z = floor;
       velocity.z = std::max(velocity.z, 0.0f);
       // on the wheels: friction
       velocity.x *= 0.9f;
@@ -480,6 +489,60 @@ TEST(autopilot_landing_spot_taken_moves_route_end) {
   // and it lands on the new one
   CHECK(rig.UntilStatus("landed", 80.0f));
   CHECK(Distance2D(rig.P(), rig.ap.landingSpot) < rig.params.landingOverSpot);
+}
+
+// A pad on a deck the bake never saw (another mod's, its pad file's solid laid over the map): planned without the deck,
+// the column under the pad was free air and the route came up to the pad from below, through the deck. With the solid
+// the car comes down onto it from above. Not covered: a car parked right under the deck still climbs through it, as
+// one under any deck does (the planner does not count the take-off's first leg out from under cover, which the bake
+// has blocked: RepairLine's skip in Plan).
+TEST(autopilot_lands_on_a_pad_file_deck_from_above) {
+  static NavMap map;
+  static bool loaded = [] {
+    NavFixture::Spec spec;
+    return map.Load(NavFixture::Make(spec), "autopilot deck");
+  }();
+  CHECK(loaded);
+  // the deck's top between two of the map's voxels (0.5 m), as a real deck's is
+  const Helipad pad{"other/1", "", 100.0f, 100.0f, 40.2f, 85.0f, 6.0f, std::numeric_limits<float>::infinity(), 0};
+  const SolidBox deck{100.0f, 100.0f, 0.0f, 7.0f, 8.5f, 40.0f, 40.2f};
+  // from beside the deck, where the climb to the route's end crosses it, and from further off
+  for (const Vec3 start : {Vec3{110, 100, 1}, Vec3{104, 92, 1}, Vec3{60, 130, 1}}) {
+    for (const bool withDeck : {true, false}) {
+      map.SetSolids(withDeck ? std::vector<SolidBox>{deck} : std::vector<SolidBox>{});
+      Rig rig(map, start);
+      rig.pads.push_back(pad);
+      rig.decks.push_back(deck);
+      rig.Track({pad.x, pad.y, pad.z});
+      rig.Engage();
+      // inside the deck's footprint the car never rises from under it to over it: it would have flown through it
+      bool through = false, under = false;
+      const bool landed = rig.Until(
+          [&] {
+            const bool inside =
+                std::fabs(rig.position.x - deck.x) < deck.halfX && std::fabs(rig.position.y - deck.y) < deck.halfY;
+            if (inside && rig.position.z < deck.bottom) {
+              under = true;
+            } else if (!inside) {
+              under = false;
+            } else if (under && rig.position.z > deck.top) {
+              through = true;
+            }
+            return rig.ap.status == "landed";
+          },
+          120.0f);
+      std::printf("  from %.0f %.0f, %s: %s, %s\n", start.x, start.y, withDeck ? "deck in the map" : "no deck",
+                  landed ? "landed" : rig.ap.status.c_str(), through ? "THROUGH the deck" : "from above");
+      if (withDeck) {
+        CHECK(landed);
+        CHECK(!through);
+        CHECK(rig.ap.landingPad == 0);
+        CHECK(Distance2D(rig.P(), {pad.x, pad.y, pad.z}) < rig.params.landingOverSpot + 1.0f);
+        CHECK(rig.position.z > deck.top);
+      }
+    }
+  }
+  map.SetSolids({});
 }
 
 TEST(autopilot_free_roam_chains_legs) {

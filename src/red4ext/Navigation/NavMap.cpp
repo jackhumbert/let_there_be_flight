@@ -52,6 +52,7 @@ bool NavMap::Load(std::vector<uint8_t> aBytes, const std::filesystem::path &aPat
   loaded = false;
   ++generation;
   mask.store(nullptr, std::memory_order_release); // built for the old map's size
+  solids.clear();
   cache.clear();
   lru.clear();
   file = std::move(aBytes);
@@ -168,8 +169,109 @@ std::shared_ptr<const NavMap::Tile> NavMap::Inflate(uint32_t aKey) const {
       }
     }
   }
+  if (!solids.empty()) {
+    CutSolids(aKey, *tile);
+  }
   tile->gaps = reinterpret_cast<const uint16_t *>(tile->raw.data() + columns);
   return tile;
+}
+
+void NavMap::SetSolids(std::vector<SolidBox> aSolids) {
+  std::lock_guard guard(lock);
+  solids = std::move(aSolids);
+  ++generation; // RecentTile's caches drop what they hold
+  cache.clear();
+  lru.clear();
+}
+
+size_t NavMap::SolidCount() const {
+  std::lock_guard guard(lock);
+  return solids.size();
+}
+
+void NavMap::CutSolids(uint32_t aKey, Tile &aTile) const {
+  const size_t columns = size_t(tileCells) * tileCells;
+  const int32_t tx0 = int32_t(aKey % tilesX) * int32_t(tileCells), ty0 = int32_t(aKey / tilesX) * int32_t(tileCells);
+  // per column of the tile, the voxel range a solid takes from it (lo, hi); none = {0, 0}
+  std::vector<std::vector<std::pair<uint16_t, uint16_t>>> cuts;
+  for (const auto &box : solids) {
+    const float yaw = box.yaw * 0.0174532925f, c = std::cos(yaw), s = std::sin(yaw);
+    const float growX = box.halfX + radius, growY = box.halfY + radius;
+    // the box's extent in x and y, grown, in cells of this tile
+    const float ex = std::fabs(c) * growX + std::fabs(s) * growY, ey = std::fabs(s) * growX + std::fabs(c) * growY;
+    const int32_t cx0 = std::max(tx0, int32_t(std::floor((box.x - ex - originX) / cell)));
+    const int32_t cx1 = std::min(tx0 + int32_t(tileCells) - 1, int32_t(std::floor((box.x + ex - originX) / cell)));
+    const int32_t cy0 = std::max(ty0, int32_t(std::floor((box.y - ey - originY) / cell)));
+    const int32_t cy1 = std::min(ty0 + int32_t(tileCells) - 1, int32_t(std::floor((box.y + ey - originY) / cell)));
+    if (cx0 > cx1 || cy0 > cy1) {
+      continue;
+    }
+    const float lo = std::floor((box.bottom - halfHeight - z0) / vz), hi = std::ceil((box.top + halfHeight - z0) / vz);
+    const uint16_t loIndex = uint16_t(std::clamp(lo, 0.0f, float(nz))), hiIndex = uint16_t(std::clamp(hi, 0.0f, float(nz)));
+    if (hiIndex <= loIndex) {
+      continue;
+    }
+    for (int32_t cy = cy0; cy <= cy1; ++cy) {
+      for (int32_t cx = cx0; cx <= cx1; ++cx) {
+        float px, py;
+        CellCentre(cx, cy, px, py);
+        const float dx = px - box.x, dy = py - box.y;
+        if (std::fabs(dx * c + dy * s) > growX || std::fabs(-dx * s + dy * c) > growY) {
+          continue;
+        }
+        if (cuts.empty()) {
+          cuts.resize(columns);
+        }
+        cuts[size_t(cy - ty0) * tileCells + size_t(cx - tx0)].push_back({loIndex, hiIndex});
+      }
+    }
+  }
+  if (cuts.empty()) {
+    return;
+  }
+  // the tile again: counts, then each column's gaps less its cuts
+  std::vector<uint8_t> counts(columns);
+  std::vector<uint16_t> gaps;
+  const uint8_t *oldGaps = aTile.raw.data() + columns;
+  for (size_t col = 0; col < columns; ++col) {
+    const size_t first = gaps.size();
+    for (uint32_t g = aTile.starts[col]; g < aTile.starts[col + 1]; ++g) {
+      uint16_t pair[2];
+      std::memcpy(pair, oldGaps + 4 * size_t(g), 4);
+      std::vector<std::pair<uint16_t, uint16_t>> pieces{{pair[0], pair[1]}};
+      for (const auto &[lo, hi] : cuts[col]) {
+        std::vector<std::pair<uint16_t, uint16_t>> left;
+        for (const auto &[b, t] : pieces) {
+          if (t <= lo || b >= hi) {
+            left.push_back({b, t});
+            continue;
+          }
+          if (b < lo) {
+            left.push_back({b, lo});
+          }
+          if (t > hi) {
+            left.push_back({hi, t});
+          }
+        }
+        pieces = std::move(left);
+      }
+      for (const auto &[b, t] : pieces) {
+        gaps.push_back(b);
+        gaps.push_back(t);
+      }
+    }
+    counts[col] = uint8_t(std::min<size_t>((gaps.size() - first) / 2, 255));
+    gaps.resize(first + 2 * size_t(counts[col]));
+  }
+  aTile.raw.resize(columns + gaps.size() * 2);
+  std::memcpy(aTile.raw.data(), counts.data(), columns);
+  std::memcpy(aTile.raw.data() + columns, gaps.data(), gaps.size() * 2);
+  uint32_t n = 0;
+  for (size_t col = 0; col < columns; ++col) {
+    aTile.starts[col] = n;
+    n += counts[col];
+  }
+  aTile.starts[columns] = n;
 }
 
 std::shared_ptr<const NavMap::Tile> NavMap::GetTile(uint32_t aKey) const {
