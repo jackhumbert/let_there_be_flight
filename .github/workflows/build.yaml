@@ -24,6 +24,9 @@ jobs:
     - name: The repo stands alone (no private tooling, sessions or machine paths)
       run: python tools/maintenance/check_public.py
 
+    - name: No fixed game addresses (everything resolves by address hash)
+      run: python tools/maintenance/check_addresses.py
+
     - name: Every language has every English key
       run: python tools/packaging/check_localization.py
 

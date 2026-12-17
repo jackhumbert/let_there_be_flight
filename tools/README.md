@@ -17,4 +17,5 @@ Offline tools never touch the game.
 | `physx/` | `pxscene_vtable.py` (PxScene's vtable slots in the game's PhysX3_x64.dll: raycast, sweep, overlap) | the game's PhysX DLL |
 | `packaging/` | `pack_archive.py` (run by the build), `hud_flight.py` (the player's HUD entries from the game's, after a patch), `icons/` (map pin and AUTOPILOT logo), `physx_cook/` (the C++ PhysX cooker) | archive source; the .archive |
 | `maintenance/` | `check_api.py`, `script_api.txt` | what other mods' scripts use of LTBF's is still there, and the guide and the example have all of the API (`docs/design/mod-api.md`; run by ctest) |
+| `maintenance/` | `check_addresses.py` | no fixed game address in the plugin: functions resolve by RED4ext address hash (run by `build.yaml`) |
 | `maintenance/` | `minidump_addrs.py` | |
