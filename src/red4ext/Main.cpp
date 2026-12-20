@@ -196,21 +196,24 @@ RED4EXT_C_EXPORT bool RED4EXT_CALL Main(RED4ext::PluginHandle aHandle, RED4ext::
     // Input Loader reports its real version from v0.2.4 on (the releases before it all said 0.1.1), and
     // v0.2.4 is the first that reads game 2.5's input xmls
     auto inputLoader_version = RED4EXT_SEMVER(0, 2, 4); // requirements.md, CMakeLists.txt
-    // the first ArchiveXL and TweakXL releases for game 2.51 (requirements.md, CMakeLists.txt)
-    auto archiveXL_version = RED4EXT_SEMVER(1, 29, 0);
+    // the first ArchiveXL that puts mods' text back after the game's mod.io reload, and the first TweakXL for
+    // game 2.51 (requirements.md, CMakeLists.txt)
+    auto archiveXL_version = RED4EXT_SEMVER(1, 29, 2);
     auto tweakXL_version = RED4EXT_SEMVER(1, 13, 0);
     // Mod Settings before 0.2.39 closes game 2.51 before the main menu when a mod has key binding settings
     auto modSettings_version = RED4EXT_SEMVER(0, 2, 39);
 
     auto has_inputLoader = HasDependency(L"input_loader", inputLoader_version) == FoundWithCorrectVersion;
-    auto has_archiveXL = HasDependency(L"ArchiveXL", archiveXL_version) == FoundWithCorrectVersion;
+    auto archiveXL_status = HasDependency(L"ArchiveXL", archiveXL_version);
+    auto has_archiveXL = archiveXL_status == FoundWithCorrectVersion;
     // Tweaks always go through TweakXL: the 2.5 built-in TweakDB loader can't create the new typed flats
     // LTBF needs ({"$type", "$value"} on a new flat dereferences a failed type lookup and crashes)
     auto has_tweakXL = HasDependency(L"TweakXL", tweakXL_version) == FoundWithCorrectVersion;
 
     // ArchiveXL when it is installed, otherwise the game's built-in mod loader (2.5+), which mounts the
-    // archive and reads let_there_be_flight.archive.json from the plugin folder
-    if (!has_archiveXL) {
+    // archive and reads let_there_be_flight.archive.json from the plugin folder. Not for an ArchiveXL that is too
+    // old: 1.29.0 and 1.29.1 turn the built-in loader off, so the popup asks for the update instead
+    if (archiveXL_status == NotFound) {
       builtInArchives =
           GameModFolders::Register(aSdk, aHandle, Utils::GetRootDir() / "red4ext" / "plugins" / "let_there_be_flight");
       has_archiveXL = builtInArchives;

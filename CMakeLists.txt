@@ -163,9 +163,10 @@ find_package(PhysX3)
 find_package(ModSettings)
 find_package(InputLoader)
 find_package(ArchiveXL)
-# 1.29.0 is the first release for game 2.51, as the shared FindArchiveXL asks; LTBF's note on it is added here.
+# 1.29.2 is the first release that puts mods' text back after the game's mod.io reload (the shared FindArchiveXL asks
+# 1.29.0, the first for game 2.51); LTBF's note on it is added here.
 # Keep in step with archiveXL_version in Main.cpp.
-mod_require(ArchiveXL 1.29.0 NOTE "optional on game 2.5+")
+mod_require(ArchiveXL 1.29.2 NOTE "optional on game 2.5+")
 find_package(TweakXL)
 
 # Mod Settings' C++ API (its Variable struct; AddVariable is looked up at runtime: Flight/FlightSettingsLink.cpp)
