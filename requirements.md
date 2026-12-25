@@ -1,5 +1,5 @@
 ## Requirements
-* RED4ext 1.32.0+
+* RED4ext 1.32.3+
 * TweakXL 1.13.0+
 * ArchiveXL 1.29.2+ (optional on game 2.5+)
 * Redscript 0.5.32+

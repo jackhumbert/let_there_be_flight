@@ -167,6 +167,8 @@ find_package(ArchiveXL)
 # 1.29.0, the first for game 2.51); LTBF's note on it is added here.
 # Keep in step with archiveXL_version in Main.cpp.
 mod_require(ArchiveXL 1.29.2 NOTE "optional on game 2.5+")
+# 1.32.2 is the first that loads redscript mods when REDmod or mod.io is in use; 1.32.3 is the release tested
+mod_require(RED4ext 1.32.3)
 find_package(TweakXL)
 
 # Mod Settings' C++ API (its Variable struct; AddVariable is looked up at runtime: Flight/FlightSettingsLink.cpp)

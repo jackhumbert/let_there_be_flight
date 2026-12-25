@@ -24,7 +24,7 @@ The settings are in Mod Settings; [docs/nexus/settings-guide.md](docs/nexus/sett
 
 ## Dependencies
 
-* [RED4ext](https://github.com/WopsS/RED4ext) 1.32.0+
+* [RED4ext](https://github.com/WopsS/RED4ext) 1.32.3+
 * [TweakXL](https://github.com/psiberx/cp2077-tweak-xl) 1.13.0+
 * [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl) 1.29.2+ (optional on game 2.5+)
 * [Redscript](https://github.com/jac3km4/redscript) 0.5.32+
