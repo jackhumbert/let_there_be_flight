@@ -6,6 +6,8 @@
 public native class FlightCarSummon extends IScriptable {
   public native static func SpawnVehicleAt(record: TweakDBID, x: Float, y: Float, z: Float, yaw: Float) -> Bool;
   public native static func LastSpawnEntity() -> EntityID;
+  // V's car the loaded save brought back, the one V was last in; empty when there is none.
+  public native static func LoadedCar() -> EntityID;
   // The Autopilot's mode and Land at Destination both on in Mod Settings: it can take a summoned vehicle and
   // put it down. Asked before a spawn.
   public native static func AutopilotLands() -> Bool;

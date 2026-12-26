@@ -91,6 +91,17 @@ the vehicle system's record spawn instead, `game::VehicleSystem::RequestNewVehic
   `PlayerVehicle` entry, it never needs `Resolve`, which leaves `recordID` zero for a record it
   cannot find.
 
+**Saves.** The garage never learns of a car spawned this way while the game runs, and on a load it brings back only
+its own cars (`GarageComponentPS.spawnedVehiclesData`) and a car V took from traffic (`mountedVehicleData` with
+`mountedVehicleStolen`). A save made in a car LTBF flew in had V mounted to a car that was not there after the
+load, with fast travel locked for good. The save does have the car: the garage writes the record and id of whatever
+V gets into to `mountedVehicleData`, and keeps the state of that id. So before the garage attaches
+(`src/red4ext/Hooks/GarageComponent_OnAttach.cpp`), that car goes on `spawnedVehiclesData` when V owns its record,
+no list has it and the persistency system has its state. From then on it is the garage's car: a summon brings it,
+and it despawns with distance. A summon that would spawn a car (at a pad, or Always Fly) flies that one in instead
+(`FlightCarSummon.LoadedCar`). It takes the place of another car of the same record on the list, since the garage
+keeps one per record. A car flown in that V never got into is not in the save, and is gone after a load.
+
 ## 4. Settings
 
 On the system, category `UI-Settings-Landing-Pads`:

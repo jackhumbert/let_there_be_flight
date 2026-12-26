@@ -39,6 +39,10 @@ struct FlightCarSummon : RED4ext::IScriptable {
   // (zero) until one materializes. The summon machine's tick reads it to find its vehicle.
   static RED4ext::ent::EntityID LastSpawnEntity();
 
+  // The entity id of the player's car V was last in, when the save just loaded brought it back
+  // (Hooks/GarageComponent_OnAttach.cpp); empty when there is none.
+  static RED4ext::ent::EntityID LoadedCar();
+
   // Whether the Autopilot can take a summoned vehicle and put it down: its mode on and Land at Destination on
   // (the player's Mod Settings, Flight::AutopilotPlayer). Asked before a spawn, since a vehicle spawned in the
   // air that the Autopilot will not land can only be dropped.
@@ -63,6 +67,7 @@ struct FlightCarSummon : RED4ext::IScriptable {
 RTTI_DEFINE_CLASS(FlightCarSummon, {
   RTTI_METHOD(SpawnVehicleAt);
   RTTI_METHOD(LastSpawnEntity);
+  RTTI_METHOD(LoadedCar);
   RTTI_METHOD(AutopilotLands);
   RTTI_METHOD(RecordCanFly);
   RTTI_METHOD(IsServiceVehicle);

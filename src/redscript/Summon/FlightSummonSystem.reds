@@ -314,6 +314,10 @@ public class FlightSummonSystem extends ScriptableSystem {
     if pad < 0 || IsDefined(this.OwnCarOut(game, aRecord)) {
       return false;
     }
+    let loaded = this.CarOut(game, FlightCarSummon.LoadedCar(), aRecord);
+    if IsDefined(loaded) {
+      return this.FlyInAgain(loaded, player);
+    }
     if !FlightCarSummon.AutopilotLands() {
       // spawned in the air, the car could only be dropped
       FlightLog.Info("[Summon] the Autopilot or Land at Destination is off: leaving the summon to vanilla");
@@ -377,6 +381,12 @@ public class FlightSummonSystem extends ScriptableSystem {
     if !IsDefined(car) || !IsDefined(player) {
       return false;
     }
+    return this.FlyInAgain(car, player);
+  }
+
+  // A car that is out already, for a press that would spawn another: left where it is when it is next to V or on V's
+  // pad, else flown in. False when it cannot fly.
+  private func FlyInAgain(car: ref<VehicleObject>, player: ref<PlayerPuppet>) -> Bool {
     let v = player.GetWorldPosition();
     let pad = this.NearPad(v);
     let onPad = pad >= 0 && Vector4.Distance2D(car.GetWorldPosition(), FlightNavMap.GetHelipadPosition(pad)) <= FlightNavMap.GetHelipadRadius(pad);
@@ -393,10 +403,14 @@ public class FlightSummonSystem extends ScriptableSystem {
 
   // This system's last spawn of the record, when it is still in the world, not wrecked and not lost under it.
   private func OwnCarOut(game: GameInstance, aRecord: TweakDBID) -> ref<VehicleObject> {
-    if !EntityID.IsDefined(this.lastSpawnID) {
+    return this.CarOut(game, this.lastSpawnID, aRecord);
+  }
+
+  private func CarOut(game: GameInstance, id: EntityID, aRecord: TweakDBID) -> ref<VehicleObject> {
+    if !EntityID.IsDefined(id) {
       return null;
     }
-    let car = GameInstance.FindEntityByID(game, this.lastSpawnID) as VehicleObject;
+    let car = GameInstance.FindEntityByID(game, id) as VehicleObject;
     if !IsDefined(car) || car.GetRecordID() != aRecord || car.IsDestroyed() || this.IsLost(car) {
       return null;
     }
@@ -427,6 +441,10 @@ public class FlightSummonSystem extends ScriptableSystem {
       }
       this.TakeOver(car, "always fly");
       return true;
+    }
+    let loaded = this.CarOut(game, FlightCarSummon.LoadedCar(), aRecord);
+    if IsDefined(loaded) {
+      return this.FlyInAgain(loaded, player);
     }
     return this.FlySummonToGround(game, aRecord, "always fly");
   }
